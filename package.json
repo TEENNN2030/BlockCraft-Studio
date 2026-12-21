@@ -1,0 +1,27 @@
+{
+  "name": "mc-addon-studio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @mc-studio/api --filter @mc-studio/web dev",
+    "dev:web": "pnpm --filter @mc-studio/web dev",
+    "dev:api": "pnpm --filter @mc-studio/api dev",
+    "build": "pnpm --filter @mc-studio/bedrock build && pnpm --filter @mc-studio/web build && pnpm --filter @mc-studio/api build",
+    "typecheck": "pnpm --filter @mc-studio/bedrock build && pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "db:generate": "pnpm --filter @mc-studio/api db:generate",
+    "db:migrate": "pnpm --filter @mc-studio/api db:migrate",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

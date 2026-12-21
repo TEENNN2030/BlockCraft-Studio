@@ -1,0 +1,94 @@
+import type { ValidationIssue } from "@mc-studio/bedrock";
+import { findNodeAtLocation, parseTree, type ParseError } from "jsonc-parser";
+import { ArrowUpRight, CheckCircle2, Download } from "lucide-react";
+import { useProjectStore } from "../store/projectStore.js";
+import { Panel } from "./Panel.js";
+
+function issueRange(content: string, issue: ValidationIssue) {
+  const errors: ParseError[] = [];
+  const root = parseTree(content, errors, { disallowComments: true });
+  const error = errors[0];
+  if (error) return { start: error.offset, end: error.offset + Math.max(error.length, 1) };
+  const segments = (issue.pointer ?? "").split("/").slice(1);
+  let node = root;
+  for (const segment of segments) {
+    if (!node) break;
+    const key = segment.replace(/~1/g, "/").replace(/~0/g, "~");
+    const next = findNodeAtLocation(node, [node.type === "array" ? Number(key) : key]);
+    if (!next) break;
+    node = next;
+  }
+  const target = node?.parent?.type === "property" ? node.parent.children?.[0] : node;
+  const start = target?.offset ?? 0;
+  return { start, end: start + (target === root ? 1 : (target?.length ?? 1)) };
+}
+
+interface Props {
+  onClose: () => void;
+  onLocate: () => void;
+  onExport?: () => void;
+}
+
+export function ValidationPanel({ onClose, onLocate, onExport }: Props) {
+  const { validation, snapshot, selectFile } = useProjectStore();
+  const errors = validation.issues.filter((issue) => issue.severity === "error");
+  const warnings = validation.issues.filter((issue) => issue.severity === "warning");
+  return (
+    <Panel title={onExport ? "导出前检查" : "项目校验"} onClose={onClose}>
+      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 [overflow-wrap:anywhere]">
+        {!validation.issues.length ? (
+          <p className="flex gap-2 text-emerald-300">
+            <CheckCircle2 size={18} />
+            行为包和资源包已通过校验。
+          </p>
+        ) : (
+          <div>
+            <strong>
+              {errors.length} 个错误 · {warnings.length} 个警告
+            </strong>
+            <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+              {onExport && "导出的包可能无法正常加载。"}点击问题可在文件中定位。
+            </p>
+          </div>
+        )}
+        {[...errors, ...warnings].map((issue, i) => {
+          const entry = snapshot.files[issue.path];
+          return (
+            <button
+              type="button"
+              key={issue.code + issue.path + i}
+              disabled={entry?.kind !== "text"}
+              onClick={() => {
+                if (entry?.kind !== "text") return;
+                selectFile(issue.path, issueRange(entry.content, issue));
+                onLocate();
+              }}
+              className={`block w-full rounded-xl border p-3 text-left enabled:hover:border-current ${issue.severity === "error" ? "border-red-400/20 bg-red-400/5 text-red-300" : "border-amber-400/20 bg-amber-400/5 text-amber-300"}`}
+            >
+              <span className="flex items-start justify-between gap-2">
+                <code className="text-xs">{issue.path}</code>
+                {entry?.kind === "text" && <ArrowUpRight size={16} className="shrink-0" />}
+              </span>
+              <span className="mt-1 block text-zinc-200">{issue.message}</span>
+            </button>
+          );
+        })}
+      </div>
+      {onExport && (
+        <div className="flex shrink-0 justify-end gap-2 border-t border-zinc-800 p-4">
+          <button type="button" className="action" onClick={onClose}>
+            取消
+          </button>
+          <button
+            type="button"
+            className="action border border-amber-400/40 text-amber-300"
+            onClick={onExport}
+          >
+            <Download size={16} />
+            仍然导出
+          </button>
+        </div>
+      )}
+    </Panel>
+  );
+}

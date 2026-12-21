@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-emerald-400);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .studio {
+    @apply flex h-dvh min-w-0 flex-col overflow-hidden bg-zinc-950 text-sm text-zinc-100;
+  }
+  .action {
+    @apply inline-flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-white;
+  }
+  .action[aria-pressed="true"] {
+    @apply bg-emerald-400/10 text-emerald-300;
+  }
+  .primary {
+    @apply bg-emerald-600 px-4 text-white hover:bg-emerald-500 disabled:opacity-50;
+  }
+  .danger {
+    @apply text-red-300 hover:bg-red-500/15 hover:text-red-200;
+  }
+  .control {
+    @apply min-h-10 min-w-0 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500;
+  }
+  .surface {
+    @apply min-w-0 rounded-xl border border-zinc-800 bg-zinc-900 p-4 sm:p-5;
+  }
+  .page {
+    @apply mx-auto w-full max-w-6xl px-4 py-5 sm:px-7 sm:py-8 lg:px-10;
+  }
+  .item-art {
+    --tint: #8498af;
+    @apply relative grid h-28 w-full place-items-center sm:h-36;
+    background-color: color-mix(in srgb, var(--tint) 9%, #18181b);
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--tint) 20%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 14px 14px;
+  }
+  .item-art[data-kind="weapon_sword"] {
+    --tint: #ed667d;
+  }
+  .item-art[data-kind="armor_piece"] {
+    --tint: #bc98ff;
+  }
+  .item-art[data-kind="skill_gadget"] {
+    --tint: #fbc253;
+  }
+  .item-art[data-kind="food_consumable"] {
+    --tint: #ff9558;
+  }
+  .item-art[data-kind="fuel_material"] {
+    --tint: #50bde3;
+  }
+  .studio-panel {
+    @apply fixed inset-0 m-auto w-full max-w-full overflow-hidden border border-zinc-800 bg-zinc-900 text-zinc-100 shadow-2xl backdrop:bg-black/60;
+    max-height: 100dvh;
+  }
+  .studio-panel.drawer {
+    @apply mr-0 h-dvh sm:max-w-sm;
+  }
+  .studio-panel.picker {
+    @apply h-dvh max-w-3xl sm:h-[min(85dvh,48rem)] sm:w-[94%] sm:rounded-2xl;
+  }
+  .studio-panel.editor {
+    @apply h-dvh max-w-5xl md:h-[min(92dvh,50rem)] md:w-[94%] md:rounded-2xl;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .alpha-board {
+    background: repeating-conic-gradient(#303037 0 25%, #25252a 0 50%) 0 0 / 20px 20px;
+  }
+  .studio-panel.confirm {
+    @apply w-[92%] max-w-sm rounded-2xl;
+  }
+  .studio-panel.sheet {
+    @apply mb-0 max-h-[85dvh] rounded-t-2xl sm:max-w-md;
+  }
+  .studio-panel.sheet > div,
+  .studio-panel.drawer > div,
+  .studio-panel.picker > div {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .studio-footer {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  @media (max-width: 767px), (pointer: coarse) {
+    :is(.studio, .studio-panel) :is(button, input, select, textarea):not(.monaco-editor *) {
+      min-height: 44px;
+    }
+    :is(.studio, .studio-panel) button:not(.monaco-editor *) {
+      min-width: 44px;
+    }
+    :is(.studio, .studio-panel) :is(input, select, textarea):not(.monaco-editor *) {
+      font-size: 16px;
+    }
+  }
+}

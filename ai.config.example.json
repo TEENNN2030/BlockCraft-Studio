@@ -1,0 +1,6 @@
+{
+  "baseURL": "https://api.openai.com/v1",
+  "format": "responses",
+  "model": "gpt-4o-mini",
+  "apiKey": ""
+}

@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mcstudio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mcstudio}
+      POSTGRES_DB: ${POSTGRES_DB:-mcstudio}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mcstudio}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3001}:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      ASSETS_DIR: /data/assets
+      DATABASE_URL: postgres://${POSTGRES_USER:-mcstudio}:${POSTGRES_PASSWORD:-mcstudio}@postgres:5432/${POSTGRES_DB:-mcstudio}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - assets_data:/data/assets
+      - type: bind
+        source: ./ai.config.json
+        target: /app/ai.config.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+volumes:
+  pg_data:
+  assets_data:
