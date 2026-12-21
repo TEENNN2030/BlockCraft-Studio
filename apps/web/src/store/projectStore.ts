@@ -4,18 +4,27 @@ import {
   type ItemMenuCategory,
   type ProjectSettings,
   type Recipe,
+  type TextureBindingResult,
+  type TextureCleanupResult,
+  type TextureDeletionResult,
   type ValidationResult,
   type VfsSnapshot,
+  type WriteRecipeOptions,
   VirtualFileSystem,
   addItemToVfs,
-  bindItemTexture,
+  assignTextureToItem,
+  cleanupUnusedTextures,
   createEmptyAddonProject,
   createItemFromTemplate,
   deleteItemFile,
+  deleteTextureAsset,
   exportMcaddon,
+  fixMissingTexture,
   isRecipeFilePath,
   readProjectSettings,
+  registerAtlasEntryForKey,
   removeItemComponent,
+  renameItemIdentifier,
   setItemComponent,
   setProjectIcon,
   updateItemMeta,
@@ -23,6 +32,7 @@ import {
   validateProject,
   writeRecipe,
   writeTexture,
+  writeTextureFile,
 } from "@mc-studio/bedrock";
 import { create } from "zustand";
 import { saveVersion } from "./history.js";
@@ -64,6 +74,18 @@ interface ProjectState extends ProjectData {
     png?: string;
     replace?: boolean;
   }) => void;
+  /** Binds an existing texture file to an item, cleaning up unreferenced atlas entries. */
+  assignTextureToItem: (itemPath: string, texturePath: string) => TextureBindingResult;
+  /** Overwrites an existing texture PNG (all items sharing it see the new image). */
+  updateTexture: (path: string, png: string) => string;
+  /** Writes a PNG at an explicit path, optionally registering icon keys for repaired items. */
+  saveTextureAs: (path: string, png: string, registerIconKeys?: string[]) => string;
+  /** Deletes a zero-reference texture file (throws when still referenced). */
+  deleteTexture: (assetId: string) => TextureDeletionResult;
+  /** Removes stale atlas keys and zero-reference PNG files. */
+  cleanupTextures: () => TextureCleanupResult;
+  /** Repairs a missing texture asset with an uploaded PNG. */
+  fixMissingTexture: (assetId: string, png: string) => { path: string; registeredKeys: string[] };
   validation: ValidationResult;
   initProject: (settings: ProjectSettings, imported?: VirtualFileSystem) => Promise<void>;
   focusRange?: { start: number; end: number };
@@ -72,7 +94,12 @@ interface ProjectState extends ProjectData {
   addItem: (input: Omit<ItemDefinitionInput, "namespace">) => void;
   addItemFromTemplate: (input: Omit<CreateItemFromTemplateInput, "namespace">) => string;
   removeItem: (path: string) => void;
-  saveRecipe: (recipe: Recipe, path?: string, keepSelection?: boolean) => void;
+  saveRecipe: (
+    recipe: Recipe,
+    path?: string,
+    keepSelection?: boolean,
+    options?: WriteRecipeOptions,
+  ) => void;
   removeRecipe: (path: string) => void;
   setItemComponentValue: (path: string, componentId: string, value: unknown) => void;
   deleteItemComponent: (path: string, componentId: string) => void;
@@ -80,6 +107,7 @@ interface ProjectState extends ProjectData {
     path: string,
     patch: { menuCategory?: ItemMenuCategory; displayNameZh?: string; displayNameEn?: string },
   ) => void;
+  renameItem: (path: string, namespace: string, shortId: string) => string;
   applySnapshot: (snapshot: VfsSnapshot) => void;
   restoreVersion: (project: ProjectData) => void;
   historyError: boolean;
@@ -246,9 +274,56 @@ export const useProjectStore = create<ProjectState>((set, get) => {
         return;
       }
       const vfs = current();
-      const target = png ? writeTexture(vfs, path, png, replace) : path;
-      if (itemPath && !replace) bindItemTexture(vfs, get().namespace, itemPath, target);
+      const target = png
+        ? replace
+          ? writeTextureFile(vfs, path, png)
+          : writeTexture(vfs, path, png, false)
+        : path;
+      if (itemPath && !replace) {
+        assignTextureToItem(vfs, { itemPath, texturePath: target, namespace: get().namespace });
+      }
       commit(vfs, { selectedPath: itemPath ?? target });
+    },
+    assignTextureToItem(itemPath, texturePath) {
+      const vfs = current();
+      const result = assignTextureToItem(vfs, {
+        itemPath,
+        texturePath,
+        namespace: get().namespace,
+      });
+      if (result.changed) commit(vfs, { selectedPath: itemPath });
+      return result;
+    },
+    updateTexture(path, png) {
+      const vfs = current();
+      const target = writeTextureFile(vfs, path, png);
+      commit(vfs, {});
+      return target;
+    },
+    saveTextureAs(path, png, registerIconKeys = []) {
+      const vfs = current();
+      const target = writeTextureFile(vfs, path, png);
+      for (const key of registerIconKeys) registerAtlasEntryForKey(vfs, key, target);
+      commit(vfs, { selectedPath: target });
+      return target;
+    },
+    deleteTexture(assetId) {
+      const vfs = current();
+      const result = deleteTextureAsset(vfs, assetId);
+      commit(vfs, { selectedPath: get().selectedPath === result.path ? null : get().selectedPath });
+      return result;
+    },
+    cleanupTextures() {
+      const vfs = current();
+      const result = cleanupUnusedTextures(vfs);
+      if (result.removedFiles.length || result.removedAtlasKeys.length) commit(vfs, {});
+      return result;
+    },
+    fixMissingTexture(assetId, png) {
+      const vfs = current();
+      const result = fixMissingTexture(vfs, assetId, png);
+      commit(vfs, {});
+      return result;
     },
     selectFile(path, focusRange) {
       lastEdit.key = "";
@@ -276,9 +351,9 @@ export const useProjectStore = create<ProjectState>((set, get) => {
       deleteItemFile(vfs, path);
       commit(vfs, { selectedPath: get().selectedPath === path ? null : get().selectedPath });
     },
-    saveRecipe(recipe, path, keepSelection) {
+    saveRecipe(recipe, path, keepSelection, options) {
       const vfs = current();
-      const target = writeRecipe(vfs, recipe, path);
+      const target = writeRecipe(vfs, recipe, path, options);
       commit(vfs, keepSelection ? {} : { selectedPath: target });
     },
     removeRecipe(path) {
@@ -290,7 +365,7 @@ export const useProjectStore = create<ProjectState>((set, get) => {
     setItemComponentValue(path, id, value) {
       const vfs = current();
       setItemComponent(vfs, path, id, value);
-      commit(vfs, {}, path + ":" + id);
+      commit(vfs, {}, `${path}:${id}`);
     },
     deleteItemComponent(path, id) {
       const vfs = current();
@@ -300,7 +375,13 @@ export const useProjectStore = create<ProjectState>((set, get) => {
     patchItemMeta(path, patch) {
       const vfs = current();
       updateItemMeta(vfs, path, patch);
-      commit(vfs, {}, path + ":" + Object.keys(patch).join());
+      commit(vfs, {}, `${path}:${Object.keys(patch).join()}`);
+    },
+    renameItem(path, namespace, shortId) {
+      const vfs = current();
+      const result = renameItemIdentifier(vfs, path, namespace, shortId);
+      commit(vfs, { selectedPath: result.path });
+      return result.path;
     },
     applySnapshot(snapshot) {
       const vfs = VirtualFileSystem.fromSnapshot(snapshot);
@@ -368,7 +449,7 @@ export async function saveConflictCopy() {
   if (!state.conflict || pending) return;
   useProjectStore.setState({
     projectId: crypto.randomUUID(),
-    projectName: state.projectName + "（副本）",
+    projectName: `${state.projectName}（副本）`,
     revision: null,
     conflict: false,
     saveStatus: "pending",

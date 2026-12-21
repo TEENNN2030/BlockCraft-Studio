@@ -1,0 +1,2763 @@
+{
+  "elapsed": 915,
+  "ok": true,
+  "external": [],
+  "localMonaco": [
+    {
+      "name": "http://127.0.0.1:5173/src/components/monaco/model.ts",
+      "type": "script",
+      "transfer": 2530,
+      "encoded": 2230,
+      "duration": 21
+    },
+    {
+      "name": "http://127.0.0.1:5173/src/components/monaco/setup.ts",
+      "type": "script",
+      "transfer": 8369,
+      "encoded": 8069,
+      "duration": 3
+    },
+    {
+      "name": "http://127.0.0.1:5173/node_modules/.vite/deps/monaco-editor_editor_editor__api__js.js?v=4ad00f99",
+      "type": "script",
+      "transfer": 3192,
+      "encoded": 2892,
+      "duration": 3
+    },
+    {
+      "name": "http://127.0.0.1:5173/node_modules/.vite/deps/monaco-editor_features_register__all__js.js?v=dd1a9fee",
+      "type": "script",
+      "transfer": 2515,
+      "encoded": 2215,
+      "duration": 3
+    },
+    {
+      "name": "http://127.0.0.1:5173/node_modules/.vite/deps/monaco-editor_languages_definitions_javascript_register__js.js?v=5dc3a299",
+      "type": "script",
+      "transfer": 1121,
+      "encoded": 821,
+      "duration": 5
+    },
+    {
+      "name": "http://127.0.0.1:5173/node_modules/.vite/deps/monaco-editor_languages_definitions_typescript_register__js.js?v=d5c022cb",
+      "type": "script",
+      "transfer": 1075,
+      "encoded": 775,
+      "duration": 5
+    },
+    {
+      "name": "http://127.0.0.1:5173/node_modules/.vite/deps/monaco-editor_languages_features_json_register__js.js?v=a1db20f2",
+      "type": "script",
+      "transfer": 2703,
+      "encoded": 2403,
+      "duration": 7
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/editor.worker.js?worker",
+      "type": "script",
+      "transfer": 656,
+      "encoded": 356,
+      "duration": 7
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/language/json/json.worker.js?worker",
+      "type": "script",
+      "transfer": 661,
+      "encoded": 361,
+      "duration": 9
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/codicons/codicon/codicon.css",
+      "type": "script",
+      "transfer": 2039,
+      "encoded": 1739,
+      "duration": 64
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/standalone/browser/standalone-tokens.css",
+      "type": "script",
+      "transfer": 3607,
+      "encoded": 3307,
+      "duration": 21
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/platform/hover/browser/hover.css",
+      "type": "script",
+      "transfer": 5302,
+      "encoded": 5002,
+      "duration": 22
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/standalone/browser/quickInput/standaloneQuickInput.css",
+      "type": "script",
+      "transfer": 3137,
+      "encoded": 2837,
+      "duration": 24
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/progressbar/progressbar.css",
+      "type": "script",
+      "transfer": 3066,
+      "encoded": 2766,
+      "duration": 28
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/platform/quickinput/browser/media/quickInput.css",
+      "type": "script",
+      "transfer": 19096,
+      "encoded": 18796,
+      "duration": 29
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/widget/markdownRenderer/browser/renderedMarkdown.css",
+      "type": "script",
+      "transfer": 1935,
+      "encoded": 1635,
+      "duration": 29
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/widget/multiDiffEditor/style.css",
+      "type": "script",
+      "transfer": 16064,
+      "encoded": 15764,
+      "duration": 35
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/anchorSelect/browser/anchorSelect.css",
+      "type": "script",
+      "transfer": 1460,
+      "encoded": 1160,
+      "duration": 3
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/bracketMatching/browser/bracketMatching.css",
+      "type": "script",
+      "transfer": 1568,
+      "encoded": 1268,
+      "duration": 4
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/inlineProgress/browser/inlineProgressWidget.css",
+      "type": "script",
+      "transfer": 1903,
+      "encoded": 1603,
+      "duration": 4
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/message/browser/messageController.css",
+      "type": "script",
+      "transfer": 3449,
+      "encoded": 3149,
+      "duration": 5
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/platform/opener/browser/link.css",
+      "type": "script",
+      "transfer": 1469,
+      "encoded": 1169,
+      "duration": 6
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/toggle/switch.css",
+      "type": "script",
+      "transfer": 3462,
+      "encoded": 3162,
+      "duration": 6
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/platform/actionWidget/browser/actionWidget.css",
+      "type": "script",
+      "transfer": 21906,
+      "encoded": 21606,
+      "duration": 6
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/dropOrPasteInto/browser/postEditWidget.css",
+      "type": "script",
+      "transfer": 1920,
+      "encoded": 1620,
+      "duration": 6
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/codicons/codicon/codicon-modifiers.css",
+      "type": "script",
+      "transfer": 1999,
+      "encoded": 1699,
+      "duration": 6
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/symbolIcons/browser/symbolIcons.css",
+      "type": "script",
+      "transfer": 7138,
+      "encoded": 6838,
+      "duration": 11
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/codeAction/browser/lightBulbWidget.css",
+      "type": "script",
+      "transfer": 3176,
+      "encoded": 2876,
+      "duration": 10
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/codelens/browser/codelensWidget.css",
+      "type": "script",
+      "transfer": 3125,
+      "encoded": 2825,
+      "duration": 10
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.css",
+      "type": "script",
+      "transfer": 2496,
+      "encoded": 2196,
+      "duration": 10
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/find/browser/findWidget.css",
+      "type": "script",
+      "transfer": 8430,
+      "encoded": 8130,
+      "duration": 11
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/findinput/findInput.css",
+      "type": "script",
+      "transfer": 3211,
+      "encoded": 2911,
+      "duration": 11
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/colorPicker/browser/colorPicker.css",
+      "type": "script",
+      "transfer": 6242,
+      "encoded": 5942,
+      "duration": 16
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/peekView/browser/media/peekViewWidget.css",
+      "type": "script",
+      "transfer": 3352,
+      "encoded": 3052,
+      "duration": 15
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/gotoSymbol/browser/peek/referencesWidget.css",
+      "type": "script",
+      "transfer": 4164,
+      "encoded": 3864,
+      "duration": 16
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/zoneWidget/browser/zoneWidget.css",
+      "type": "script",
+      "transfer": 1622,
+      "encoded": 1322,
+      "duration": 15
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/dnd/browser/dnd.css",
+      "type": "script",
+      "transfer": 2172,
+      "encoded": 1872,
+      "duration": 16
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/floatingMenu/browser/floatingMenu.css",
+      "type": "script",
+      "transfer": 3581,
+      "encoded": 3281,
+      "duration": 19
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/hover/browser/hover.css",
+      "type": "script",
+      "transfer": 5122,
+      "encoded": 4822,
+      "duration": 16
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/folding/browser/folding.css",
+      "type": "script",
+      "transfer": 3162,
+      "encoded": 2862,
+      "duration": 19
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/gotoError/browser/media/gotoErrorWidget.css",
+      "type": "script",
+      "transfer": 3143,
+      "encoded": 2843,
+      "duration": 19
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/severityIcon/media/severityIcon.css",
+      "type": "script",
+      "transfer": 2602,
+      "encoded": 2302,
+      "duration": 21
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/snippet/browser/snippetSession.css",
+      "type": "script",
+      "transfer": 1923,
+      "encoded": 1623,
+      "duration": 22
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/gotoSymbol/browser/link/goToDefinitionAtPosition.css",
+      "type": "script",
+      "transfer": 1553,
+      "encoded": 1253,
+      "duration": 21
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/rename/browser/renameWidget.css",
+      "type": "script",
+      "transfer": 2522,
+      "encoded": 2222,
+      "duration": 23
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/suggest/browser/media/suggest.css",
+      "type": "script",
+      "transfer": 16205,
+      "encoded": 15905,
+      "duration": 24
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/inlineCompletions/browser/view/ghostText/ghostTextView.css",
+      "type": "script",
+      "transfer": 3696,
+      "encoded": 3396,
+      "duration": 24
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/stickyScroll/browser/stickyScroll.css",
+      "type": "script",
+      "transfer": 3484,
+      "encoded": 3184,
+      "duration": 24
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/view.css",
+      "type": "script",
+      "transfer": 8775,
+      "encoded": 8475,
+      "duration": 25
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/inPlaceReplace/browser/inPlaceReplace.css",
+      "type": "script",
+      "transfer": 1483,
+      "encoded": 1183,
+      "duration": 25
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/standalone/browser/inspectTokens/inspectTokens.css",
+      "type": "script",
+      "transfer": 2517,
+      "encoded": 2217,
+      "duration": 27
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/standalone/browser/iPadShowKeyboard/iPadShowKeyboard.css",
+      "type": "script",
+      "transfer": 5034,
+      "encoded": 4734,
+      "duration": 28
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/links/browser/links.css",
+      "type": "script",
+      "transfer": 1605,
+      "encoded": 1305,
+      "duration": 27
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/linkedEditing/browser/linkedEditing.css",
+      "type": "script",
+      "transfer": 1566,
+      "encoded": 1266,
+      "duration": 27
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/middleScroll/browser/middleScroll.css",
+      "type": "script",
+      "transfer": 1867,
+      "encoded": 1567,
+      "duration": 28
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/find/browser/findOptionsWidget.css",
+      "type": "script",
+      "transfer": 1599,
+      "encoded": 1299,
+      "duration": 28
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/parameterHints/browser/parameterHints.css",
+      "type": "script",
+      "transfer": 5328,
+      "encoded": 5028,
+      "duration": 31
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.css",
+      "type": "script",
+      "transfer": 2707,
+      "encoded": 2407,
+      "duration": 30
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/placeholderText/browser/placeholderText.css",
+      "type": "script",
+      "transfer": 1630,
+      "encoded": 1330,
+      "duration": 30
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter.css",
+      "type": "script",
+      "transfer": 1592,
+      "encoded": 1292,
+      "duration": 30
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/unicodeHighlighter/browser/bannerController.css",
+      "type": "script",
+      "transfer": 2985,
+      "encoded": 2685,
+      "duration": 30
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/widget/codeEditor/editor.css",
+      "type": "script",
+      "transfer": 4349,
+      "encoded": 4049,
+      "duration": 3
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/scrollbar/media/scrollbars.css",
+      "type": "script",
+      "transfer": 3275,
+      "encoded": 2975,
+      "duration": 4
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/aria/aria.css",
+      "type": "script",
+      "transfer": 1443,
+      "encoded": 1143,
+      "duration": 4
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/decorations/decorations.css",
+      "type": "script",
+      "transfer": 1538,
+      "encoded": 1238,
+      "duration": 5
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/glyphMargin/glyphMargin.css",
+      "type": "script",
+      "transfer": 2023,
+      "encoded": 1723,
+      "duration": 5
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/blockDecorations/blockDecorations.css",
+      "type": "script",
+      "transfer": 1590,
+      "encoded": 1290,
+      "duration": 4
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/currentLineHighlight/currentLineHighlight.css",
+      "type": "script",
+      "transfer": 1858,
+      "encoded": 1558,
+      "duration": 5
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/lineNumbers/lineNumbers.css",
+      "type": "script",
+      "transfer": 2027,
+      "encoded": 1727,
+      "duration": 7
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/indentGuides/indentGuides.css",
+      "type": "script",
+      "transfer": 1484,
+      "encoded": 1184,
+      "duration": 6
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/mouseCursor/mouseCursor.css",
+      "type": "script",
+      "transfer": 1396,
+      "encoded": 1096,
+      "duration": 7
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/viewLines/viewLines.css",
+      "type": "script",
+      "transfer": 4005,
+      "encoded": 3705,
+      "duration": 8
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/margin/margin.css",
+      "type": "script",
+      "transfer": 1434,
+      "encoded": 1134,
+      "duration": 8
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/marginDecorations/marginDecorations.css",
+      "type": "script",
+      "transfer": 1604,
+      "encoded": 1304,
+      "duration": 8
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/linesDecorations/linesDecorations.css",
+      "type": "script",
+      "transfer": 1667,
+      "encoded": 1367,
+      "duration": 8
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/overlayWidgets/overlayWidgets.css",
+      "type": "script",
+      "transfer": 1455,
+      "encoded": 1155,
+      "duration": 10
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/rulers/rulers.css",
+      "type": "script",
+      "transfer": 1506,
+      "encoded": 1206,
+      "duration": 11
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/minimap/minimap.css",
+      "type": "script",
+      "transfer": 3251,
+      "encoded": 2951,
+      "duration": 9
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/scrollDecoration/scrollDecoration.css",
+      "type": "script",
+      "transfer": 1555,
+      "encoded": 1255,
+      "duration": 11
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/selections/selections.css",
+      "type": "script",
+      "transfer": 2695,
+      "encoded": 2395,
+      "duration": 11
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/viewCursors/viewCursors.css",
+      "type": "script",
+      "transfer": 2949,
+      "encoded": 2649,
+      "duration": 11
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/wordWrapIndicator/wordWrapIndicator.css",
+      "type": "script",
+      "transfer": 1523,
+      "encoded": 1223,
+      "duration": 15
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/whitespace/whitespace.css",
+      "type": "script",
+      "transfer": 1474,
+      "encoded": 1174,
+      "duration": 11
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/gpu/css/media/decorationCssRuleExtractor.css",
+      "type": "script",
+      "transfer": 1486,
+      "encoded": 1186,
+      "duration": 15
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/controller/editContext/textArea/textAreaEditContext.css",
+      "type": "script",
+      "transfer": 2294,
+      "encoded": 1994,
+      "duration": 15
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/controller/editContext/native/nativeEditContext.css",
+      "type": "script",
+      "transfer": 2598,
+      "encoded": 2298,
+      "duration": 15
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/gpuMark/gpuMark.css",
+      "type": "script",
+      "transfer": 1753,
+      "encoded": 1453,
+      "duration": 15
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/selectBox/selectBox.css",
+      "type": "script",
+      "transfer": 1970,
+      "encoded": 1670,
+      "duration": 15
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/list/list.css",
+      "type": "script",
+      "transfer": 2825,
+      "encoded": 2525,
+      "duration": 19
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/dnd/dnd.css",
+      "type": "script",
+      "transfer": 1961,
+      "encoded": 1661,
+      "duration": 19
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/actionbar/actionbar.css",
+      "type": "script",
+      "transfer": 4381,
+      "encoded": 4081,
+      "duration": 19
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/selectBox/selectBoxCustom.css",
+      "type": "script",
+      "transfer": 5673,
+      "encoded": 5373,
+      "duration": 19
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/hover/hoverWidget.css",
+      "type": "script",
+      "transfer": 5942,
+      "encoded": 5642,
+      "duration": 20
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/dropdown/dropdown.css",
+      "type": "script",
+      "transfer": 2446,
+      "encoded": 2146,
+      "duration": 19
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/contextview/contextview.css",
+      "type": "script",
+      "transfer": 1845,
+      "encoded": 1545,
+      "duration": 23
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/platform/actions/browser/menuEntryActionViewItem.css",
+      "type": "script",
+      "transfer": 4215,
+      "encoded": 3915,
+      "duration": 23
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/toggle/toggle.css",
+      "type": "script",
+      "transfer": 3157,
+      "encoded": 2857,
+      "duration": 23
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/sash/sash.css",
+      "type": "script",
+      "transfer": 4460,
+      "encoded": 4160,
+      "duration": 23
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/splitview/splitview.css",
+      "type": "script",
+      "transfer": 3158,
+      "encoded": 2858,
+      "duration": 23
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/table/table.css",
+      "type": "script",
+      "transfer": 2385,
+      "encoded": 2085,
+      "duration": 23
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/inputbox/inputBox.css",
+      "type": "script",
+      "transfer": 3391,
+      "encoded": 3091,
+      "duration": 26
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/toolbar/toolbar.css",
+      "type": "script",
+      "transfer": 1965,
+      "encoded": 1665,
+      "duration": 27
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/tree/media/tree.css",
+      "type": "script",
+      "transfer": 5204,
+      "encoded": 4904,
+      "duration": 27
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/widget/diffEditor/components/accessibleDiffViewer.css",
+      "type": "script",
+      "transfer": 2655,
+      "encoded": 2355,
+      "duration": 27
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/widget/diffEditor/style.css",
+      "type": "script",
+      "transfer": 17352,
+      "encoded": 17052,
+      "duration": 27
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/button/button.css",
+      "type": "script",
+      "transfer": 6557,
+      "encoded": 6257,
+      "duration": 29
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/keybindingLabel/keybindingLabel.css",
+      "type": "script",
+      "transfer": 2066,
+      "encoded": 1766,
+      "duration": 30
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/countBadge/countBadge.css",
+      "type": "script",
+      "transfer": 1719,
+      "encoded": 1419,
+      "duration": 30
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/iconLabel/iconlabel.css",
+      "type": "script",
+      "transfer": 6307,
+      "encoded": 6007,
+      "duration": 30
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/language/json/json.worker.js?worker_file&type=module",
+      "type": "other",
+      "transfer": 1084,
+      "encoded": 784,
+      "duration": -16
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/languages/features/json/json.worker.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 2790,
+      "encoded": 2490,
+      "duration": 2
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/internal/common/initialize.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 2734,
+      "encoded": 2434,
+      "duration": 2
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/languages/features/json/jsonWorker.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 33761,
+      "encoded": 33461,
+      "duration": 3
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/editor.worker.start.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 12558,
+      "encoded": 12258,
+      "duration": 3
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/jsonLanguageService.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 25798,
+      "encoded": 25498,
+      "duration": 2
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-uri/lib/esm/index.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 69860,
+      "encoded": 69560,
+      "duration": 5
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/jsonLanguageTypes.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 20545,
+      "encoded": 20245,
+      "duration": 6
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-languageserver-textdocument/lib/esm/main.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 57637,
+      "encoded": 57337,
+      "duration": 8
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/worker/webWorkerBootstrap.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 7346,
+      "encoded": 7046,
+      "duration": 7
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/editorWebWorker.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 91812,
+      "encoded": 91512,
+      "duration": 9
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/editorWorkerHost.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 4548,
+      "encoded": 4248,
+      "duration": 10
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonCompletion.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 273316,
+      "encoded": 273016,
+      "duration": 25
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonHover.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 34844,
+      "encoded": 34544,
+      "duration": 26
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonValidation.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 43454,
+      "encoded": 43154,
+      "duration": 27
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonDocumentSymbols.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 82009,
+      "encoded": 81709,
+      "duration": 29
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/parser/jsonParser.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 350489,
+      "encoded": 350189,
+      "duration": 43
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/configuration.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 146363,
+      "encoded": 146063,
+      "duration": 47
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonSchemaService.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 150457,
+      "encoded": 150157,
+      "duration": 49
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonFolding.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 35935,
+      "encoded": 35635,
+      "duration": 51
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonSelectionRanges.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 19422,
+      "encoded": 19122,
+      "duration": 52
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/sort.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 131895,
+      "encoded": 131595,
+      "duration": 54
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/format.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 7586,
+      "encoded": 7286,
+      "duration": 56
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonLinks.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 17388,
+      "encoded": 17088,
+      "duration": 56
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-languageserver-types/lib/esm/main.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 358819,
+      "encoded": 358519,
+      "duration": 62
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/worker/webWorker.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 91106,
+      "encoded": 90806,
+      "duration": 63
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/diff/diff.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 288799,
+      "encoded": 288499,
+      "duration": 66
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/strings.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 443133,
+      "encoded": 442833,
+      "duration": 77
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/range.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 89352,
+      "encoded": 89052,
+      "duration": 80
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/languages/linkComputer.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 83105,
+      "encoded": 82805,
+      "duration": 81
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/languages/supports/inplaceReplaceSupport.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 19767,
+      "encoded": 19467,
+      "duration": 82
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/editorBaseApi.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 15441,
+      "encoded": 15141,
+      "duration": 83
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/stopwatch.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 6857,
+      "encoded": 6557,
+      "duration": 84
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/unicodeTextModelHighlighter.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 54519,
+      "encoded": 54219,
+      "duration": 85
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/linesDiffComputers.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 7152,
+      "encoded": 6852,
+      "duration": 85
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/linesDiffWithFallback.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 16094,
+      "encoded": 15794,
+      "duration": 87
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/languages/defaultDocumentColorsComputer.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 42605,
+      "encoded": 42305,
+      "duration": 88
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/findSectionHeaders.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 53194,
+      "encoded": 52894,
+      "duration": 91
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/textModelSync/textModelSync.impl.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 69420,
+      "encoded": 69120,
+      "duration": 97
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/jsonc-parser/lib/esm/main.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 28443,
+      "encoded": 28143,
+      "duration": 76
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/json.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 11844,
+      "encoded": 11544,
+      "duration": 79
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/strings.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 12583,
+      "encoded": 12283,
+      "duration": 79
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/objects.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 13193,
+      "encoded": 12893,
+      "duration": 80
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/@vscode/l10n/dist/browser.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 7410,
+      "encoded": 7110,
+      "duration": 81
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/colors.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 15546,
+      "encoded": 15246,
+      "duration": 81
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/glob.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 34823,
+      "encoded": 34523,
+      "duration": 63
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/propertyTree.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 16169,
+      "encoded": 15869,
+      "duration": 60
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/errors.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 29159,
+      "encoded": 28859,
+      "duration": 45
+    },
+    {
+      "name": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/event.js?v=2c0e76fb",
+      "type": "script",
+      "transfer": 306662,
+      "encoded": 306362,
+      "duration": 51
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:5173/",
+      "type": "document"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@vite/client",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/main.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@react-refresh",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=98cbe84b",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=98cbe84b",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=7d96d369",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/App.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/store/cloudApi.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/store/projectStore.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/index.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/vite@6.4.6_@types+node@22.2_e01f179e2ccb535d7326612d64fe5bb4/node_modules/vite/dist/client/env.mjs",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/chunk-W3CWFSEN.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/chunk-DC5AMYBS.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/index.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/lucide-react.js?v=a181de0c",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/Panel.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ValidationPanel.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/HistoryPanel.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/SnapshotDiff.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ProjectOverview.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ProjectPanel.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/AccountPanel.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/WorkspaceNavigation.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/store/exportGuard.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/workspace.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/constants.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/types.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/vfs.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/manifest.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/project.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/projectSettings.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/recipes.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/textureAtlas.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/itemTextures.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/textureLibrary.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/builders/item.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/builders/itemTemplates.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/itemCatalog.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/itemEditor.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/itemRename.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/validator.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/pack.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/zustand.js?v=fbe54427",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/store/history.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/store/projectDatabase.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/diff.js?v=4f37918d",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/jsonc-parser.js?v=5582c45a",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/chunk-PX26NXXF.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ItemArt.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/FilesWorkspace.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ItemsWorkspace.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/RecipesWorkspace.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/TexturesWorkspace.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/PngInput.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/Dependencies.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/fflate.js?v=990c76e3",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/ajv.js?v=95ba8548",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/validation/componentRules.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/validation/helpers.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/validation/recipeRules.js",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/FileContent.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/FileTree.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/TexturePanel.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/CreateItemView.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ItemGuiEditor.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ItemsOverview.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/RecipeEditor.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/PixelEditor.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/TextureDetailPanel.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/TextureStatusBadge.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/monaco/model.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/ComponentInspector.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/ComponentPanel.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/ComponentPicker.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/IdentityInspector.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/ItemPreview.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/itemEditorUtils.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/PixelCanvas.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/PixelPreview.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/pixelBuffer.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/pngCodec.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/tools.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/IssueLine.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/viewTransform.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/cloud/auth/me",
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/MonacoCodeEditor.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/monaco/setup.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/monaco-editor_editor_editor__api__js.js?v=4ad00f99",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/monaco-editor_features_register__all__js.js?v=dd1a9fee",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/monaco-editor_languages_definitions_javascript_register__js.js?v=5dc3a299",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/monaco-editor_languages_definitions_typescript_register__js.js?v=d5c022cb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/monaco-editor_languages_features_json_register__js.js?v=a1db20f2",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/editor.worker.js?worker",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/language/json/json.worker.js?worker",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/chunk-DL4BWTMW.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/chunk-J4GOOAP7.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/chunk-FFKYZKQ4.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/codicons/codicon/codicon.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/chunk-4356DZAC.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/standalone/browser/standalone-tokens.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/platform/hover/browser/hover.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/standalone/browser/quickInput/standaloneQuickInput.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/platform/quickinput/browser/media/quickInput.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/progressbar/progressbar.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/widget/markdownRenderer/browser/renderedMarkdown.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/widget/multiDiffEditor/style.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/anchorSelect/browser/anchorSelect.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/bracketMatching/browser/bracketMatching.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/inlineProgress/browser/inlineProgressWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/message/browser/messageController.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/platform/actionWidget/browser/actionWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/toggle/switch.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/platform/opener/browser/link.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/dropOrPasteInto/browser/postEditWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/codicons/codicon/codicon-modifiers.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/symbolIcons/browser/symbolIcons.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/codeAction/browser/lightBulbWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/codelens/browser/codelensWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/find/browser/findWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/findinput/findInput.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/colorPicker/browser/colorPicker.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/peekView/browser/media/peekViewWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/zoneWidget/browser/zoneWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/gotoSymbol/browser/peek/referencesWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/hover/browser/hover.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/dnd/browser/dnd.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/floatingMenu/browser/floatingMenu.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/folding/browser/folding.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/gotoError/browser/media/gotoErrorWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/severityIcon/media/severityIcon.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/gotoSymbol/browser/link/goToDefinitionAtPosition.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/snippet/browser/snippetSession.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/rename/browser/renameWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/suggest/browser/media/suggest.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/inlineCompletions/browser/view/ghostText/ghostTextView.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/stickyScroll/browser/stickyScroll.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/view.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/inPlaceReplace/browser/inPlaceReplace.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/standalone/browser/inspectTokens/inspectTokens.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/standalone/browser/iPadShowKeyboard/iPadShowKeyboard.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/linkedEditing/browser/linkedEditing.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/links/browser/links.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/middleScroll/browser/middleScroll.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/find/browser/findOptionsWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/parameterHints/browser/parameterHints.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/placeholderText/browser/placeholderText.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/contrib/unicodeHighlighter/browser/bannerController.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/widget/codeEditor/editor.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/scrollbar/media/scrollbars.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/aria/aria.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/blockDecorations/blockDecorations.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/currentLineHighlight/currentLineHighlight.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/decorations/decorations.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/glyphMargin/glyphMargin.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/indentGuides/indentGuides.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/lineNumbers/lineNumbers.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/mouseCursor/mouseCursor.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/viewLines/viewLines.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/linesDecorations/linesDecorations.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/margin/margin.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/marginDecorations/marginDecorations.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/minimap/minimap.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/overlayWidgets/overlayWidgets.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/rulers/rulers.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/scrollDecoration/scrollDecoration.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/selections/selections.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/viewCursors/viewCursors.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/whitespace/whitespace.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/wordWrapIndicator/wordWrapIndicator.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/gpu/css/media/decorationCssRuleExtractor.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/controller/editContext/textArea/textAreaEditContext.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/controller/editContext/native/nativeEditContext.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/viewParts/gpuMark/gpuMark.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/selectBox/selectBox.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/list/list.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/dnd/dnd.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/selectBox/selectBoxCustom.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/actionbar/actionbar.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/hover/hoverWidget.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/dropdown/dropdown.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/contextview/contextview.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/platform/actions/browser/menuEntryActionViewItem.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/sash/sash.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/toggle/toggle.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/splitview/splitview.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/table/table.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/inputbox/inputBox.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/tree/media/tree.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/toolbar/toolbar.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/widget/diffEditor/components/accessibleDiffViewer.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/browser/widget/diffEditor/style.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/button/button.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/keybindingLabel/keybindingLabel.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/countBadge/countBadge.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/iconLabel/iconlabel.css",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/jsonMode-6QHTSDVF.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/language/json/json.worker.js?worker_file&type=module",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/vite@6.4.6_@types+node@22.2_e01f179e2ccb535d7326612d64fe5bb4/node_modules/vite/dist/client/env.mjs",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/languages/features/json/json.worker.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/internal/common/initialize.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/languages/features/json/jsonWorker.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/editor.worker.start.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/jsonLanguageService.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-uri/lib/esm/index.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/jsonLanguageTypes.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-languageserver-textdocument/lib/esm/main.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/worker/webWorkerBootstrap.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/editorWebWorker.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/editorWorkerHost.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonCompletion.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonHover.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonValidation.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonDocumentSymbols.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/parser/jsonParser.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/configuration.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonSchemaService.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonFolding.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonSelectionRanges.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/sort.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/format.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/services/jsonLinks.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-languageserver-types/lib/esm/main.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/worker/webWorker.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/diff/diff.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/strings.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/range.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/languages/linkComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/languages/supports/inplaceReplaceSupport.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/editorBaseApi.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/stopwatch.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/unicodeTextModelHighlighter.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/linesDiffComputers.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/linesDiffWithFallback.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/languages/defaultDocumentColorsComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/findSectionHeaders.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/textModelSync/textModelSync.impl.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/jsonc-parser/lib/esm/main.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/json.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/strings.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/objects.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/@vscode/l10n/dist/browser.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/colors.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/editor.worker.js?worker_file&type=module",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/glob.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/vscode-json-languageservice/lib/esm/utils/propertyTree.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/errors.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/event.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/lifecycle.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/platform.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/diff/diffChange.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/hash.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/cache.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/lazy.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/position.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/characterClassifier.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/cancellation.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/keyCodes.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/uri.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/selection.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/languages.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/standalone/standaloneEnums.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/model/textModelSearch.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/assert.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/wordHelper.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/legacyLinesDiffComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/externalLinesDiffComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/verifyLinesDiff.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/color.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/async.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/model/mirrorTextModel.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/jsonc-parser/lib/esm/impl/format.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/jsonc-parser/lib/esm/impl/parser.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/jsonc-parser/lib/esm/impl/scanner.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/functional.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/linkedList.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/process.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/iterator.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/nls.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/buffer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/uint.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/path.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/codicons.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/tokenizationRegistry.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/wordCharacterClassifier.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/model.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/linesDiffComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/rangeMapping.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/ranges/lineRange.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/arrays.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/ranges/offsetRange.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/text/abstractText.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/dynamicProgrammingDiffing.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/myersDiffAlgorithm.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/computeMovedLines.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/heuristicSequenceOptimizations.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/lineSequence.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/linesSliceCharSequence.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/text/positionToOffset.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/@vscode/diff/dist/api.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/symbols.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/model/prefixSumComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/jsonc-parser/lib/esm/impl/string-intern.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/types.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/codiconsUtil.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/codiconsLibrary.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/date.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/map.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/objects.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/arraysFind.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/edits/textEdit.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/text/textLength.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/text/positionToOffsetImpl.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/utils.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/edits/stringEdit.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/@vscode/diff/dist/defaultLinesDiffComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/edits/edit.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/vite@6.4.6_@types+node@22.2_e01f179e2ccb535d7326612d64fe5bb4/node_modules/vite/dist/client/env.mjs",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/internal/common/initialize.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/editor.worker.start.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/worker/webWorkerBootstrap.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/editorWebWorker.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/editorWorkerHost.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/worker/webWorker.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/diff/diff.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/strings.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/range.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/languages/linkComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/languages/supports/inplaceReplaceSupport.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/editorBaseApi.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/stopwatch.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/unicodeTextModelHighlighter.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/linesDiffComputers.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/linesDiffWithFallback.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/languages/defaultDocumentColorsComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/findSectionHeaders.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/services/textModelSync/textModelSync.impl.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/errors.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/event.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/lifecycle.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/platform.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/cache.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/lazy.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/position.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/characterClassifier.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/cancellation.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/keyCodes.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/uri.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/selection.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/languages.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/standalone/standaloneEnums.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/model/textModelSearch.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/assert.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/wordHelper.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/legacyLinesDiffComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/externalLinesDiffComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/verifyLinesDiff.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/color.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/diff/diffChange.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/hash.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/async.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/model/mirrorTextModel.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/browser/ui/codicons/codicon/codicon.ttf",
+      "type": "font"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/functional.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/linkedList.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/process.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/path.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/codicons.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/tokenizationRegistry.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/nls.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/wordCharacterClassifier.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/model.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/iterator.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/linesDiffComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/rangeMapping.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/ranges/lineRange.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/arrays.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/ranges/offsetRange.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/text/abstractText.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/dynamicProgrammingDiffing.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/myersDiffAlgorithm.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/computeMovedLines.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/heuristicSequenceOptimizations.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/lineSequence.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/linesSliceCharSequence.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/text/positionToOffset.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/@vscode/diff/dist/api.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/buffer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/symbols.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/model/prefixSumComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/uint.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/codiconsUtil.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/codiconsLibrary.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/date.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/map.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/objects.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/types.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/edits/textEdit.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/base/common/arraysFind.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/text/textLength.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/text/positionToOffsetImpl.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/diff/defaultLinesDiffComputer/utils.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/edits/stringEdit.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/external/@vscode/diff/dist/defaultLinesDiffComputer.js?v=2c0e76fb",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/monaco-editor@0.58.0/node_modules/monaco-editor/esm/vs/editor/common/core/edits/edit.js?v=2c0e76fb",
+      "type": "script"
+    }
+  ]
+}

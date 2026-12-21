@@ -1,0 +1,190 @@
+{
+  "results": [
+    {
+      "name": "S0 新建项目并创建两个物品",
+      "ok": true,
+      "detail": "items=BP/items/alpha_blade.json,BP/items/beta_blade.json"
+    },
+    {
+      "name": "S1 贴图库初始三状态区分（默认占位图）",
+      "ok": true,
+      "detail": "贴图编辑器 2 项 · 0 真实 / 2 占位 / 0 缺失 上传 PNG 清理零引用 新建贴图 全部 (2) 真实贴图 (0) 默认占位图 (2) 缺失贴图 (0) 默认占位图 默认占位图 alpha_blade.png 1 × 1 px RP/textures/items/alpha_blade.png 1 件物品引用 atlas 键：p1t_alpha_blade 详情 · 1 引用 另存 默认占位图 默认占位图 beta_bla"
+    },
+    {
+      "name": "A1 新建贴图 16×16 + 默认视图/网格/保存状态",
+      "ok": true,
+      "detail": "size=16 × 16 px zoom=3200%"
+    },
+    {
+      "name": "A2 画笔单像素绘制",
+      "ok": true,
+      "detail": "pixel(2,3)=52,211,153,255"
+    },
+    {
+      "name": "A3 连续拖动绘制（无断点）",
+      "ok": true,
+      "detail": "x=4..10 painted"
+    },
+    {
+      "name": "A4 橡皮擦真正透明 + 工具选中态",
+      "ok": true,
+      "detail": "erased (6,4),(7,4) alpha=0"
+    },
+    {
+      "name": "A5 填充透明区域与颜色边界",
+      "ok": true,
+      "detail": "transparent region filled red; green pixels preserved"
+    },
+    {
+      "name": "A6 撤销/重做按钮",
+      "ok": true,
+      "detail": "undo/redo restored states"
+    },
+    {
+      "name": "A7 取色器取色后自动切回画笔",
+      "ok": true,
+      "detail": "sampled #34d399 alpha 255 -> pencil"
+    },
+    {
+      "name": "A8 HEX 校验 / 颜色选择器 / 不透明度 128 绘制",
+      "ok": true,
+      "detail": "pixel(12,12)~[255,0,169,128]"
+    },
+    {
+      "name": "A9 键盘 Ctrl+Z / Ctrl+Y",
+      "ok": true,
+      "detail": "keyboard undo/redo ok"
+    },
+    {
+      "name": "A10 像素网格开关（视觉重绘）",
+      "ok": true,
+      "detail": "grid on/off changes rendered pixels"
+    },
+    {
+      "name": "A11 缩放按钮与滚轮光标锚点缩放",
+      "ok": true,
+      "detail": "wheel 32.00 -> 44.51, anchor pixel 8,7"
+    },
+    {
+      "name": "A12 平移：空格+拖动 与 中键拖动",
+      "ok": true,
+      "detail": "space pan 191,112 -> 251,152; middle -> 221,132"
+    },
+    {
+      "name": "A13 缩放/平移后精确绘制单个像素 + 重置视图/适应画布",
+      "ok": true,
+      "detail": "zoom 2.25 precise paint at (11,9); fit zoom 32"
+    },
+    {
+      "name": "A14 修改尺寸确认：取消/缩小裁剪/放大保留/撤销",
+      "ok": true,
+      "detail": "cancel/confirm shrink/grow/undo + limit validated"
+    },
+    {
+      "name": "A15 保存新贴图并校验项目数据",
+      "ok": true,
+      "detail": "PNG RGBA8 16x16 saved; alpha128 & transparent preserved"
+    },
+    {
+      "name": "A16 重新打开像素一致 + 更新原图",
+      "ok": true,
+      "detail": "reopen identical; update original persisted"
+    },
+    {
+      "name": "A17 新建 32×32 贴图（其他尺寸）",
+      "ok": true,
+      "detail": "pixel_beta_32.png 32x32 saved"
+    },
+    {
+      "name": "A18 PNG 上传与自动命名/重名",
+      "ok": true,
+      "detail": "upload-test + upload-test_2 created"
+    },
+    {
+      "name": "A19 编辑已有上传 PNG（解码像素一致 + 更新原图）",
+      "ok": true,
+      "detail": "existing uploaded PNG edited & saved"
+    },
+    {
+      "name": "B1 两个物品绑定同一贴图（共享）",
+      "ok": true,
+      "detail": "shared key=p1t_pixel_alpha, old keys removed, orphan PNGs kept"
+    },
+    {
+      "name": "B2 换绑其中一个物品不影响另一物品（旧 atlas 条目保留）",
+      "ok": true,
+      "detail": "alpha=p1t_upload_test upload-test; beta=p1t_pixel_alpha pixel_alpha"
+    },
+    {
+      "name": "B3 两个物品都换绑后旧 atlas 条目清理、旧 PNG 保留为孤儿",
+      "ok": true,
+      "detail": "shared key retained; old key removed; orphan PNG kept"
+    },
+    {
+      "name": "B4 删除贴图检查引用（被引用禁用 / 零引用可删）",
+      "ok": true,
+      "detail": "referenced blocked; zero-ref delete removed file & atlas entries; no dangling"
+    },
+    {
+      "name": "B5 清理零引用：列出影响范围、确认清理、撤销/重做",
+      "ok": true,
+      "detail": "listed 3 orphans + 0 stale keys; cleanup/undo/redo ok"
+    },
+    {
+      "name": "B6 物品面板替换原图：提示共享影响并同步所有引用",
+      "ok": true,
+      "detail": "shared replace warned 2 items; both previews updated; alpha128 preserved"
+    },
+    {
+      "name": "B7 新建 pixel_swap（含半透明像素）并通过物品面板选择已有贴图",
+      "ok": true,
+      "detail": "alpha=p1t_pixel_swap pixel_swap; beta=p1t_upload_test upload-test retained"
+    },
+    {
+      "name": "B8 换绑最后一个共享物品后清理旧 key，再清理孤儿 PNG",
+      "ok": true,
+      "detail": "old key removed; orphan upload-test cleaned; pixel_swap kept"
+    },
+    {
+      "name": "B9 缺失贴图（未注册图标键）识别与修复",
+      "ok": true,
+      "detail": "missing detected, P0 error shown, repair via upload succeeded, rebound & cleaned"
+    },
+    {
+      "name": "E1 回归：P1 物品编辑器三栏与贴图入口",
+      "ok": true,
+      "detail": "three columns + texture entry + item preview texture ok"
+    },
+    {
+      "name": "E2 回归：P0 校验面板可打开且无错误",
+      "ok": true,
+      "detail": "validation ok: 校验通过"
+    },
+    {
+      "name": "E3 自动保存/IndexedDB 刷新恢复",
+      "ok": true,
+      "detail": "reload restored project & texture pixels"
+    },
+    {
+      "name": "D1 响应式 1920/1366/768/390 截图与溢出检查",
+      "ok": true,
+      "detail": "1920: canvas 894x735, dialog 1280x896 | 1366: canvas 894x561, dialog 1280x722 | 768: canvas 383x715, dialog 737x896 | 390: canvas 388x357, dialog 390x844"
+    },
+    {
+      "name": "D2 触屏指针事件：单指绘制与双指缩放平移（合成 PointerEvent）",
+      "ok": true,
+      "detail": "touch paint ok; pinch zoom 32.0 -> 64.0"
+    },
+    {
+      "name": "C1 导出 .mcaddon 并解压验证 PNG / atlas / 引用",
+      "ok": true,
+      "detail": "size=2864; atlas keys=p1t_pixel_swap; exported PNGs=pixel_swap.png"
+    },
+    {
+      "name": "C2 导入 .mcaddon 回环：贴图库与编辑器像素一致",
+      "ok": true,
+      "detail": "roundtrip import ok; pixels identical"
+    }
+  ],
+  "errors": []
+}

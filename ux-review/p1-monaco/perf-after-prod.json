@@ -1,0 +1,160 @@
+{
+  "base": "http://127.0.0.1:4173",
+  "firstOpenMs": 411,
+  "requestsBeforeOpenJson": 4,
+  "totalRequests": 24,
+  "externalRequests": 0,
+  "monacoResources": [
+    {
+      "name": "/assets/index-BS4R7Waa.js",
+      "initiator": "script",
+      "transferSize": 300,
+      "encodedBodySize": 211121,
+      "duration": 6
+    },
+    {
+      "name": "/assets/index-MUUSt5rQ.css",
+      "initiator": "link",
+      "transferSize": 300,
+      "encodedBodySize": 11099,
+      "duration": 2
+    },
+    {
+      "name": "/assets/monaco-editor.js",
+      "initiator": "fetch",
+      "transferSize": 300,
+      "encodedBodySize": 0,
+      "duration": 3
+    },
+    {
+      "name": "/assets/monaco-editor.js",
+      "initiator": "script",
+      "transferSize": 300,
+      "encodedBodySize": 1071797,
+      "duration": 15
+    },
+    {
+      "name": "/assets/MonacoCodeEditor-C2-Y6wBT.css",
+      "initiator": "link",
+      "transferSize": 300,
+      "encodedBodySize": 28439,
+      "duration": 3
+    },
+    {
+      "name": "/assets/jsonMode-D4dxFyex.js",
+      "initiator": "script",
+      "transferSize": 300,
+      "encodedBodySize": 17849,
+      "duration": 3
+    },
+    {
+      "name": "/assets/json.worker-D3GCTToh.js",
+      "initiator": "other",
+      "transferSize": 300,
+      "encodedBodySize": 129513,
+      "duration": -6
+    }
+  ],
+  "requests": [
+    {
+      "url": "/",
+      "type": "document"
+    },
+    {
+      "url": "/assets/index-BS4R7Waa.js",
+      "type": "script"
+    },
+    {
+      "url": "/assets/index-MUUSt5rQ.css",
+      "type": "stylesheet"
+    },
+    {
+      "url": "/api/cloud/auth/me",
+      "type": "fetch"
+    },
+    {
+      "url": "/assets/monaco-editor.js",
+      "type": "fetch"
+    },
+    {
+      "url": "/assets/monaco-editor.js",
+      "type": "script"
+    },
+    {
+      "url": "/assets/MonacoCodeEditor-C2-Y6wBT.css",
+      "type": "stylesheet"
+    },
+    {
+      "url": "/assets/jsonMode-D4dxFyex.js",
+      "type": "script"
+    },
+    {
+      "url": "/assets/json.worker-D3GCTToh.js",
+      "type": "script"
+    },
+    {
+      "url": "/assets/editor.worker-BahPtb1w.js",
+      "type": "script"
+    },
+    {
+      "url": "/assets/codicon-MIjLT6Vj.ttf",
+      "type": "font"
+    },
+    {
+      "url": "/assets/editor.worker-BahPtb1w.js",
+      "type": "script"
+    },
+    {
+      "url": "/assets/editor.worker-BahPtb1w.js",
+      "type": "script"
+    },
+    {
+      "url": "/assets/editor.worker-BahPtb1w.js",
+      "type": "script"
+    },
+    {
+      "url": "/assets/editor.worker-BahPtb1w.js",
+      "type": "script"
+    },
+    {
+      "url": "/",
+      "type": "document"
+    },
+    {
+      "url": "/assets/index-BS4R7Waa.js",
+      "type": "script"
+    },
+    {
+      "url": "/assets/index-MUUSt5rQ.css",
+      "type": "stylesheet"
+    },
+    {
+      "url": "/api/cloud/auth/me",
+      "type": "fetch"
+    },
+    {
+      "url": "/assets/monaco-editor.js",
+      "type": "fetch"
+    },
+    {
+      "url": "/assets/monaco-editor.js",
+      "type": "script"
+    },
+    {
+      "url": "/assets/MonacoCodeEditor-C2-Y6wBT.css",
+      "type": "stylesheet"
+    },
+    {
+      "url": "/assets/jsonMode-D4dxFyex.js",
+      "type": "script"
+    },
+    {
+      "url": "/assets/json.worker-D3GCTToh.js",
+      "type": "script"
+    }
+  ],
+  "workers": [
+    "/assets/json.worker-D3GCTToh.js",
+    "/assets/editor.worker-BahPtb1w.js"
+  ]
+}

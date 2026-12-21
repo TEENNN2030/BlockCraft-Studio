@@ -1,4 +1,9 @@
 import type { VirtualFileSystem } from "../vfs.js";
+import {
+  extractIconKey as extractItemIconKey,
+  readItemTextureAtlas,
+  writeItemTextureAtlas,
+} from "./textureAtlas.js";
 
 export type ItemMenuCategory = "equipment" | "items" | "nature" | "construction" | "none";
 
@@ -175,6 +180,15 @@ export function updateItemMeta(
   }
 
   const langKey = `item.${identifier}.name`;
+  if (patch.displayNameZh !== undefined || patch.displayNameEn !== undefined) {
+    // Items imported without a display_name component still get one once the
+    // user edits a name in the visual editor.
+    if (!itemBlock.components) itemBlock.components = {};
+    if (!("minecraft:display_name" in itemBlock.components)) {
+      itemBlock.components["minecraft:display_name"] = { value: langKey };
+      vfs.writeJson(path, raw);
+    }
+  }
   if (patch.displayNameZh !== undefined) {
     const zh = vfs.readText("RP/texts/zh_CN.lang") ?? "";
     vfs.writeText("RP/texts/zh_CN.lang", upsertLangLine(zh, langKey, patch.displayNameZh));
@@ -183,22 +197,6 @@ export function updateItemMeta(
     const en = vfs.readText("RP/texts/en_US.lang") ?? "";
     vfs.writeText("RP/texts/en_US.lang", upsertLangLine(en, langKey, patch.displayNameEn));
   }
-}
-
-function extractItemIconKey(iconComponent: unknown): string | undefined {
-  if (typeof iconComponent === "string") return iconComponent;
-  if (
-    iconComponent &&
-    typeof iconComponent === "object" &&
-    "textures" in iconComponent &&
-    iconComponent.textures &&
-    typeof iconComponent.textures === "object" &&
-    "default" in iconComponent.textures &&
-    typeof iconComponent.textures.default === "string"
-  ) {
-    return iconComponent.textures.default;
-  }
-  return undefined;
 }
 
 export function listRegisteredItems(
@@ -271,5 +269,37 @@ export function listRegisteredItems(
 
 export function deleteItemFile(vfs: VirtualFileSystem, path: string): boolean {
   if (!isItemFilePath(path)) return false;
-  return vfs.delete(path);
+  let iconKey: string | undefined;
+  try {
+    const parsed = parseItemDocument(vfs, path);
+    if (parsed.ok) iconKey = extractItemIconKey(parsed.doc.components["minecraft:icon"]);
+  } catch {
+    iconKey = undefined;
+  }
+  const deleted = vfs.delete(path);
+  // Remove the atlas entry left behind when no other item uses the same icon key.
+  // The PNG file itself is kept; zero-reference files are cleaned up explicitly.
+  if (deleted && iconKey) {
+    try {
+      const atlas = readItemTextureAtlas(vfs);
+      if (iconKey in atlas.texture_data) {
+        let stillUsed = false;
+        for (const other of vfs.listFiles("BP/items/")) {
+          if (!other.endsWith(".json")) continue;
+          const parsed = parseItemDocument(vfs, other);
+          if (parsed.ok && extractItemIconKey(parsed.doc.components["minecraft:icon"]) === iconKey) {
+            stillUsed = true;
+            break;
+          }
+        }
+        if (!stillUsed) {
+          delete atlas.texture_data[iconKey];
+          writeItemTextureAtlas(vfs, atlas);
+        }
+      }
+    } catch {
+      // Ignore malformed atlas files; the validator will surface them.
+    }
+  }
+  return deleted;
 }

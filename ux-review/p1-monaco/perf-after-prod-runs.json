@@ -1,0 +1,143 @@
+{
+  "base": "http://127.0.0.1:4173",
+  "runs": [
+    {
+      "visibleMs": 404,
+      "diagReadyMs": 406,
+      "requestsBeforeOpen": 4,
+      "requestsDuringOpen": 7,
+      "external": 0,
+      "openRequests": [
+        "/assets/monaco-editor.js",
+        "/assets/monaco-editor.js",
+        "/assets/MonacoCodeEditor-C2-Y6wBT.css",
+        "/assets/jsonMode-D4dxFyex.js",
+        "/assets/json.worker-D3GCTToh.js",
+        "/assets/editor.worker-BahPtb1w.js",
+        "/assets/codicon-MIjLT6Vj.ttf"
+      ],
+      "monacoResources": [
+        {
+          "name": "/assets/monaco-editor.js",
+          "encoded": 0
+        },
+        {
+          "name": "/assets/monaco-editor.js",
+          "encoded": 1071797
+        },
+        {
+          "name": "/assets/MonacoCodeEditor-C2-Y6wBT.css",
+          "encoded": 28439
+        },
+        {
+          "name": "/assets/jsonMode-D4dxFyex.js",
+          "encoded": 17849
+        },
+        {
+          "name": "/assets/json.worker-D3GCTToh.js",
+          "encoded": 129513
+        },
+        {
+          "name": "/assets/editor.worker-BahPtb1w.js",
+          "encoded": 91492
+        },
+        {
+          "name": "/assets/codicon-MIjLT6Vj.ttf",
+          "encoded": 154520
+        }
+      ]
+    },
+    {
+      "visibleMs": 417,
+      "diagReadyMs": 418,
+      "requestsBeforeOpen": 4,
+      "requestsDuringOpen": 7,
+      "external": 0,
+      "openRequests": [
+        "/assets/monaco-editor.js",
+        "/assets/monaco-editor.js",
+        "/assets/MonacoCodeEditor-C2-Y6wBT.css",
+        "/assets/jsonMode-D4dxFyex.js",
+        "/assets/json.worker-D3GCTToh.js",
+        "/assets/editor.worker-BahPtb1w.js",
+        "/assets/codicon-MIjLT6Vj.ttf"
+      ],
+      "monacoResources": [
+        {
+          "name": "/assets/monaco-editor.js",
+          "encoded": 0
+        },
+        {
+          "name": "/assets/monaco-editor.js",
+          "encoded": 1071797
+        },
+        {
+          "name": "/assets/MonacoCodeEditor-C2-Y6wBT.css",
+          "encoded": 28439
+        },
+        {
+          "name": "/assets/jsonMode-D4dxFyex.js",
+          "encoded": 17849
+        },
+        {
+          "name": "/assets/json.worker-D3GCTToh.js",
+          "encoded": 129513
+        },
+        {
+          "name": "/assets/editor.worker-BahPtb1w.js",
+          "encoded": 91492
+        },
+        {
+          "name": "/assets/codicon-MIjLT6Vj.ttf",
+          "encoded": 154520
+        }
+      ]
+    },
+    {
+      "visibleMs": 433,
+      "diagReadyMs": 436,
+      "requestsBeforeOpen": 4,
+      "requestsDuringOpen": 7,
+      "external": 0,
+      "openRequests": [
+        "/assets/monaco-editor.js",
+        "/assets/monaco-editor.js",
+        "/assets/MonacoCodeEditor-C2-Y6wBT.css",
+        "/assets/jsonMode-D4dxFyex.js",
+        "/assets/json.worker-D3GCTToh.js",
+        "/assets/editor.worker-BahPtb1w.js",
+        "/assets/codicon-MIjLT6Vj.ttf"
+      ],
+      "monacoResources": [
+        {
+          "name": "/assets/monaco-editor.js",
+          "encoded": 0
+        },
+        {
+          "name": "/assets/monaco-editor.js",
+          "encoded": 1071797
+        },
+        {
+          "name": "/assets/MonacoCodeEditor-C2-Y6wBT.css",
+          "encoded": 28439
+        },
+        {
+          "name": "/assets/jsonMode-D4dxFyex.js",
+          "encoded": 17849
+        },
+        {
+          "name": "/assets/json.worker-D3GCTToh.js",
+          "encoded": 129513
+        },
+        {
+          "name": "/assets/editor.worker-BahPtb1w.js",
+          "encoded": 91492
+        },
+        {
+          "name": "/assets/codicon-MIjLT6Vj.ttf",
+          "encoded": 154520
+        }
+      ]
+    }
+  ]
+}

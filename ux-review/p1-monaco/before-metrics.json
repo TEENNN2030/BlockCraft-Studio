@@ -1,0 +1,627 @@
+{
+  "elapsed": 5922,
+  "ok": true,
+  "external": [
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/loader.js",
+      "type": "script",
+      "transfer": 9709,
+      "encoded": 9409,
+      "duration": 432
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/editor/editor.main.js",
+      "type": "script",
+      "transfer": 16169,
+      "encoded": 15869,
+      "duration": 717
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/nls.messages-loader.js",
+      "type": "script",
+      "transfer": 491,
+      "encoded": 191,
+      "duration": 115
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-DO3azKX8.js",
+      "type": "script",
+      "transfer": 1101,
+      "encoded": 801,
+      "duration": 2181
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-qLAYrEOP.js",
+      "type": "script",
+      "transfer": 1206,
+      "encoded": 906,
+      "duration": 327
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-D2OdxNBt.js",
+      "type": "script",
+      "transfer": 1732,
+      "encoded": 1432,
+      "duration": 326
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-EcChJV6a.js",
+      "type": "script",
+      "transfer": 950,
+      "encoded": 650,
+      "duration": 391
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/basic-languages/monaco.contribution.js",
+      "type": "script",
+      "transfer": 3722,
+      "encoded": 3422,
+      "duration": 327
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/editor.api-CalNCsUg.js",
+      "type": "script",
+      "transfer": 738049,
+      "encoded": 737749,
+      "duration": 4017
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/workers-DcJshg-q.js",
+      "type": "script",
+      "transfer": 824,
+      "encoded": 524,
+      "duration": 391
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/editor/editor.main.css",
+      "type": "link",
+      "transfer": 87231,
+      "encoded": 86931,
+      "duration": 305
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/jsonMode-DULH5oaX.js",
+      "type": "script",
+      "transfer": 4324,
+      "encoded": 4024,
+      "duration": 283
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/lspLanguageFeatures-kM9O9rjY.js",
+      "type": "script",
+      "transfer": 7218,
+      "encoded": 6918,
+      "duration": 148
+    }
+  ],
+  "localMonaco": [
+    {
+      "name": "http://127.0.0.1:5173/node_modules/.vite/deps/@monaco-editor_react.js?v=709b32e4",
+      "type": "script",
+      "transfer": 26859,
+      "encoded": 26559,
+      "duration": 14
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/loader.js",
+      "type": "script",
+      "transfer": 9709,
+      "encoded": 9409,
+      "duration": 432
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/editor/editor.main.js",
+      "type": "script",
+      "transfer": 16169,
+      "encoded": 15869,
+      "duration": 717
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/nls.messages-loader.js",
+      "type": "script",
+      "transfer": 491,
+      "encoded": 191,
+      "duration": 115
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-DO3azKX8.js",
+      "type": "script",
+      "transfer": 1101,
+      "encoded": 801,
+      "duration": 2181
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-qLAYrEOP.js",
+      "type": "script",
+      "transfer": 1206,
+      "encoded": 906,
+      "duration": 327
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-D2OdxNBt.js",
+      "type": "script",
+      "transfer": 1732,
+      "encoded": 1432,
+      "duration": 326
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-EcChJV6a.js",
+      "type": "script",
+      "transfer": 950,
+      "encoded": 650,
+      "duration": 391
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/basic-languages/monaco.contribution.js",
+      "type": "script",
+      "transfer": 3722,
+      "encoded": 3422,
+      "duration": 327
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/editor.api-CalNCsUg.js",
+      "type": "script",
+      "transfer": 738049,
+      "encoded": 737749,
+      "duration": 4017
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/workers-DcJshg-q.js",
+      "type": "script",
+      "transfer": 824,
+      "encoded": 524,
+      "duration": 391
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/editor/editor.main.css",
+      "type": "link",
+      "transfer": 87231,
+      "encoded": 86931,
+      "duration": 305
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/jsonMode-DULH5oaX.js",
+      "type": "script",
+      "transfer": 4324,
+      "encoded": 4024,
+      "duration": 283
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/lspLanguageFeatures-kM9O9rjY.js",
+      "type": "script",
+      "transfer": 7218,
+      "encoded": 6918,
+      "duration": 148
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:5173/",
+      "type": "document"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@vite/client",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/main.tsx?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@react-refresh",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/App.tsx?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/store/cloudApi.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/store/projectStore.ts?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/index.css?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/node_modules/.pnpm/vite@6.4.6_@types+node@22.2_e01f179e2ccb535d7326612d64fe5bb4/node_modules/vite/dist/client/env.mjs",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/chunk-HG46VPQK.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/chunk-G3PMV62Z.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/index.js?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/zustand.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/store/history.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/store/projectDatabase.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/lucide-react.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/Panel.tsx?t=1797847827494",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ValidationPanel.tsx?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/HistoryPanel.tsx?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/SnapshotDiff.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ProjectOverview.tsx?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ProjectPanel.tsx?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/AccountPanel.tsx?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/WorkspaceNavigation.tsx?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/store/exportGuard.ts?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/workspace.ts?t=1797850162987",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/constants.js?t=1797850162710",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/types.js?t=1797850162724",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/vfs.js?t=1797850162750",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/manifest.js?t=1797850162762",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/project.js?t=1797850162773",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/projectSettings.js?t=1797850162791",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/recipes.js?t=1797850162807",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/textureAtlas.js?t=1797850162823",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/itemTextures.js?t=1797850162874",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/textureLibrary.js?t=1797850162861",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/builders/item.js?t=1797850162892",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/builders/itemTemplates.js?t=1797850162914",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/itemCatalog.js?t=1797850162902",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/itemEditor.js?t=1797850162838",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/components/itemRename.js?t=1797850162924",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/validator.js?t=1797850162970",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/pack.js?t=1797850162979",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/chunk-KDZQRKY3.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/jsonc-parser.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/PngInput.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/Dependencies.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ItemArt.tsx?t=1797844341397",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/FilesWorkspace.tsx?t=1797848632194",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ItemsWorkspace.tsx?t=1797848482300",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/RecipesWorkspace.tsx?t=1797847827494",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/TexturesWorkspace.tsx?t=1797848632194",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/diff.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/fflate.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/ajv.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/validation/componentRules.js?t=1797850162944",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/validation/helpers.js?t=1797850162931",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/@fs/A:/YY/BlockCraft-Studio/packages/bedrock/dist/validation/recipeRules.js?t=1797850162957",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/FileContent.tsx?t=1797847274090",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/FileTree.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/TexturePanel.tsx?t=1797848482300",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/CreateItemView.tsx?t=1797847274090",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ItemGuiEditor.tsx?t=1797848482300",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/ItemsOverview.tsx?t=1797847274090",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/RecipeEditor.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/PixelEditor.tsx?t=1797848097956",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/TextureDetailPanel.tsx?t=1797848628718",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/TextureStatusBadge.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/node_modules/.vite/deps/@monaco-editor_react.js?v=709b32e4",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/RecipeEditor.tsx?t=1797847827494",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/ComponentInspector.tsx?t=1797847274090",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/ComponentPanel.tsx?t=1797847180487",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/ComponentPicker.tsx?t=1797847827494",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/IdentityInspector.tsx?t=1797848482300",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/ItemPreview.tsx?t=1797847180487",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/itemEditorUtils.ts?t=1797847180487",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/PngInput.tsx?t=1797847180487",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/PixelCanvas.tsx?t=1797848097956",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/PixelPreview.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/pixelBuffer.ts?t=1797848097956",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/pngCodec.ts?t=1797848097956",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/tools.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/itemEditorUtils.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/IssueLine.tsx",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/item-editor/itemEditorUtils.ts?t=1797844341397",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/src/components/texture-editor/viewTransform.ts",
+      "type": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/cloud/auth/me",
+      "type": "fetch"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/loader.js",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/editor/editor.main.js",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/nls.messages-loader.js",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-DO3azKX8.js",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-qLAYrEOP.js",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-EcChJV6a.js",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/monaco.contribution-D2OdxNBt.js",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/basic-languages/monaco.contribution.js",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/editor.api-CalNCsUg.js",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/workers-DcJshg-q.js",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/editor/editor.main.css",
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/jsonMode-DULH5oaX.js",
+      "type": "script"
+    },
+    {
+      "url": "blob:http://127.0.0.1:5173/1ef69977-b148-4f6e-8765-0330f3a81778",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/assets/editor.worker-Be8ye1pW.js",
+      "type": "other"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/lspLanguageFeatures-kM9O9rjY.js",
+      "type": "script"
+    },
+    {
+      "url": "blob:http://127.0.0.1:5173/0493049c-92c6-446e-aa54-c950ea3a8d7c",
+      "type": "script"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/min/vs/assets/json.worker-DKiEKt88.js",
+      "type": "other"
+    }
+  ]
+}
