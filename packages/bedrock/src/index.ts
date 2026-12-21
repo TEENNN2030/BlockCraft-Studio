@@ -9,6 +9,7 @@ export * from "./components/itemTextures.js";
 export * from "./builders/item.js";
 export * from "./builders/itemTemplates.js";
 export * from "./components/itemCatalog.js";
+export * from "./components/recipeMaterials.js";
 export * from "./components/itemEditor.js";
 export * from "./validator.js";
 export * from "./pack.js";

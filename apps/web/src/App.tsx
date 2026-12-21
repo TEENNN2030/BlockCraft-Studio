@@ -4,6 +4,7 @@ import {
   completeSinglePack,
   importMcaddon,
   isItemFilePath,
+  isRecipeFilePath,
   readProjectSettings,
 } from "@mc-studio/bedrock";
 import {
@@ -125,6 +126,7 @@ export function App() {
     const path = useProjectStore.getState().selectedPath;
     if (!resume || !path) navigate("overview");
     else if (isItemFilePath(path)) navigate("items", "edit");
+    else if (isRecipeFilePath(path)) navigate("recipes", "edit");
     else navigate(String(path).startsWith("RP/") ? "resources" : "files", "edit");
   }
   function handleExport() {
@@ -150,7 +152,7 @@ export function App() {
         const missing = vfs.has("BP/manifest.json") ? "资源包" : "行为包";
         if (
           !window.confirm(
-            "仅检测到一个包。是否在新项目中补齐" + missing + "并关联两个包？原文件不会修改。",
+            `仅检测到一个包。是否在新项目中补齐${missing}并关联两个包？原文件不会修改。`,
           )
         )
           return;
@@ -159,7 +161,7 @@ export function App() {
       await initProject(settings, vfs);
       openProject(false);
     } catch (err) {
-      setNotice("导入失败：" + (err instanceof Error ? err.message : String(err)));
+      setNotice(`导入失败：${err instanceof Error ? err.message : String(err)}`);
     }
   }
 

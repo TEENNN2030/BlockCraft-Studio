@@ -6,6 +6,7 @@ import {
   type Recipe,
   type ValidationResult,
   type VfsSnapshot,
+  type WriteRecipeOptions,
   VirtualFileSystem,
   addItemToVfs,
   bindItemTexture,
@@ -72,7 +73,12 @@ interface ProjectState extends ProjectData {
   addItem: (input: Omit<ItemDefinitionInput, "namespace">) => void;
   addItemFromTemplate: (input: Omit<CreateItemFromTemplateInput, "namespace">) => string;
   removeItem: (path: string) => void;
-  saveRecipe: (recipe: Recipe, path?: string, keepSelection?: boolean) => void;
+  saveRecipe: (
+    recipe: Recipe,
+    path?: string,
+    keepSelection?: boolean,
+    options?: WriteRecipeOptions,
+  ) => void;
   removeRecipe: (path: string) => void;
   setItemComponentValue: (path: string, componentId: string, value: unknown) => void;
   deleteItemComponent: (path: string, componentId: string) => void;
@@ -276,9 +282,9 @@ export const useProjectStore = create<ProjectState>((set, get) => {
       deleteItemFile(vfs, path);
       commit(vfs, { selectedPath: get().selectedPath === path ? null : get().selectedPath });
     },
-    saveRecipe(recipe, path, keepSelection) {
+    saveRecipe(recipe, path, keepSelection, options) {
       const vfs = current();
-      const target = writeRecipe(vfs, recipe, path);
+      const target = writeRecipe(vfs, recipe, path, options);
       commit(vfs, keepSelection ? {} : { selectedPath: target });
     },
     removeRecipe(path) {

@@ -1,0 +1,182 @@
+[
+  {
+    "section": "G",
+    "name": "1920x1080 配方列表无横向溢出",
+    "pass": true,
+    "detail": "{\"vw\":1920,\"vh\":1080,\"docScroll\":1920,\"bodyScroll\":1920,\"editorScroll\":null,\"editorClient\":null}"
+  },
+  {
+    "section": "G",
+    "name": "1920x1080 配方工作区无横向溢出",
+    "pass": true,
+    "detail": "{\"vw\":1920,\"vh\":1080,\"docScroll\":1920,\"bodyScroll\":1920,\"editorScroll\":1856,\"editorClient\":1856}"
+  },
+  {
+    "section": "G",
+    "name": "1920x1080 配方头部关键操作按钮可见且在视口内",
+    "pass": true,
+    "detail": "{\"save\":{\"ok\":true,\"box\":{\"x\":1832,\"y\":212.109375,\"width\":72,\"height\":36}},\"type\":{\"ok\":true,\"box\":{\"x\":80,\"y\":208.109375,\"width\":1544.25,\"height\":44}}}"
+  },
+  {
+    "section": "G",
+    "name": "1920x1080 宽屏三栏布局：文件列表/结构/属性同时可见",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "G",
+    "name": "1920x1080 材料选择器可见且未被遮挡",
+    "pass": true,
+    "detail": "{\"ok\":true,\"box\":{\"x\":1553,\"y\":313.109375,\"width\":351,\"height\":499},\"within\":true,\"hit\":true}"
+  },
+  {
+    "section": "G",
+    "name": "1920x1080 页面无运行时错误",
+    "pass": true,
+    "detail": "{\"errors\":[],\"consoleErrors\":[]}"
+  },
+  {
+    "section": "G",
+    "name": "1366x768 配方列表无横向溢出",
+    "pass": true,
+    "detail": "{\"vw\":1366,\"vh\":768,\"docScroll\":1366,\"bodyScroll\":1366,\"editorScroll\":null,\"editorClient\":null}"
+  },
+  {
+    "section": "G",
+    "name": "1366x768 配方工作区无横向溢出",
+    "pass": true,
+    "detail": "{\"vw\":1366,\"vh\":768,\"docScroll\":1366,\"bodyScroll\":1366,\"editorScroll\":1302,\"editorClient\":1302}"
+  },
+  {
+    "section": "G",
+    "name": "1366x768 配方头部关键操作按钮可见且在视口内",
+    "pass": true,
+    "detail": "{\"save\":{\"ok\":true,\"box\":{\"x\":1278,\"y\":212.109375,\"width\":72,\"height\":36}},\"type\":{\"ok\":true,\"box\":{\"x\":80,\"y\":208.109375,\"width\":990.25,\"height\":44}}}"
+  },
+  {
+    "section": "G",
+    "name": "1366x768 宽屏三栏布局：文件列表/结构/属性同时可见",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "G",
+    "name": "1366x768 材料选择器可见且未被遮挡",
+    "pass": true,
+    "detail": "{\"ok\":true,\"box\":{\"x\":999,\"y\":313.109375,\"width\":351,\"height\":499},\"within\":true,\"hit\":true}"
+  },
+  {
+    "section": "G",
+    "name": "1366x768 页面无运行时错误",
+    "pass": true,
+    "detail": "{\"errors\":[],\"consoleErrors\":[]}"
+  },
+  {
+    "section": "G",
+    "name": "768x1024 配方列表无横向溢出",
+    "pass": true,
+    "detail": "{\"vw\":768,\"vh\":1024,\"docScroll\":768,\"bodyScroll\":768,\"editorScroll\":null,\"editorClient\":null}"
+  },
+  {
+    "section": "G",
+    "name": "768x1024 配方工作区无横向溢出",
+    "pass": true,
+    "detail": "{\"vw\":768,\"vh\":1024,\"docScroll\":768,\"bodyScroll\":768,\"editorScroll\":704,\"editorClient\":704}"
+  },
+  {
+    "section": "G",
+    "name": "768x1024 配方头部关键操作按钮可见且在视口内",
+    "pass": true,
+    "detail": "{\"save\":{\"ok\":true,\"box\":{\"x\":680,\"y\":212.109375,\"width\":72,\"height\":36}},\"type\":{\"ok\":true,\"box\":{\"x\":80,\"y\":208.109375,\"width\":392.25,\"height\":44}}}"
+  },
+  {
+    "section": "G",
+    "name": "768x1024 窄屏默认显示结构分栏，属性面板可切换",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "G",
+    "name": "768x1024 材料与属性分栏：无横向溢出且选择器不被遮挡",
+    "pass": true,
+    "detail": "{\"inspectorInfo\":{\"vw\":768,\"vh\":1024,\"docScroll\":768,\"bodyScroll\":768,\"editorScroll\":704,\"editorClient\":704},\"picker\":{\"ok\":true,\"box\":{\"x\":80,\"y\":362.109375,\"width\":672,\"height\":499},\"within\":true,\"hit\":true}}"
+  },
+  {
+    "section": "G",
+    "name": "768x1024 点击材料格自动切到材料分栏并显示目标",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "G",
+    "name": "768x1024 窄屏选择材料后返回结构分栏并显示结果",
+    "pass": true,
+    "detail": "火把 torch"
+  },
+  {
+    "section": "G",
+    "name": "768x1024 选择材料后仍无横向溢出",
+    "pass": true,
+    "detail": "{\"vw\":768,\"vh\":1024,\"docScroll\":768,\"bodyScroll\":768,\"editorScroll\":704,\"editorClient\":704}"
+  },
+  {
+    "section": "G",
+    "name": "768x1024 页面无运行时错误",
+    "pass": true,
+    "detail": "{\"errors\":[],\"consoleErrors\":[]}"
+  },
+  {
+    "section": "G",
+    "name": "390x844 配方列表无横向溢出",
+    "pass": true,
+    "detail": "{\"vw\":390,\"vh\":844,\"docScroll\":390,\"bodyScroll\":390,\"editorScroll\":null,\"editorClient\":null}"
+  },
+  {
+    "section": "G",
+    "name": "390x844 配方工作区无横向溢出",
+    "pass": true,
+    "detail": "{\"vw\":390,\"vh\":844,\"docScroll\":390,\"bodyScroll\":390,\"editorScroll\":390,\"editorClient\":390}"
+  },
+  {
+    "section": "G",
+    "name": "390x844 配方头部关键操作按钮可见且在视口内",
+    "pass": true,
+    "detail": "{\"save\":{\"ok\":true,\"box\":{\"x\":211.75,\"y\":248.40625,\"width\":72,\"height\":36}},\"type\":{\"ok\":true,\"box\":{\"x\":12,\"y\":196.40625,\"width\":366,\"height\":44}}}"
+  },
+  {
+    "section": "G",
+    "name": "390x844 窄屏默认显示结构分栏，属性面板可切换",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "G",
+    "name": "390x844 材料与属性分栏：无横向溢出且选择器不被遮挡",
+    "pass": true,
+    "detail": "{\"inspectorInfo\":{\"vw\":390,\"vh\":844,\"docScroll\":390,\"bodyScroll\":390,\"editorScroll\":390,\"editorClient\":390},\"picker\":{\"ok\":true,\"box\":{\"x\":12,\"y\":386.40625,\"width\":366,\"height\":515},\"within\":true,\"hit\":true}}"
+  },
+  {
+    "section": "G",
+    "name": "390x844 点击材料格自动切到材料分栏并显示目标",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "G",
+    "name": "390x844 窄屏选择材料后返回结构分栏并显示结果",
+    "pass": true,
+    "detail": "火把"
+  },
+  {
+    "section": "G",
+    "name": "390x844 选择材料后仍无横向溢出",
+    "pass": true,
+    "detail": "{\"vw\":390,\"vh\":844,\"docScroll\":390,\"bodyScroll\":390,\"editorScroll\":390,\"editorClient\":390}"
+  },
+  {
+    "section": "G",
+    "name": "390x844 页面无运行时错误",
+    "pass": true,
+    "detail": "{\"errors\":[],\"consoleErrors\":[]}"
+  }
+]
