@@ -1,13 +1,9 @@
 import {
   TARGET_BEDROCK_VERSION,
-  type ValidationResult,
   type VfsSnapshot,
-  VirtualFileSystem,
   completeSinglePack,
-  exportMcaddon,
   importMcaddon,
   isItemFilePath,
-  isRecipeFilePath,
   readProjectSettings,
 } from "@mc-studio/bedrock";
 import {
@@ -32,7 +28,6 @@ import { ProjectPanel } from "./components/ProjectPanel.js";
 import { AccountPanel } from "./components/AccountPanel.js";
 import { MobileNavigation, Sidebar } from "./components/WorkspaceNavigation.js";
 import { flushProject, saveConflictCopy, useProjectStore } from "./store/projectStore.js";
-import { checkProjectForExport } from "./store/exportGuard.js";
 import { type Section, type WorkspaceId, modules } from "./workspace.js";
 
 type Tool = "ai" | "validation" | "projects" | "new" | "account" | "export" | "history";
@@ -54,6 +49,7 @@ export function App() {
     user,
     saveError,
     conflict,
+    exportArchive,
   } = useProjectStore();
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -72,7 +68,6 @@ export function App() {
   const requestId = useRef(0);
 
   const [tool, setTool] = useState<Tool | null>(null);
-  const [exportCheck, setExportCheck] = useState<ValidationResult | null>(null);
   const [notice, setNotice] = useState("");
   useEffect(() => {
     function historyKey(event: KeyboardEvent) {
@@ -119,7 +114,6 @@ export function App() {
   }
   function closeTool() {
     setTool(null);
-    setExportCheck(null);
   }
   function openProject(resume: boolean) {
     closeTool();
@@ -131,42 +125,18 @@ export function App() {
     const path = useProjectStore.getState().selectedPath;
     if (!resume || !path) navigate("overview");
     else if (isItemFilePath(path)) navigate("items", "edit");
-    else if (isRecipeFilePath(path)) navigate("recipes", "edit");
     else navigate(String(path).startsWith("RP/") ? "resources" : "files", "edit");
   }
-  function downloadArchive(bytes: Uint8Array, projectNamespace: string) {
+  function handleExport() {
+    const bytes = exportArchive();
     const copy = new Uint8Array(bytes);
     const blob = new Blob([copy], { type: "application/zip" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${projectNamespace}.mcaddon`;
+    a.download = `${namespace}.mcaddon`;
     a.click();
     URL.revokeObjectURL(url);
-  }
-  function startExport() {
-    // Always validate the latest snapshot from scratch instead of trusting the
-    // validation state rendered by an earlier edit.
-    const state = useProjectStore.getState();
-    const { result, decision } = checkProjectForExport(state.snapshot);
-    if (decision.needsConfirmation || !decision.allowed) {
-      setExportCheck(result);
-      setTool("export");
-      return;
-    }
-    downloadArchive(exportMcaddon(VirtualFileSystem.fromSnapshot(state.snapshot)), state.namespace);
-  }
-  function confirmExport() {
-    // Re-check right before writing the archive so errors added while the panel
-    // was open can never slip through.
-    const state = useProjectStore.getState();
-    const { result, decision } = checkProjectForExport(state.snapshot);
-    if (!decision.allowed) {
-      setExportCheck(result);
-      return;
-    }
-    downloadArchive(exportMcaddon(VirtualFileSystem.fromSnapshot(state.snapshot)), state.namespace);
-    closeTool();
   }
 
   async function handleImportChange(e: ChangeEvent<HTMLInputElement>) {
@@ -180,7 +150,7 @@ export function App() {
         const missing = vfs.has("BP/manifest.json") ? "资源包" : "行为包";
         if (
           !window.confirm(
-            `仅检测到一个包。是否在新项目中补齐${missing}并关联两个包？原文件不会修改。`,
+            "仅检测到一个包。是否在新项目中补齐" + missing + "并关联两个包？原文件不会修改。",
           )
         )
           return;
@@ -189,7 +159,7 @@ export function App() {
       await initProject(settings, vfs);
       openProject(false);
     } catch (err) {
-      setNotice(`导入失败：${err instanceof Error ? err.message : String(err)}`);
+      setNotice("导入失败：" + (err instanceof Error ? err.message : String(err)));
     }
   }
 
@@ -230,15 +200,13 @@ export function App() {
     }
   }
 
-  const errorCount = validation.counts.error;
-  const warningCount = validation.counts.warning;
   const validationButton = (
     <button
       type="button"
-      className={`action ml-auto min-h-9 px-1 text-xs md:ml-0 ${errorCount > 0 ? "text-red-300" : warningCount > 0 ? "text-amber-300" : "text-emerald-400"}`}
+      className={`action ml-auto min-h-9 px-1 text-xs md:ml-0 ${!validation.valid ? "text-red-300" : validation.issues.length ? "text-amber-300" : "text-emerald-400"}`}
       onClick={() => setTool("validation")}
     >
-      {errorCount === 0 && warningCount === 0 ? (
+      {!validation.issues.length ? (
         <>
           <CheckCircle2 size={15} />
           校验通过
@@ -246,7 +214,7 @@ export function App() {
       ) : (
         <>
           <AlertCircle size={15} />
-          {errorCount > 0 ? `${errorCount} 个错误` : `${warningCount} 个警告`}
+          {validation.issues.length} 个{validation.valid ? "警告" : "问题"}
         </>
       )}
     </button>
@@ -269,7 +237,8 @@ export function App() {
         className="action border border-zinc-700"
         onClick={() => {
           close();
-          startExport();
+          if (validation.issues.length) setTool("export");
+          else handleExport();
         }}
       >
         <Download size={17} />
@@ -534,13 +503,19 @@ export function App() {
       )}
       {(tool === "validation" || tool === "export") && (
         <ValidationPanel
-          result={tool === "export" ? (exportCheck ?? undefined) : undefined}
           onClose={closeTool}
           onLocate={() => {
             closeTool();
             navigate("files", "edit");
           }}
-          onExport={tool === "export" ? confirmExport : undefined}
+          onExport={
+            tool === "export"
+              ? () => {
+                  closeTool();
+                  handleExport();
+                }
+              : undefined
+          }
         />
       )}
     </div>

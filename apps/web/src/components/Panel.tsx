@@ -5,18 +5,10 @@ interface PanelProps {
   title: string;
   onClose: () => void;
   children: ReactNode;
-  layout?: "drawer" | "picker" | "confirm" | "sheet" | "editor" | "modal";
-  /** Marks the dialog as a pixel editor so global history shortcuts defer to it. */
-  dataPixelEditor?: boolean;
+  layout?: "drawer" | "picker" | "confirm" | "sheet" | "editor";
 }
 
-export function Panel({
-  title,
-  onClose,
-  children,
-  layout = "drawer",
-  dataPixelEditor,
-}: PanelProps) {
+export function Panel({ title, onClose, children, layout = "drawer" }: PanelProps) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -24,16 +16,14 @@ export function Panel({
     return () => dialog?.close();
   }, []);
   return (
-    // biome-ignore lint/a11y/useKeyWithClickEvents: backdrop click is a pointer convenience; keyboard users close via Esc or the close button.
     <dialog
       ref={ref}
       aria-label={title}
-      data-pixel-editor={dataPixelEditor ? "" : undefined}
       onCancel={(event) => {
         if (layout === "editor") event.preventDefault();
         onClose();
       }}
-      className={`studio-panel ${layout}`}
+      className={"studio-panel " + layout}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

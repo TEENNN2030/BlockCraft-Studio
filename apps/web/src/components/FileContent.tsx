@@ -1,9 +1,6 @@
-import { AlertTriangle, RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Editor, { type OnMount } from "@monaco-editor/react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { useProjectStore } from "../store/projectStore.js";
-import type { MonacoModule } from "./monaco/loader.js";
-import { loadMonacoEditorModule } from "./monaco/loader.js";
-import { inferLanguage } from "./monaco/model.js";
 
 const compactScreen = window.matchMedia("(max-width: 767px)");
 function subscribeScreen(listener: () => void) {
@@ -11,58 +8,43 @@ function subscribeScreen(listener: () => void) {
   return () => compactScreen.removeEventListener("change", listener);
 }
 
-/** Local Monaco is code-split: it is only fetched when a desktop user opens a text file. */
-type MonacoComponent = MonacoModule["MonacoCodeEditor"];
-const LOAD_TIMEOUT_MS = 20000;
-
 export function FileContent() {
-  const { snapshot, selectedPath, projectId, updateTextFile, focusRange } = useProjectStore();
+  const { snapshot, selectedPath, updateTextFile, focusRange } = useProjectStore();
   const compact = useSyncExternalStore(subscribeScreen, () => compactScreen.matches);
   const entry = selectedPath ? snapshot.files[selectedPath] : undefined;
   const textarea = useRef<HTMLTextAreaElement>(null);
-  const [Monaco, setMonaco] = useState<MonacoComponent | null>(null);
-  const [loadError, setLoadError] = useState("");
-  const [attempt, setAttempt] = useState(0);
-
-  const needsMonaco = Boolean(selectedPath && entry?.kind === "text") && !compact;
-
-  useEffect(() => {
-    if (!needsMonaco || Monaco) return;
-    let cancelled = false;
-    setLoadError("");
-    const timer = window.setTimeout(() => {
-      if (!cancelled) setLoadError("代码编辑器加载超时（超过 20 秒）。");
-    }, LOAD_TIMEOUT_MS);
-    loadMonacoEditorModule(attempt)
-      .then((module) => {
-        if (cancelled) return;
-        window.clearTimeout(timer);
-        setMonaco(() => module.MonacoCodeEditor);
-      })
-      .catch((error: unknown) => {
-        if (cancelled) return;
-        window.clearTimeout(timer);
-        setLoadError(error instanceof Error && error.message ? error.message : "无法加载代码编辑器模块。");
-      });
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-  }, [needsMonaco, Monaco, attempt]);
-
-  useEffect(() => {
+  const editor = useRef<Parameters<OnMount>[0] | null>(null);
+  function reveal() {
+    const range = useProjectStore.getState().focusRange;
+    if (!range) return;
     const input = textarea.current;
-    if (!focusRange || !compact || !input) return;
-    input.focus();
-    input.setSelectionRange(focusRange.start, focusRange.end);
-    const line = input.value.slice(0, focusRange.start).split("\n").length - 1;
-    input.scrollTop =
-      line * Number.parseFloat(getComputedStyle(input).lineHeight) - input.clientHeight / 2;
+    const code = editor.current;
+    const model = code?.getModel();
+    if (input) {
+      input.focus();
+      input.setSelectionRange(range.start, range.end);
+      const line = input.value.slice(0, range.start).split("\n").length - 1;
+      input.scrollTop =
+        line * Number.parseFloat(getComputedStyle(input).lineHeight) - input.clientHeight / 2;
+    } else if (code && model) {
+      const start = model.getPositionAt(range.start);
+      const end = model.getPositionAt(range.end);
+      code.setSelection({
+        startLineNumber: start.lineNumber,
+        startColumn: start.column,
+        endLineNumber: end.lineNumber,
+        endColumn: end.column,
+      });
+      code.revealLineInCenter(start.lineNumber);
+      code.focus();
+    } else return;
     useProjectStore.setState({ focusRange: undefined });
-  }, [focusRange, compact]);
-
+  }
+  useEffect(() => {
+    if (focusRange) reveal();
+  }, [focusRange]);
   if (selectedPath && entry?.kind === "text") {
-    if (compact) {
+    if (compact)
       return (
         <textarea
           ref={textarea}
@@ -72,67 +54,24 @@ export function FileContent() {
           autoCorrect="off"
           autoCapitalize="off"
           value={entry.content}
-          onChange={(event) => updateTextFile(selectedPath, event.target.value)}
+          onChange={(e) => updateTextFile(selectedPath, e.target.value)}
         />
       );
-    }
-    if (loadError) {
-      return (
-        <div className="grid h-full place-items-center p-6" data-monaco-load-error>
-          <div className="surface max-w-md space-y-3 p-5" role="alert">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-amber-200">
-              <AlertTriangle size={16} />
-              代码编辑器加载失败
-            </h2>
-            <p className="text-xs leading-5 text-zinc-300 [overflow-wrap:anywhere]">
-              {loadError}
-            </p>
-            <p className="text-xs leading-5 text-zinc-400">
-              文件内容未受影响。可以重试加载；如果仍然失败，请刷新页面（项目已自动保存）。
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                className="action primary"
-                onClick={() => {
-                  setLoadError("");
-                  setAttempt((value) => value + 1);
-                }}
-              >
-                <RotateCcw size={15} />
-                重试加载
-              </button>
-              <button
-                type="button"
-                className="action border border-zinc-700"
-                onClick={() => window.location.reload()}
-              >
-                刷新页面
-              </button>
-            </div>
-          </div>
-        </div>
-      );
-    }
-    if (!Monaco) {
-      return (
-        <div
-          className="grid h-full place-items-center text-xs text-zinc-500"
-          data-monaco-loading
-        >
-          正在加载本地代码编辑器…
-        </div>
-      );
-    }
     return (
-      <Monaco
-        value={entry.content}
+      <Editor
+        onMount={(instance) => {
+          editor.current = instance;
+          instance.onDidDispose(() => {
+            editor.current = null;
+          });
+          reveal();
+        }}
+        theme="vs-dark"
         path={selectedPath}
-        projectId={projectId}
         language={inferLanguage(selectedPath)}
-        focusRange={focusRange}
-        onChange={(content) => updateTextFile(selectedPath, content)}
-        onFocusRangeHandled={() => useProjectStore.setState({ focusRange: undefined })}
+        value={entry.content}
+        onChange={(val) => updateTextFile(selectedPath, val ?? "")}
+        options={{ minimap: { enabled: false }, fontSize: 14, tabSize: 2, automaticLayout: true }}
       />
     );
   }
@@ -140,7 +79,7 @@ export function FileContent() {
     <div className="flex h-full flex-col items-center justify-center gap-3 p-4 text-zinc-400">
       {entry?.kind === "binary" && selectedPath && /\.png$/i.test(selectedPath) ? (
         <img
-          src={`data:image/png;base64,${entry.base64}`}
+          src={"data:image/png;base64," + entry.base64}
           alt={selectedPath}
           className="size-40 border border-zinc-800 bg-zinc-900 object-contain [image-rendering:pixelated]"
         />
@@ -151,4 +90,11 @@ export function FileContent() {
       )}
     </div>
   );
+}
+
+function inferLanguage(path: string): string {
+  if (path.endsWith(".json")) return "json";
+  if (path.endsWith(".ts")) return "typescript";
+  if (path.endsWith(".js")) return "javascript";
+  return "plaintext";
 }

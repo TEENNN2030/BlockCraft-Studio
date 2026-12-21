@@ -38,34 +38,18 @@ export interface ItemDefinitionInput {
   createPlaceholderTexture?: boolean;
 }
 
-export type ValidationSeverity = "error" | "warning" | "info";
+export type ValidationSeverity = "error" | "warning";
 
 export interface ValidationIssue {
   severity: ValidationSeverity;
   code: string;
-  /** Short human-readable title, e.g. "数值超出允许范围". */
-  title: string;
-  /** Detailed explanation including the actual and expected values. */
-  message: string;
-  /** Optional fix hint shown in the validation panel. */
-  suggestion?: string;
   path: string;
   /** JSON Pointer to the affected field or its nearest existing parent. */
   pointer?: string;
-  /** Addon resource the issue belongs to, e.g. item or recipe identifier. */
-  resource?: string;
-  /** Component id when the issue is about a single item component. */
-  component?: string;
-}
-
-export interface ValidationCounts {
-  error: number;
-  warning: number;
-  info: number;
+  message: string;
 }
 
 export interface ValidationResult {
   valid: boolean;
   issues: ValidationIssue[];
-  counts: ValidationCounts;
 }

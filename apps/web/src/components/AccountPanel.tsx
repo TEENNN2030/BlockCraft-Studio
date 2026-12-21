@@ -91,7 +91,6 @@ export function AccountPanel({ onClose }: { onClose: () => void }) {
   return (
     <Panel
       title="账号与云端"
-      layout="modal"
       onClose={() => {
         if (!busy) onClose();
       }}
@@ -144,7 +143,7 @@ export function AccountPanel({ onClose }: { onClose: () => void }) {
                     setMembers((list) => [member, ...list]);
                     setUsername("");
                     setPassword("");
-                    setNotice(`已创建账号 ${member.username}，请将登录信息交给使用者。`);
+                    setNotice("已创建账号 " + member.username + "，请将登录信息交给使用者。");
                   });
                 }}
               >
@@ -155,7 +154,9 @@ export function AccountPanel({ onClose }: { onClose: () => void }) {
                 </button>
               </form>
               {notice && (
-                <output className="block break-all text-sm text-emerald-300">{notice}</output>
+                <p role="status" className="break-all text-sm text-emerald-300">
+                  {notice}
+                </p>
               )}
               <h3 className="font-semibold">账号列表 · {members.length}</h3>
               <div className="space-y-2">

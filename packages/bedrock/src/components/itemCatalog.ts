@@ -27,8 +27,6 @@ export interface ComponentFieldSpec {
   unit?: string;
   placeholder?: string;
   options?: ComponentFieldOption[];
-  /** True when the Bedrock component definition requires this field to be present. */
-  required?: boolean;
 }
 
 export interface BedrockComponentSpec {
@@ -100,7 +98,6 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         max: 100000,
         step: 10,
         unit: "点",
-        required: true,
       },
     ],
   },
@@ -179,7 +176,6 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         max: 20,
         step: 1,
         unit: "点",
-        required: true,
       },
       {
         key: "saturation_modifier",
@@ -273,7 +269,6 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         description: "英文标识，同一分组的多个物品会共享冷却计时。",
         type: "string",
         placeholder: "例如：fire_staff",
-        required: true,
       },
       {
         key: "duration",
@@ -284,7 +279,6 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         max: 3600,
         step: 0.5,
         unit: "秒",
-        required: true,
       },
     ],
   },
@@ -304,7 +298,6 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         label: "穿戴槽位",
         description: "决定该装备能穿在身体哪个部位。",
         type: "enum",
-        required: true,
         options: [
           { value: "slot.armor.head", label: "头部（头盔）" },
           { value: "slot.armor.chest", label: "胸部（胸甲）" },
@@ -341,7 +334,6 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         label: "可附魔类别",
         description: "决定附魔台会给它刷出哪一类附魔（如锋利、效率、保护）。",
         type: "enum",
-        required: true,
         options: [
           { value: "sword", label: "剑类（锋利/击退/火焰附加等）" },
           { value: "pickaxe", label: "镐类（效率/时运/精准采集等）" },
@@ -363,7 +355,6 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         min: 1,
         max: 100,
         step: 1,
-        required: true,
       },
     ],
   },
@@ -386,7 +377,6 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         max: 10000,
         step: 5,
         unit: "秒",
-        required: true,
       },
     ],
   },
@@ -471,7 +461,6 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         description: "填 item.命名空间:id.name 时会自动读取多语言翻译。",
         type: "string",
         placeholder: "item.myteam:ruby_sword.name",
-        required: true,
       },
     ],
   },
