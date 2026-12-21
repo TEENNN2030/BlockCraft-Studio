@@ -1,6 +1,9 @@
 import AjvModule from "ajv";
 import { IDENTIFIER_REGEX } from "./constants.js";
 import type { ValidationIssue, ValidationResult } from "./types.js";
+import { validateItemComponents } from "./validation/componentRules.js";
+import { issue, pointerJoin } from "./validation/helpers.js";
+import { validateRecipes } from "./validation/recipeRules.js";
 import type { VirtualFileSystem } from "./vfs.js";
 
 // Handle ESM/CJS interop for Ajv cleanly under NodeNext/Bundler
@@ -118,6 +121,16 @@ function extractIconKey(iconComponent: unknown): string | undefined {
   return undefined;
 }
 
+function summarize(issues: ValidationIssue[]): ValidationResult {
+  const counts = { error: 0, warning: 0, info: 0 };
+  for (const item of issues) counts[item.severity] += 1;
+  return { valid: counts.error === 0, issues, counts };
+}
+
+function hasLangKey(text: string, key: string): boolean {
+  return text.split(/\r?\n/).some((line) => line.startsWith(`${key}=`));
+}
+
 export function validateProject(vfs: VirtualFileSystem): ValidationResult {
   const issues: ValidationIssue[] = [];
   const parsedJson = new Map<string, unknown>();
@@ -130,36 +143,49 @@ export function validateProject(vfs: VirtualFileSystem): ValidationResult {
     try {
       parsedJson.set(path, JSON.parse(raw));
     } catch (err) {
-      issues.push({
-        severity: "error",
-        code: "JSON_SYNTAX",
-        path,
-        message: `JSON 语法错误：${err instanceof Error ? err.message : String(err)}`,
-      });
+      issues.push(
+        issue({
+          severity: "error",
+          code: "JSON_SYNTAX",
+          title: "JSON 语法错误",
+          path,
+          message: `JSON 语法错误：${err instanceof Error ? err.message : String(err)}`,
+          suggestion: "检查括号、引号与逗号是否配对；点击此条目可定位到出错位置。",
+        }),
+      );
     }
   }
 
   // 2. Manifest presence & schema validation
   for (const manifestPath of ["BP/manifest.json", "RP/manifest.json"]) {
     if (!vfs.has(manifestPath)) {
-      issues.push({
-        severity: "error",
-        code: "MISSING_MANIFEST",
-        path: manifestPath,
-        message: "缺少包清单，无法定位到文件。请补齐后重新导入。",
-      });
+      issues.push(
+        issue({
+          severity: "error",
+          code: "MISSING_MANIFEST",
+          title: "缺少包清单",
+          path: manifestPath,
+          message: "缺少包清单，无法定位到文件。请补齐后重新导入。",
+          suggestion: `在 ${manifestPath} 提供有效的 format_version 2 清单。`,
+        }),
+      );
       continue;
     }
     const data = parsedJson.get(manifestPath);
     if (parsedJson.has(manifestPath) && !validateManifestSchema(data)) {
       for (const err of validateManifestSchema.errors ?? []) {
-        issues.push({
-          severity: "error",
-          code: "MANIFEST_SCHEMA",
-          pointer: err.instancePath,
-          path: manifestPath,
-          message: `${err.instancePath || "/"} ${err.message ?? "schema violation"}`,
-        });
+        issues.push(
+          issue({
+            severity: "error",
+            code: "MANIFEST_SCHEMA",
+            title: "包清单格式错误",
+            pointer: err.instancePath,
+            path: manifestPath,
+            message: `${err.instancePath || "/"} ${err.message ?? "schema violation"}`,
+            suggestion:
+              "对照 Bedrock format_version 2 清单结构检查 header、modules、dependencies 字段。",
+          }),
+        );
       }
     }
   }
@@ -182,25 +208,33 @@ export function validateProject(vfs: VirtualFileSystem): ValidationResult {
     const index = dependencies.findIndex((dep) => dep?.uuid === rpUuid);
     const linked = dependencies[index];
     if (!linked) {
-      issues.push({
-        severity: "warning",
-        code: "BP_RP_UNLINKED",
-        path: "BP/manifest.json",
-        pointer: "/dependencies",
-        message: "行为包未关联当前资源包。可在项目设置中添加依赖。",
-      });
+      issues.push(
+        issue({
+          severity: "warning",
+          code: "BP_RP_UNLINKED",
+          title: "行为包未关联当前资源包",
+          path: "BP/manifest.json",
+          pointer: "/dependencies",
+          message: "行为包未关联当前资源包。可在项目设置中添加依赖。",
+          suggestion: "在项目设置 → 依赖管理中把本项目资源包添加为行为包依赖。",
+        }),
+      );
     } else if (
       Array.isArray(linked.version) &&
       Array.isArray(rpManifest.header.version) &&
       linked.version.join(".") !== rpManifest.header.version.join(".")
     ) {
-      issues.push({
-        severity: "warning",
-        code: "BP_RP_VERSION",
-        path: "BP/manifest.json",
-        pointer: `/dependencies/${index}/version`,
-        message: "行为包引用的资源包版本与当前资源包不一致。可在项目设置中同步版本。",
-      });
+      issues.push(
+        issue({
+          severity: "warning",
+          code: "BP_RP_VERSION",
+          title: "行为包引用的资源包版本不一致",
+          path: "BP/manifest.json",
+          pointer: `/dependencies/${index}/version`,
+          message: "行为包引用的资源包版本与当前资源包不一致。可在项目设置中同步版本。",
+          suggestion: "在项目设置中同步两个包的版本号，或更新行为包依赖里的版本。",
+        }),
+      );
     }
   }
 
@@ -210,8 +244,9 @@ export function validateProject(vfs: VirtualFileSystem): ValidationResult {
     | undefined;
   const textureData = itemAtlas?.texture_data ?? {};
 
-  // 5. Validate all BP/items/*.json files + cross-file references
+  // 5. Validate all BP/items/*.json files + component values + cross-file references
   const seenIdentifiers = new Map<string, string>();
+  const itemIdentifiers = new Set<string>();
   for (const path of vfs.listFiles("BP/items/")) {
     if (!path.endsWith(".json")) continue;
     const data = parsedJson.get(path);
@@ -219,13 +254,18 @@ export function validateProject(vfs: VirtualFileSystem): ValidationResult {
 
     if (!validateItemSchema(data)) {
       for (const err of validateItemSchema.errors ?? []) {
-        issues.push({
-          severity: "error",
-          code: "ITEM_SCHEMA",
-          pointer: err.instancePath,
-          path,
-          message: `${err.instancePath || "/"} ${err.message ?? "schema violation"}`,
-        });
+        issues.push(
+          issue({
+            severity: "error",
+            code: "ITEM_SCHEMA",
+            title: "物品结构错误",
+            pointer: err.instancePath,
+            path,
+            message: `${err.instancePath || "/"} ${err.message ?? "schema violation"}`,
+            suggestion:
+              "物品 JSON 需要包含 format_version、minecraft:item.description.identifier 与 components 对象。",
+          }),
+        );
       }
       continue;
     }
@@ -239,16 +279,22 @@ export function validateProject(vfs: VirtualFileSystem): ValidationResult {
       }
     )["minecraft:item"];
     const identifier = itemBody.description.identifier;
+    itemIdentifiers.add(identifier);
 
     const existingPath = seenIdentifiers.get(identifier);
     if (existingPath) {
-      issues.push({
-        severity: "error",
-        code: "DUPLICATE_IDENTIFIER",
-        path,
-        pointer: "/minecraft:item/description/identifier",
-        message: `物品标识符「${identifier}」已在 ${existingPath} 中使用。`,
-      });
+      issues.push(
+        issue({
+          severity: "error",
+          code: "DUPLICATE_IDENTIFIER",
+          title: "物品标识符重复",
+          path,
+          pointer: "/minecraft:item/description/identifier",
+          resource: identifier,
+          message: `物品标识符「${identifier}」已在 ${existingPath} 中使用。`,
+          suggestion: "为每个物品使用唯一的 identifier，或删除重复的物品文件。",
+        }),
+      );
     } else {
       seenIdentifiers.set(identifier, path);
     }
@@ -257,13 +303,19 @@ export function validateProject(vfs: VirtualFileSystem): ValidationResult {
     if (iconKey) {
       const atlasEntry = textureData[iconKey];
       if (!atlasEntry || !atlasEntry.textures) {
-        issues.push({
-          severity: "error",
-          code: "MISSING_ICON_MAPPING",
-          path,
-          pointer: "/minecraft:item/components/minecraft:icon",
-          message: `图标「${iconKey}」尚未在 RP/textures/item_texture.json 中注册。`,
-        });
+        issues.push(
+          issue({
+            severity: "error",
+            code: "MISSING_ICON_MAPPING",
+            title: "图标未在 atlas 中注册",
+            path,
+            pointer: pointerJoin("/minecraft:item/components", "minecraft:icon"),
+            resource: identifier,
+            component: "minecraft:icon",
+            message: `图标「${iconKey}」尚未在 RP/textures/item_texture.json 中注册。`,
+            suggestion: `在 RP/textures/item_texture.json 的 texture_data 中添加键「${iconKey}」，并让它指向 textures/items/ 下的贴图路径。`,
+          }),
+        );
       } else {
         const texPaths = Array.isArray(atlasEntry.textures)
           ? atlasEntry.textures
@@ -271,21 +323,64 @@ export function validateProject(vfs: VirtualFileSystem): ValidationResult {
         for (const relTex of texPaths) {
           const normalizedTex = /\.png$/i.test(relTex) ? `RP/${relTex}` : `RP/${relTex}.png`;
           if (!vfs.has(normalizedTex)) {
-            issues.push({
-              severity: "error",
-              code: "MISSING_TEXTURE_FILE",
-              path,
-              pointer: "/minecraft:item/components/minecraft:icon",
-              message: `图标「${iconKey}」引用的贴图文件 ${normalizedTex} 不存在。`,
-            });
+            issues.push(
+              issue({
+                severity: "error",
+                code: "MISSING_TEXTURE_FILE",
+                title: "图标引用的贴图文件不存在",
+                path,
+                pointer: pointerJoin("/minecraft:item/components", "minecraft:icon"),
+                resource: identifier,
+                component: "minecraft:icon",
+                message: `图标「${iconKey}」引用的贴图文件 ${normalizedTex} 不存在。`,
+                suggestion: `在贴图编辑器中新建或上传 ${normalizedTex}，或把 item_texture.json 中的路径改为已存在的贴图。`,
+              }),
+            );
           }
         }
       }
     }
+
+    // Display name language key reference (only when the key follows the
+    // item.<namespace:id>.name convention).
+    const displayName = itemBody.components["minecraft:display_name"];
+    const nameValue =
+      displayName && typeof displayName === "object" && !Array.isArray(displayName)
+        ? (displayName as { value?: unknown }).value
+        : undefined;
+    if (typeof nameValue === "string" && /^item\..+\.name$/.test(nameValue.trim())) {
+      const langKey = nameValue.trim();
+      const zh =
+        vfs.readText("RP/texts/zh_CN.lang") ?? vfs.readText("BP/texts/zh_CN.lang") ?? "";
+      const en =
+        vfs.readText("RP/texts/en_US.lang") ?? vfs.readText("BP/texts/en_US.lang") ?? "";
+      if (!hasLangKey(zh, langKey) && !hasLangKey(en, langKey)) {
+        issues.push(
+          issue({
+            severity: "warning",
+            code: "MISSING_LANG_KEY",
+            title: "显示名称缺少语言条目",
+            path,
+            pointer: pointerJoin(
+              "/minecraft:item/components",
+              "minecraft:display_name",
+              "value",
+            ),
+            resource: identifier,
+            component: "minecraft:display_name",
+            message: `显示名称引用的语言键「${langKey}」在 zh_CN.lang 与 en_US.lang 中都没有定义，游戏内可能直接显示键名。`,
+            suggestion:
+              "在物品信息中重新填写显示名称，或在 RP/texts/zh_CN.lang / en_US.lang 中添加该键。",
+          }),
+        );
+      }
+    }
+
+    issues.push(...validateItemComponents(itemBody.components, { path, identifier }));
   }
 
-  return {
-    valid: issues.every((issue) => issue.severity !== "error"),
-    issues,
-  };
+  // 6. Recipe structure & item reference checks
+  issues.push(...validateRecipes(vfs, { parsedJson, itemIdentifiers }));
+
+  return summarize(issues);
 }

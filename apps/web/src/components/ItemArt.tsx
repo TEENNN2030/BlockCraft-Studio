@@ -14,10 +14,10 @@ function draw(rows: string, palette: string) {
         let path = "";
         rows.split("/").forEach((row, y) => {
           for (let x = 0; x < row.length; x++) {
-            if (row[x] === key) path += "M" + x + " " + y + "h1v1h-1z";
+            if (row[x] === key) path += `M${x} ${y}h1v1h-1z`;
           }
         });
-        return <path key={key} fill={"#" + color} d={path} />;
+        return <path key={key} fill={`#${color}`} d={path} />;
       })}
     </svg>
   );
@@ -59,6 +59,13 @@ function getIllustration(components: RegisteredItemSummary["components"]): ItemT
   return "blank_item";
 }
 
+/** Picks the fallback pixel illustration for an item without a custom texture. */
+export function itemIllustrationId(
+  components: RegisteredItemSummary["components"],
+): ItemTemplateId {
+  return getIllustration(components);
+}
+
 export function TemplateArt({ id }: { id: ItemTemplateId }) {
   return illustrations[id];
 }
@@ -71,7 +78,7 @@ export function ItemArt({ item }: { item: RegisteredItemSummary }) {
       <span className="size-14 drop-shadow-[0_4px_0_rgb(0_0_0/0.18)] sm:size-20">
         {hasTexture ? (
           <img
-            src={"data:image/png;base64," + item.iconBase64}
+            src={`data:image/png;base64,${item.iconBase64}`}
             alt=""
             className="size-full object-contain [image-rendering:pixelated]"
           />
