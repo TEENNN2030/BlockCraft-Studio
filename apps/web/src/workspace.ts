@@ -1,5 +1,14 @@
 import { isItemFilePath, isRecipeFilePath } from "@mc-studio/bedrock";
-import { Box, FolderClosed, Grid3X3, Images, Palette, type LucideIcon } from "lucide-react";
+import {
+  Box,
+  FolderClosed,
+  Grid3X3,
+  Images,
+  Palette,
+  Network,
+  type LucideIcon,
+} from "lucide-react";
+import { ReferencesWorkspace } from "./components/ReferencesWorkspace.js";
 import type { ComponentType } from "react";
 import { FilesWorkspace } from "./components/FilesWorkspace.js";
 import { ItemsWorkspace } from "./components/ItemsWorkspace.js";
@@ -64,6 +73,14 @@ export const modules = [
     icon: Images,
     matches: (path: string) => path.startsWith("RP/"),
     View: FilesWorkspace,
+  },
+  {
+    id: "references",
+    group: "tools",
+    label: "引用关系",
+    icon: Network,
+    matches: () => true,
+    View: ReferencesWorkspace,
   },
   {
     id: "files",

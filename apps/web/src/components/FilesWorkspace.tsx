@@ -6,7 +6,7 @@ import { FileTree } from "./FileTree.js";
 import { TextureButton } from "./TexturePanel.js";
 
 export function FilesWorkspace({ paths, section, navigate, module }: WorkspaceProps) {
-  const { selectedPath, selectFile } = useProjectStore();
+  const { selectedPath, selectFile, references } = useProjectStore();
   const selected = selectedPath && module.matches(selectedPath) ? selectedPath : null;
   const editor =
     selected &&
@@ -44,6 +44,15 @@ export function FilesWorkspace({ paths, section, navigate, module }: WorkspacePr
           <code className="min-w-0 truncate text-xs text-zinc-400" title={selected ?? undefined}>
             {selected ?? module.label}
           </code>
+          {selected && references.byPath.has(selected) && (
+            <button
+              type="button"
+              className="action px-2 text-xs"
+              onClick={() => navigate("references", "edit")}
+            >
+              引用
+            </button>
+          )}
           {editor && (
             <button
               type="button"

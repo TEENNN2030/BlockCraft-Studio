@@ -73,7 +73,8 @@ interface OverviewProps {
 }
 
 export function ProjectOverview({ paths, navigate, onProjects, onNew, onResume }: OverviewProps) {
-  const { projectName, namespace, snapshot, selectFile, selectedPath } = useProjectStore();
+  const { projectName, namespace, snapshot, selectFile, selectedPath, references } =
+    useProjectStore();
   const icon = snapshot.files["RP/pack_icon.png"] ?? snapshot.files["BP/pack_icon.png"];
   const items = useMemo(
     () => listRegisteredItems(VirtualFileSystem.fromSnapshot(snapshot)).slice(0, 4),
@@ -161,7 +162,12 @@ export function ProjectOverview({ paths, navigate, onProjects, onNew, onResume }
               </span>
               <span className="font-medium">{label}</span>
               <span className="ml-auto rounded-full bg-ink/[0.05] px-2 py-0.5 text-xs tabular-nums text-zinc-400">
-                {paths.filter(matches).length}
+                {id === "references"
+                  ? Array.from(references.nodes.values()).reduce(
+                      (count, r) => count + r.outgoing.length,
+                      0,
+                    )
+                  : paths.filter(matches).length}
               </span>
               <ChevronRight
                 size={16}

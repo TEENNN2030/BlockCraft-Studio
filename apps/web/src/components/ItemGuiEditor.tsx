@@ -7,9 +7,7 @@ import {
   type ComponentFieldSpec,
   ITEM_COMPONENT_CATALOG,
   type ItemMenuCategory,
-  isRecipeFilePath,
   getItemComponentSpec,
-  readRecipe,
   type parseItemDocument,
 } from "@mc-studio/bedrock";
 import { Check, Code2, Grid3X3, Plus, Search, Trash2 } from "lucide-react";
@@ -26,6 +24,7 @@ interface ItemGuiEditorProps {
   parsed: ReturnType<typeof parseItemDocument>;
   filePath: string;
   onSwitchToCode: () => void;
+  onReferences: () => void;
 }
 
 const MENU_CATEGORY_OPTIONS: Array<{ value: ItemMenuCategory; label: string }> = [
@@ -76,7 +75,13 @@ function writeFieldValue(
   return base;
 }
 
-export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEditorProps) {
+export function ItemGuiEditor({
+  parsed,
+  filePath,
+  onSwitchToCode,
+  onReferences,
+}: ItemGuiEditorProps) {
+  const links = useProjectStore((s) => s.references.byPath.get(filePath)?.[0]?.incoming) ?? [];
   const { setItemComponentValue, deleteItemComponent, patchItemMeta, snapshot, namespace } =
     useProjectStore();
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -103,14 +108,8 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
 
   const { doc } = parsed;
   const item = listRegisteredItems(VirtualFileSystem.fromSnapshot(snapshot), filePath)[0];
-  const recipeCount = Object.entries(snapshot.files).filter(([path, file]) => {
-    if (!isRecipeFilePath(path) || file.kind !== "text") return false;
-    try {
-      return readRecipe(file.content).output === doc.identifier;
-    } catch {
-      return false;
-    }
-  }).length;
+  const recipeCount = new Set(links.filter((l) => l.role === "配方产物").map((l) => l.from)).size;
+  const uses = new Set(links.filter((l) => l.role !== "配方产物").map((l) => l.from)).size;
   const attachedIds = Object.keys(doc.components);
   const attachedSet = new Set(attachedIds);
 
@@ -146,6 +145,13 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
           <section className="surface">
             <h2 className="mb-4 text-base font-semibold">基本信息</h2>
             <TextureButton itemPath={filePath} />
+            <button
+              type="button"
+              className="action mb-2 w-full text-emerald-300"
+              onClick={onReferences}
+            >
+              引用关系 · {recipeCount} 份产出配方 · {uses} 处用途
+            </button>
             <button
               type="button"
               className="action mb-4 w-full border border-ink/12"

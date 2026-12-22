@@ -1,4 +1,5 @@
 import AjvModule from "ajv";
+import { buildReferences } from "./references.js";
 import { IDENTIFIER_REGEX } from "./constants.js";
 import type { ValidationIssue, ValidationResult } from "./types.js";
 import type { VirtualFileSystem } from "./vfs.js";
@@ -118,7 +119,10 @@ function extractIconKey(iconComponent: unknown): string | undefined {
   return undefined;
 }
 
-export function validateProject(vfs: VirtualFileSystem): ValidationResult {
+export function validateProject(vfs: VirtualFileSystem, namespace?: string): ValidationResult {
+  return analyzeProject(vfs, namespace).validation;
+}
+export function analyzeProject(vfs: VirtualFileSystem, namespace?: string) {
   const issues: ValidationIssue[] = [];
   const parsedJson = new Map<string, unknown>();
 
@@ -284,8 +288,10 @@ export function validateProject(vfs: VirtualFileSystem): ValidationResult {
     }
   }
 
+  const references = buildReferences(vfs, namespace, parsedJson);
+  for (const issue of references.issues) issues.push(issue);
   return {
-    valid: issues.every((issue) => issue.severity !== "error"),
-    issues,
+    references,
+    validation: { valid: issues.every((issue) => issue.severity !== "error"), issues },
   };
 }

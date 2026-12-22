@@ -1,3 +1,4 @@
+import { textureUsers } from "@mc-studio/bedrock";
 import {
   PLACEHOLDER_PNG_BASE64,
   VirtualFileSystem,
@@ -96,7 +97,7 @@ export function TexturePanel({
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const { snapshot, changeTexture } = useProjectStore();
+  const { snapshot, changeTexture, references } = useProjectStore();
   const vfs = useMemo(() => VirtualFileSystem.fromSnapshot(snapshot), [snapshot]);
   const textures = useMemo(() => listTextures(vfs), [vfs]);
   const [path, setPath] = useState(
@@ -112,7 +113,9 @@ export function TexturePanel({
   const [error, setError] = useState("");
   const visible = textures.filter((p) => p.toLowerCase().includes(search.toLowerCase().trim()));
   const items = useMemo(() => listRegisteredItems(vfs), [vfs]);
-  const shared = items.filter((i) => i.texturePath === path);
+  const texture = references.nodes.get(path);
+  const users = texture ? textureUsers(references, texture) : new Set<string>();
+  const shared = items.filter((i) => users.has(i.path));
   function switchMode(next: typeof mode) {
     setMode(next);
     setError("");

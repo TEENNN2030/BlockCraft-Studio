@@ -4,7 +4,7 @@ import { ArrowUpRight, CheckCircle2, Download } from "lucide-react";
 import { useProjectStore } from "../store/projectStore.js";
 import { Panel } from "./Panel.js";
 
-function issueRange(content: string, issue: ValidationIssue) {
+export function issueRange(content: string, issue: Pick<ValidationIssue, "pointer">) {
   const errors: ParseError[] = [];
   const root = parseTree(content, errors, { disallowComments: true });
   const error = errors[0];

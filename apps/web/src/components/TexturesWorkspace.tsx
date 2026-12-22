@@ -1,4 +1,4 @@
-import { PLACEHOLDER_PNG_BASE64, VirtualFileSystem, listRegisteredItems } from "@mc-studio/bedrock";
+import { PLACEHOLDER_PNG_BASE64, textureUsers } from "@mc-studio/bedrock";
 import { ImageIcon, Pencil, Plus, Upload } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useProjectStore } from "../store/projectStore.js";
@@ -7,17 +7,16 @@ import { PixelEditor } from "./PixelEditor.js";
 import { TexturePanel } from "./TexturePanel.js";
 
 export function TexturesWorkspace({ paths, section, navigate }: WorkspaceProps) {
-  const { snapshot, selectedPath, selectFile } = useProjectStore();
+  const { snapshot, selectedPath, selectFile, references } = useProjectStore();
   const [query, setQuery] = useState("");
   const [upload, setUpload] = useState(false);
   const usage = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const item of listRegisteredItems(VirtualFileSystem.fromSnapshot(snapshot))) {
-      const path = item.texturePath;
-      if (path) counts.set(path, (counts.get(path) ?? 0) + 1);
-    }
+    for (const node of references.nodes.values())
+      if (node.kind === "texture" && node.path)
+        counts.set(node.path, textureUsers(references, node).size);
     return counts;
-  }, [snapshot]);
+  }, [references]);
   const visible = paths.filter((p) => p.toLowerCase().includes(query.trim().toLowerCase()));
   const path =
     section === "edit" && selectedPath && paths.includes(selectedPath) ? selectedPath : undefined;
@@ -74,39 +73,50 @@ export function TexturesWorkspace({ paths, section, navigate }: WorkspaceProps) 
             if (entry?.kind !== "binary") return null;
             const placeholder = entry.base64 === PLACEHOLDER_PNG_BASE64;
             return (
-              <button
-                type="button"
-                key={p}
-                title={p}
-                onClick={() => {
-                  selectFile(p);
-                  navigate("textures", "edit");
-                }}
-                className="group min-w-0 overflow-hidden rounded-xl border border-ink/8 bg-zinc-900 text-left hover:border-emerald-400/70"
-              >
-                <span className="alpha-board relative grid h-36 place-items-center">
-                  {placeholder ? (
-                    <ImageIcon size={30} className="text-zinc-500" />
-                  ) : (
-                    <img
-                      loading="lazy"
-                      alt=""
-                      src={"data:image/png;base64," + entry.base64}
-                      className="size-24 object-contain [image-rendering:pixelated]"
-                    />
-                  )}
-                  <span className="absolute top-2 right-2 rounded-md bg-zinc-950/70 p-2 text-zinc-300 group-hover:text-emerald-300">
-                    <Pencil size={14} />
+              <div key={p} className="min-w-0 rounded-xl border border-ink/8 bg-zinc-900">
+                <button
+                  type="button"
+                  title={p}
+                  onClick={() => {
+                    selectFile(p);
+                    navigate("textures", "edit");
+                  }}
+                  className="group w-full min-w-0 overflow-hidden rounded-xl border border-transparent bg-zinc-900 text-left hover:border-emerald-400/70"
+                >
+                  <span className="alpha-board relative grid h-36 place-items-center">
+                    {placeholder ? (
+                      <ImageIcon size={30} className="text-zinc-500" />
+                    ) : (
+                      <img
+                        loading="lazy"
+                        alt=""
+                        src={"data:image/png;base64," + entry.base64}
+                        className="size-24 object-contain [image-rendering:pixelated]"
+                      />
+                    )}
+                    <span className="absolute top-2 right-2 rounded-md bg-zinc-950/70 p-2 text-zinc-300 group-hover:text-emerald-300">
+                      <Pencil size={14} />
+                    </span>
                   </span>
-                </span>
-                <span className="block p-3">
-                  <span className="block truncate font-medium">{p.split("/").at(-1)}</span>
-                  <span className="mt-1 block truncate text-xs text-zinc-400">
-                    {placeholder ? "占位图 · " : ""}
-                    {usage.get(p) ?? 0} 件物品引用
+                  <span className="block p-3">
+                    <span className="block truncate font-medium">{p.split("/").at(-1)}</span>
+                    <span className="mt-1 block truncate text-xs text-zinc-400">
+                      {placeholder ? "占位图 · " : ""}
+                      {usage.get(p) ?? 0} 件物品引用
+                    </span>
                   </span>
-                </span>
-              </button>
+                </button>
+                <button
+                  type="button"
+                  className="action w-full border-t border-ink/8 text-xs text-emerald-300"
+                  onClick={() => {
+                    selectFile(p);
+                    navigate("references", "edit");
+                  }}
+                >
+                  查看引用
+                </button>
+              </div>
             );
           })}
         </div>

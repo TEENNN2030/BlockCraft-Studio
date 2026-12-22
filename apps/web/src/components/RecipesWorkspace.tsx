@@ -149,6 +149,16 @@ export function RecipesWorkspace({ paths, section, navigate }: WorkspaceProps) {
                   <code className="mr-auto truncate text-xs text-zinc-400" title={path}>
                     {path}
                   </code>
+                  <button
+                    type="button"
+                    className="action px-2 text-xs"
+                    onClick={() => {
+                      selectFile(path);
+                      navigate("references", "edit");
+                    }}
+                  >
+                    引用
+                  </button>
                   <button type="button" className="action px-2 text-xs" onClick={() => code(path)}>
                     <Code2 size={15} />
                     JSON

@@ -20,7 +20,8 @@ import {
   setProjectIcon,
   updateItemMeta,
   updateProjectSettings,
-  validateProject,
+  analyzeProject,
+  type ProjectReferences,
   writeRecipe,
   writeTexture,
 } from "@mc-studio/bedrock";
@@ -65,6 +66,7 @@ interface ProjectState extends ProjectData {
     replace?: boolean;
   }) => void;
   validation: ValidationResult;
+  references: ProjectReferences;
   initProject: (settings: ProjectSettings, imported?: VirtualFileSystem) => Promise<void>;
   focusRange?: { start: number; end: number };
   selectFile: (path: string, focusRange?: ProjectState["focusRange"]) => void;
@@ -109,7 +111,7 @@ function createInitialState() {
     namespace: "myteam",
     snapshot: vfs.toSnapshot(),
     selectedPath: demo.itemPath,
-    validation: validateProject(vfs),
+    ...analyzeProject(vfs, "myteam"),
   };
 }
 
@@ -120,7 +122,7 @@ function capture({ projectName, namespace, selectedPath, snapshot }: ProjectData
 function restore(project: ProjectData) {
   return {
     ...project,
-    validation: validateProject(VirtualFileSystem.fromSnapshot(project.snapshot)),
+    ...analyzeProject(VirtualFileSystem.fromSnapshot(project.snapshot), project.namespace),
   };
 }
 
@@ -139,7 +141,7 @@ export const useProjectStore = create<ProjectState>((set, get) => {
     set({
       ...changes,
       snapshot: vfs.toSnapshot(),
-      validation: validateProject(vfs),
+      ...analyzeProject(vfs, changes.namespace ?? state.namespace),
       past: merge ? state.past : [...state.past.slice(-49), capture(state)],
       future: [],
     });
