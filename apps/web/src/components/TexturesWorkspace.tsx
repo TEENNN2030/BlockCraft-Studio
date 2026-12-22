@@ -38,7 +38,7 @@ export function TexturesWorkspace({ paths, section, navigate }: WorkspaceProps) 
           <div className="ml-auto flex gap-2">
             <button
               type="button"
-              className="action border border-zinc-700"
+              className="action border border-ink/12"
               onClick={() => setUpload(true)}
             >
               <Upload size={16} />
@@ -63,7 +63,7 @@ export function TexturesWorkspace({ paths, section, navigate }: WorkspaceProps) 
           onChange={(e) => setQuery(e.target.value)}
         />
         {!visible.length && (
-          <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-zinc-800 px-4 py-20 text-center text-zinc-400">
+          <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-ink/8 px-4 py-20 text-center text-zinc-400">
             <ImageIcon size={36} />
             {paths.length ? "没有匹配的 PNG 贴图。" : "新建一张透明画布，或上传 PNG 开始绘制。"}
           </div>
@@ -82,7 +82,7 @@ export function TexturesWorkspace({ paths, section, navigate }: WorkspaceProps) 
                   selectFile(p);
                   navigate("textures", "edit");
                 }}
-                className="group min-w-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 text-left hover:border-emerald-400/70"
+                className="group min-w-0 overflow-hidden rounded-xl border border-ink/8 bg-zinc-900 text-left hover:border-emerald-400/70"
               >
                 <span className="alpha-board relative grid h-36 place-items-center">
                   {placeholder ? (

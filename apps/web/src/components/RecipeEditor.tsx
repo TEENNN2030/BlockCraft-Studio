@@ -178,7 +178,7 @@ export function RecipeEditor({ initial, path, output, onClose, onSaved }: Props)
         aria-label={label + " " + (id || "空")}
         title={id || label}
         aria-pressed={active === index}
-        className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg border bg-zinc-900 shadow-inner hover:border-zinc-400 aria-pressed:border-emerald-400 aria-pressed:bg-emerald-400/10 ${result ? "size-[clamp(3.5rem,16vw,5rem)] border-emerald-600/60" : "aspect-square w-full border-zinc-700"}`}
+        className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg border bg-zinc-900 shadow-inner hover:border-zinc-400 aria-pressed:border-emerald-400 aria-pressed:bg-emerald-400/10 ${result ? "size-[clamp(3.5rem,16vw,5rem)] border-emerald-600/60" : "aspect-square w-full border-ink/12"}`}
         onClick={() => setActive(index)}
         onContextMenu={(e) => {
           e.preventDefault();
@@ -255,7 +255,7 @@ export function RecipeEditor({ initial, path, output, onClose, onSaved }: Props)
               onChange={(e) => change({ identifier: e.target.value.trim() })}
             />
           </label>
-          <div className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-950/70 p-3 sm:p-5">
+          <div className="space-y-4 rounded-xl border border-ink/8 bg-zinc-950/70 p-3 sm:p-5">
             <div className="flex items-center justify-between gap-2 text-xs text-zinc-400">
               <span>
                 {furnace
@@ -287,7 +287,7 @@ export function RecipeEditor({ initial, path, output, onClose, onSaved }: Props)
               )}
               <div className="shrink-0">{slot(9)}</div>
             </div>
-            <div className="flex items-center gap-2 border-t border-zinc-800 pt-2 text-xs">
+            <div className="flex items-center gap-2 border-t border-ink/8 pt-2 text-xs">
               <span className="min-w-0 flex-1 truncate text-emerald-300">
                 {active === 9 ? "产物" : "材料 " + (active + 1)} ·{" "}
                 {(active === 9 ? recipe.output : slots[active]) || "请选择或拖入物品"}
@@ -372,7 +372,7 @@ export function RecipeEditor({ initial, path, output, onClose, onSaved }: Props)
             </pre>
           )}
         </div>
-        <div className="flex min-h-0 flex-col gap-3 border-zinc-800 bg-zinc-950/30 p-4 max-md:border-t md:border-l">
+        <div className="flex min-h-0 flex-col gap-3 border-ink/8 bg-zinc-950/30 p-4 max-md:border-t md:border-l">
           <h3 className="font-medium">
             物品选择{" "}
             <span className="ml-1 text-xs text-zinc-400">
@@ -435,7 +435,7 @@ export function RecipeEditor({ initial, path, output, onClose, onSaved }: Props)
           </div>
         </div>
       </div>
-      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-zinc-800 p-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-ink/8 p-3">
         {error && (
           <p role="alert" className="mr-auto break-all text-sm text-red-300">
             {error}

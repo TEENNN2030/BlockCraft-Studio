@@ -42,7 +42,7 @@ export function ItemsWorkspace({ section, navigate }: WorkspaceProps) {
     );
   return (
     <div className="flex min-w-0 flex-1 flex-col">
-      <div className="border-b border-zinc-800">
+      <div className="border-b border-ink/8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-3 py-2 sm:px-7 sm:py-4 lg:px-10">
           <button
             type="button"
@@ -53,7 +53,7 @@ export function ItemsWorkspace({ section, navigate }: WorkspaceProps) {
             <ArrowLeft size={18} />
             <span className="hidden sm:inline">物品库</span>
           </button>
-          <div className="min-w-0 flex-1 sm:ml-2 sm:border-l sm:border-zinc-800 sm:pl-5">
+          <div className="min-w-0 flex-1 sm:ml-2 sm:border-l sm:border-ink/8 sm:pl-5">
             <h1 className="truncate text-base font-semibold sm:text-lg">
               {doc?.displayNameZh ||
                 doc?.displayNameEn ||
@@ -142,7 +142,7 @@ export function ItemsWorkspace({ section, navigate }: WorkspaceProps) {
               </button>
               <button
                 type="button"
-                className="action bg-red-600 text-white hover:bg-red-500"
+                className="action bg-red-600 text-[#fff] hover:bg-red-500 hover:text-[#fff]"
                 onClick={() => {
                   removeItem(selectedPath);
                   openLibrary();

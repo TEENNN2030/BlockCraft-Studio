@@ -44,7 +44,7 @@ export function TextureButton({ itemPath, onSaved }: { itemPath?: string; onSave
         type="button"
         className={
           itemPath
-            ? "mb-4 flex w-full items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950/50 p-2 text-left hover:border-emerald-500"
+            ? "mb-4 flex w-full items-center gap-3 rounded-xl border border-ink/8 bg-zinc-950/50 p-2 text-left hover:border-emerald-500"
             : "action text-emerald-300"
         }
         onClick={() => setOpen(true)}
@@ -152,7 +152,7 @@ export function TexturePanel({
     >
       <div
         className={
-          initialUpload ? "hidden" : "flex shrink-0 flex-wrap gap-1 border-b border-zinc-800 p-3"
+          initialUpload ? "hidden" : "flex shrink-0 flex-wrap gap-1 border-b border-ink/8 p-3"
         }
       >
         <button
@@ -213,7 +213,7 @@ export function TexturePanel({
                   aria-pressed={p === path}
                   title={p}
                   onClick={() => setPath(p)}
-                  className="relative flex min-w-0 flex-col items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 p-2 hover:border-zinc-600 aria-pressed:border-emerald-400 aria-pressed:bg-emerald-400/10"
+                  className="relative flex min-w-0 flex-col items-center gap-2 rounded-lg border border-ink/8 bg-zinc-950 p-2 hover:border-ink/20 aria-pressed:border-emerald-400 aria-pressed:bg-emerald-400/10"
                 >
                   {p === path && (
                     <Check size={14} className="absolute top-1 right-1 text-emerald-300" />
@@ -270,7 +270,7 @@ export function TexturePanel({
           )}
         </div>
       )}
-      <div className="shrink-0 space-y-3 border-t border-zinc-800 p-4">
+      <div className="shrink-0 space-y-3 border-t border-ink/8 p-4">
         {mode === "select" && path && (
           <p className="truncate text-xs text-zinc-400" title={path}>
             {path} · {shared.length} 件物品引用

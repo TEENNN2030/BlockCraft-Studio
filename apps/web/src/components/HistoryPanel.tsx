@@ -95,7 +95,7 @@ export function HistoryPanel({
             读取历史失败，请重新打开历史版本。
           </p>
         ) : keys?.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-zinc-700 p-8 text-center text-zinc-400">
+          <p className="rounded-xl border border-dashed border-ink/12 p-8 text-center text-zinc-400">
             还没有历史版本。编辑项目后会自动记录。
           </p>
         ) : !version ? (
@@ -112,7 +112,7 @@ export function HistoryPanel({
         )}
       </div>
       {version && (metadataChanged || !!paths.length) && (
-        <div className="shrink-0 border-t border-zinc-800 p-4">
+        <div className="shrink-0 border-t border-ink/8 p-4">
           {confirm && (
             <p role="alert" className="mb-3 text-amber-200">
               将用所选版本替换当前项目，并自动保存到{user ? "云端" : "本机"}。恢复后可撤销。

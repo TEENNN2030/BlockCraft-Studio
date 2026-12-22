@@ -123,7 +123,7 @@ export function AccountPanel({ onClose }: { onClose: () => void }) {
             )}
             <button
               type="button"
-              className="action flex-1 border border-zinc-700"
+              className="action flex-1 border border-ink/12"
               disabled={busy}
               onClick={() => void run(exit)}
             >
@@ -132,7 +132,7 @@ export function AccountPanel({ onClose }: { onClose: () => void }) {
             </button>
           </div>
           {user.role === "admin" && (
-            <section className="space-y-4 border-t border-zinc-800 pt-5">
+            <section className="space-y-4 border-t border-ink/8 pt-5">
               <h3 className="font-semibold">分配账号</h3>
               <form
                 className="space-y-3"

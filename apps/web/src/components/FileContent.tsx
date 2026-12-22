@@ -1,6 +1,7 @@
 import Editor, { type OnMount } from "@monaco-editor/react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { useProjectStore } from "../store/projectStore.js";
+import { useTheme } from "../theme.js";
 
 const compactScreen = window.matchMedia("(max-width: 767px)");
 function subscribeScreen(listener: () => void) {
@@ -10,6 +11,7 @@ function subscribeScreen(listener: () => void) {
 
 export function FileContent() {
   const { snapshot, selectedPath, updateTextFile, focusRange } = useProjectStore();
+  const theme = useTheme();
   const compact = useSyncExternalStore(subscribeScreen, () => compactScreen.matches);
   const entry = selectedPath ? snapshot.files[selectedPath] : undefined;
   const textarea = useRef<HTMLTextAreaElement>(null);
@@ -66,7 +68,7 @@ export function FileContent() {
           });
           reveal();
         }}
-        theme="vs-dark"
+        theme={theme === "light" ? "light" : "vs-dark"}
         path={selectedPath}
         language={inferLanguage(selectedPath)}
         value={entry.content}
@@ -81,7 +83,7 @@ export function FileContent() {
         <img
           src={"data:image/png;base64," + entry.base64}
           alt={selectedPath}
-          className="size-40 border border-zinc-800 bg-zinc-900 object-contain [image-rendering:pixelated]"
+          className="size-40 border border-ink/8 bg-zinc-900 object-contain [image-rendering:pixelated]"
         />
       ) : selectedPath ? (
         "暂不支持预览此文件"

@@ -252,7 +252,7 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
       >
         <div className="grid min-h-full md:grid-cols-[minmax(0,1fr)_18rem]">
           <div className="flex min-w-0 flex-col bg-zinc-950">
-            <div className="flex flex-wrap items-center justify-center gap-1 border-b border-zinc-800 p-2">
+            <div className="flex flex-wrap items-center justify-center gap-1 border-b border-ink/8 p-2">
               {(Object.keys(tools) as Tool[]).map((id) => {
                 const { icon: Icon, label } = tools[id];
                 return (
@@ -365,7 +365,7 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
             <div className="flex items-center justify-between px-4 pb-3 text-xs text-zinc-400">
               <span className="flex items-center gap-2">
                 <span
-                  className="size-4 rounded border border-zinc-600"
+                  className="size-4 rounded border border-ink/20"
                   style={{ backgroundColor: rgba }}
                 />
                 {tools[tool].label}
@@ -380,7 +380,7 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
               </span>
             </div>
           </div>
-          <div className="space-y-5 border-zinc-800 p-4 md:border-l">
+          <div className="space-y-5 border-ink/8 p-4 md:border-l">
             <div className="flex items-center gap-3">
               <div className="alpha-board grid size-20 shrink-0 place-items-center rounded-lg">
                 <canvas
@@ -449,7 +449,7 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
                     key={value}
                     aria-label={value}
                     aria-pressed={color === value}
-                    className="aspect-square rounded-md aria-pressed:ring-2 aria-pressed:ring-white aria-pressed:ring-offset-2 aria-pressed:ring-offset-zinc-900"
+                    className="aspect-square rounded-md aria-pressed:ring-2 aria-pressed:ring-ink aria-pressed:ring-offset-2 aria-pressed:ring-offset-zinc-900"
                     style={{ backgroundColor: value }}
                     onClick={() => {
                       setColor(value);
@@ -460,7 +460,7 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
                 ))}
               </div>
             </div>
-            <div className="space-y-3 border-t border-zinc-800 pt-4">
+            <div className="space-y-3 border-t border-ink/8 pt-4">
               {path && (
                 <div className="flex rounded-lg bg-zinc-950 p-1">
                   <button
@@ -506,7 +506,7 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
           </div>
         </div>
       </div>
-      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-zinc-800 p-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-ink/8 p-3">
         {error && (
           <p role="alert" className="mr-auto text-sm text-red-300">
             {error}

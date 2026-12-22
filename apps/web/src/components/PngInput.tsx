@@ -10,7 +10,7 @@ export function PngInput({
   const [busy, setBusy] = useState(false);
   return (
     <div>
-      <label className="action relative w-full overflow-hidden border border-dashed border-zinc-600 focus-within:border-emerald-400">
+      <label className="action relative w-full overflow-hidden border border-dashed border-ink/20 focus-within:border-emerald-400">
         <ImagePlus size={16} />
         {busy ? "读取中…" : label}
         <input

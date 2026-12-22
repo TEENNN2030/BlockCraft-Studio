@@ -79,7 +79,7 @@ export function Dependencies({
   onChange,
 }: { draft: DependencyDraft; version: string; onChange: (draft: DependencyDraft) => void }) {
   return (
-    <section className="space-y-4 border-t border-zinc-800 pt-4">
+    <section className="space-y-4 border-t border-ink/8 pt-4">
       <h3 className="font-semibold">依赖管理</h3>
       {packs.map((pack) => {
         const { rows } = draft[pack];
@@ -100,7 +100,7 @@ export function Dependencies({
               return (
                 <div
                   key={index}
-                  className="space-y-2 rounded-xl border border-zinc-800 bg-zinc-950/40 p-3"
+                  className="space-y-2 rounded-xl border border-ink/8 bg-zinc-950/40 p-3"
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-2 text-sm">

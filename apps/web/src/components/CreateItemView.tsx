@@ -61,7 +61,7 @@ export function CreateItemView({ onCreated, onBack }: CreateItemViewProps) {
             <ArrowLeft size={17} />
             物品库
           </button>
-          <h1 className="border-l border-zinc-800 pl-4 text-xl font-semibold">新建物品</h1>
+          <h1 className="border-l border-ink/8 pl-4 text-xl font-semibold">新建物品</h1>
         </div>
         <section>
           <h2 className="mb-3 font-medium text-zinc-300">选择模板</h2>
@@ -74,7 +74,7 @@ export function CreateItemView({ onCreated, onBack }: CreateItemViewProps) {
                   key={tpl.id}
                   aria-pressed={selected}
                   onClick={() => handleSelectTemplate(tpl)}
-                  className={`relative flex flex-col items-center gap-2 rounded-xl border px-2 py-4 sm:py-5 ${selected ? "border-emerald-500 bg-emerald-500/10" : "border-zinc-800 bg-zinc-900 hover:border-zinc-600"}`}
+                  className={`relative flex flex-col items-center gap-2 rounded-xl border px-2 py-4 sm:py-5 ${selected ? "border-emerald-500 bg-emerald-500/10" : "border-ink/8 bg-zinc-900 hover:border-ink/20"}`}
                 >
                   {selected && (
                     <Check size={17} className="absolute top-2 right-2 text-emerald-400" />

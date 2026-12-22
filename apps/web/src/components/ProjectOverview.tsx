@@ -83,11 +83,11 @@ export function ProjectOverview({ paths, navigate, onProjects, onNew, onResume }
     <div className="min-w-0 flex-1 overflow-y-auto">
       <div className="page space-y-6">
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={onProjects} className="action border border-zinc-800">
+          <button type="button" onClick={onProjects} className="action ghost-outline">
             <FolderOpen size={17} />
             项目管理
           </button>
-          <button type="button" onClick={onNew} className="action border border-zinc-800">
+          <button type="button" onClick={onNew} className="action ghost-outline">
             <FolderPlus size={17} />
             新建项目
           </button>
@@ -106,14 +106,15 @@ export function ProjectOverview({ paths, navigate, onProjects, onNew, onResume }
             </button>
           )}
         </div>
-        <section className="relative isolate overflow-hidden rounded-2xl border border-emerald-400/20 bg-linear-to-br from-[#183b32] via-[#132c2b] to-[#171c23] p-5 sm:p-8">
+        <section className="relative isolate overflow-hidden rounded-2xl border border-emerald-400/20 bg-linear-to-br from-[#1b4337] via-[#122d2c] to-[#141820] p-5 shadow-[0_1px_0_0_rgba(255,255,255,0.08)_inset,0_24px_60px_-28px_rgba(16,185,129,0.45)] sm:p-8">
           <div className="absolute inset-0 bg-[radial-gradient(#90d8c51c_1px,transparent_1px)] bg-size-[16px_16px]" />
+          <div className="pointer-events-none absolute -top-24 -left-20 size-72 rounded-full bg-emerald-400/15 blur-3xl" />
           <ProjectCover />
           <div className="relative w-2/3 sm:w-[57%]">
-            <div className="flex items-center gap-2 text-xs font-medium tracking-widest text-emerald-200">
+            <div className="flex items-center gap-2 text-xs font-medium tracking-widest text-[#a7f3d0]">
               {icon?.kind === "binary" && (
                 <img
-                  className="size-10 rounded-lg object-contain [image-rendering:pixelated]"
+                  className="size-10 rounded-lg object-contain shadow-[0_0_0_1px_rgba(255,255,255,0.12)] [image-rendering:pixelated]"
                   src={"data:image/png;base64," + icon.base64}
                   alt="包图标"
                 />
@@ -121,14 +122,21 @@ export function ProjectOverview({ paths, navigate, onProjects, onNew, onResume }
               项目概览
             </div>
             <h1
-              className="mt-2 truncate text-2xl font-semibold tracking-tight sm:text-3xl"
+              className="mt-2 truncate bg-linear-to-b from-white to-emerald-100/80 bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl"
               title={projectName}
             >
               {projectName}
             </h1>
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-zinc-300">
-              <code className="truncate">{namespace}</code>
-              <span>Bedrock {TARGET_BEDROCK_VERSION}</span>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+              <code
+                className="max-w-full truncate rounded-full border border-white/15 bg-white/10 px-2 py-0.5 font-mono text-[11px] text-white/80"
+                title={namespace}
+              >
+                {namespace}
+              </code>
+              <span className="rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[11px] text-white/80">
+                Bedrock {TARGET_BEDROCK_VERSION}
+              </span>
             </div>
             <button
               type="button"
@@ -145,17 +153,20 @@ export function ProjectOverview({ paths, navigate, onProjects, onNew, onResume }
             <button
               key={id}
               type="button"
-              className="surface flex items-center gap-3 p-3 text-left transition hover:border-zinc-600 sm:p-4"
+              className="surface surface-interactive group flex items-center gap-3 p-3 text-left sm:p-4"
               onClick={() => navigate(id)}
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-zinc-800 text-emerald-300">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-linear-to-br from-emerald-400/18 to-emerald-500/5 text-emerald-300 shadow-[inset_0_0_0_1px_rgba(52,211,153,0.2)] transition-transform duration-200 group-hover:scale-105">
                 <Icon size={20} />
               </span>
               <span className="font-medium">{label}</span>
-              <span className="ml-auto tabular-nums text-zinc-400">
+              <span className="ml-auto rounded-full bg-ink/[0.05] px-2 py-0.5 text-xs tabular-nums text-zinc-400">
                 {paths.filter(matches).length}
               </span>
-              <ChevronRight size={16} className="text-zinc-500" />
+              <ChevronRight
+                size={16}
+                className="text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-emerald-400"
+              />
             </button>
           ))}
         </div>
@@ -177,14 +188,14 @@ export function ProjectOverview({ paths, navigate, onProjects, onNew, onResume }
                 <button
                   key={item.path}
                   type="button"
-                  className="min-w-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 text-left transition hover:border-emerald-500"
+                  className="group min-w-0 overflow-hidden rounded-xl border border-ink/8 bg-zinc-900/70 text-left shadow-[0_10px_30px_-18px_rgba(0,0,0,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/45 hover:shadow-[0_18px_36px_-20px_rgba(16,185,129,0.4)]"
                   onClick={() => {
                     selectFile(item.path);
                     navigate("items", item.parseError ? "code" : "edit");
                   }}
                 >
                   <ItemArt item={item} />
-                  <span className="block truncate p-3 font-medium">
+                  <span className="block truncate p-3 font-medium transition-colors group-hover:text-emerald-200">
                     {item.displayNameZh || item.displayNameEn || item.identifier}
                   </span>
                 </button>

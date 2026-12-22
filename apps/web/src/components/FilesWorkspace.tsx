@@ -17,10 +17,10 @@ export function FilesWorkspace({ paths, section, navigate, module }: WorkspacePr
   return (
     <>
       <aside
-        className={`min-h-0 w-full shrink-0 flex-col border-zinc-800 bg-zinc-900/60 md:flex md:w-56 md:border-r lg:w-64 xl:w-72 ${showTree ? "flex" : "hidden"}`}
+        className={`min-h-0 w-full shrink-0 flex-col border-ink/8 bg-zinc-900/60 md:flex md:w-56 md:border-r lg:w-64 xl:w-72 ${showTree ? "flex" : "hidden"}`}
       >
         {module.id === "resources" && (
-          <div className="border-b border-zinc-800 p-2">
+          <div className="border-b border-ink/8 p-2">
             <TextureButton onSaved={() => navigate("resources", "edit")} />
           </div>
         )}
@@ -36,7 +36,7 @@ export function FilesWorkspace({ paths, section, navigate, module }: WorkspacePr
         {paths.length === 0 && <p className="px-4 py-6 text-center text-zinc-400">暂无文件</p>}
       </aside>
       <div className={`min-w-0 flex-1 flex-col md:flex ${showTree ? "hidden" : "flex"}`}>
-        <div className="flex min-h-14 shrink-0 items-center gap-2 border-b border-zinc-800 px-2 md:px-4">
+        <div className="flex min-h-14 shrink-0 items-center gap-2 border-b border-ink/8 px-2 md:px-4">
           <button type="button" className="action md:hidden" onClick={() => navigate(module.id)}>
             <FolderTree size={16} />
             目录

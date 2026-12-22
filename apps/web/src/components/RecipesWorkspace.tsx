@@ -96,7 +96,7 @@ export function RecipesWorkspace({ paths, section, navigate }: WorkspaceProps) {
           </select>
         </div>
         {!visible.length && (
-          <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-zinc-800 px-4 py-20 text-center text-zinc-400">
+          <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-ink/8 px-4 py-20 text-center text-zinc-400">
             <Grid3X3 size={36} />
             {paths.length ? "没有匹配的配方。" : "新建第一份配方，让物品可以通过工作台或熔炉获得。"}
           </div>
@@ -107,7 +107,7 @@ export function RecipesWorkspace({ paths, section, navigate }: WorkspaceProps) {
             return (
               <div
                 key={path}
-                className="min-w-0 rounded-xl border border-zinc-800 bg-zinc-900 hover:border-zinc-600"
+                className="min-w-0 rounded-xl border border-ink/8 bg-zinc-900 hover:border-ink/20"
               >
                 <button
                   type="button"
@@ -145,7 +145,7 @@ export function RecipesWorkspace({ paths, section, navigate }: WorkspaceProps) {
                     <span className="block text-xs text-amber-300">{error}</span>
                   )}
                 </button>
-                <div className="flex items-center gap-1 border-t border-zinc-800 px-3 py-1">
+                <div className="flex items-center gap-1 border-t border-ink/8 px-3 py-1">
                   <code className="mr-auto truncate text-xs text-zinc-400" title={path}>
                     {path}
                   </code>

@@ -93,7 +93,7 @@ export function SnapshotDiff({
         return (
           <div
             key={path}
-            className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/60"
+            className="overflow-hidden rounded-xl border border-ink/8 bg-zinc-950/60"
           >
             <button
               className="flex w-full items-center gap-2 p-3 text-left text-xs hover:bg-zinc-800"
@@ -110,7 +110,7 @@ export function SnapshotDiff({
               <code className="break-all">{path}</code>
             </button>
             {open && (
-              <div className="border-t border-zinc-800 text-xs">
+              <div className="border-t border-ink/8 text-xs">
                 {a?.kind !== "binary" && b?.kind !== "binary" ? (
                   <TextChanges before={a?.content ?? ""} after={b?.content ?? ""} />
                 ) : (

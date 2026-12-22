@@ -128,7 +128,7 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
           <TextureButton itemPath={filePath} />
           <button
             type="button"
-            className="action mb-4 w-full border border-zinc-700"
+            className="action mb-4 w-full border border-ink/12"
             onClick={() => setRecipeOpen(true)}
           >
             <Grid3X3 size={16} />
@@ -224,7 +224,7 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
               return (
                 <div
                   key={componentId}
-                  className="flex items-start gap-2 border-t border-zinc-800 py-2"
+                  className="flex items-start gap-2 border-t border-ink/8 py-2"
                 >
                   <details className="min-w-0 flex-1 py-2">
                     <summary className="cursor-pointer break-all text-zinc-300">
@@ -253,7 +253,7 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
               );
 
             return (
-              <div key={componentId} className="border-t border-zinc-800 py-3">
+              <div key={componentId} className="border-t border-ink/8 py-3">
                 <div className="flex items-center justify-between gap-2">
                   <details className="min-w-0 flex-1">
                     <summary className="cursor-pointer py-2 font-medium">{spec.label}</summary>
@@ -300,7 +300,7 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
                               className={`flex items-center gap-2 rounded-full border px-3 py-1 text-sm font-medium transition ${
                                 val
                                   ? "border-emerald-500/50 bg-emerald-500/20 text-emerald-300"
-                                  : "border-zinc-700 bg-zinc-950 text-zinc-400"
+                                  : "border-ink/12 bg-zinc-950 text-zinc-400"
                               }`}
                             >
                               <span
@@ -410,7 +410,7 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
               </button>
               <button
                 type="button"
-                className="action bg-red-600 text-white hover:bg-red-500"
+                className="action bg-red-600 text-[#fff] hover:bg-red-500 hover:text-[#fff]"
                 onClick={() => {
                   deleteItemComponent(filePath, pendingRemoval);
                   setPendingRemoval(null);
@@ -424,7 +424,7 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
       )}
       {pickerOpen && (
         <Panel layout="picker" title="添加组件" onClose={() => setPickerOpen(false)}>
-          <div className="flex shrink-0 flex-wrap gap-2 border-b border-zinc-800 p-3 sm:p-4">
+          <div className="flex shrink-0 flex-wrap gap-2 border-b border-ink/8 p-3 sm:p-4">
             <div className="relative min-w-0 flex-1 md:basis-full">
               <Search
                 className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-zinc-400"
@@ -471,7 +471,7 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
               return (
                 <div
                   key={spec.id}
-                  className="flex flex-col justify-between rounded-lg border border-zinc-800 bg-zinc-950/70 p-3"
+                  className="flex flex-col justify-between rounded-lg border border-ink/8 bg-zinc-950/70 p-3"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">

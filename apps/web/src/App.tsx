@@ -11,9 +11,11 @@ import {
   CheckCircle2,
   ChevronDown,
   Download,
+  Moon,
   Package,
   Redo2,
   Sparkles,
+  Sun,
   Undo2,
   Upload,
   CircleUserRound,
@@ -28,6 +30,7 @@ import { ProjectPanel } from "./components/ProjectPanel.js";
 import { AccountPanel } from "./components/AccountPanel.js";
 import { MobileNavigation, Sidebar } from "./components/WorkspaceNavigation.js";
 import { flushProject, saveConflictCopy, useProjectStore } from "./store/projectStore.js";
+import { toggleTheme, useTheme } from "./theme.js";
 import { type Section, type WorkspaceId, modules } from "./workspace.js";
 
 type Tool = "ai" | "validation" | "projects" | "new" | "account" | "export" | "history";
@@ -53,6 +56,7 @@ export function App() {
   } = useProjectStore();
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const theme = useTheme();
 
   const [aiPrompt, setAiPrompt] = useState("");
   const [aiStatus, setAiStatus] = useState<string | null>(null);
@@ -234,7 +238,7 @@ export function App() {
       </button>
       <button
         type="button"
-        className="action border border-zinc-700"
+        className="action ghost-outline"
         onClick={() => {
           close();
           if (validation.issues.length) setTool("export");
@@ -256,20 +260,22 @@ export function App() {
         className="hidden"
         onChange={handleImportChange}
       />
-      <header className="flex shrink-0 items-center gap-1 border-b border-zinc-800 bg-zinc-900 px-2 py-1.5 md:gap-2 md:px-5 md:py-2.5">
+      <header className="studio-header">
         <div className="mr-2 flex min-w-0 items-center gap-2 px-2 md:mr-4 md:px-0">
-          <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true" className="shrink-0">
-            <path fill="#4cdca6" d="M13 0 26 7 13 14 0 7Z" />
-            <path fill="#13885e" d="M0 7 13 14V28L0 21Z" />
-            <path fill="#0eb47b" d="M26 7 13 14V28L26 21Z" />
-            <path fill="#fff" d="m6 7 7-3.7L20 7l-7 3.7Z" opacity=".7" />
-          </svg>
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-linear-to-br from-emerald-500/20 to-emerald-500/5 shadow-[inset_0_0_0_1px_rgba(52,211,153,0.25)]">
+            <svg width="20" height="22" viewBox="0 0 26 28" aria-hidden="true" className="shrink-0">
+              <path fill="#4cdca6" d="M13 0 26 7 13 14 0 7Z" />
+              <path fill="#13885e" d="M0 7 13 14V28L0 21Z" />
+              <path fill="#0eb47b" d="M26 7 13 14V28L26 21Z" />
+              <path fill="#fff" d="m6 7 7-3.7L20 7l-7 3.7Z" opacity=".7" />
+            </svg>
+          </span>
           <strong className="hidden whitespace-nowrap font-semibold text-base tracking-tight lg:block">
-            MC Addon Studio
+            MC Addon <span className="text-emerald-400">Studio</span>
           </strong>
           <button
             type="button"
-            className="flex min-w-0 items-center gap-1 rounded-lg px-1 py-1 text-left hover:bg-zinc-800 lg:ml-3 lg:px-3"
+            className="flex min-w-0 items-center gap-1 rounded-lg px-2 py-1 text-left transition-colors hover:bg-ink/7 lg:ml-3 lg:px-3"
             aria-label="项目管理"
             title="项目管理"
             onClick={() => setTool("projects")}
@@ -326,6 +332,15 @@ export function App() {
           >
             <Redo2 size={17} />
           </button>
+          <button
+            type="button"
+            className="action hidden px-2 md:inline-flex"
+            title={theme === "dark" ? "切换为白色背景" : "切换为黑色背景"}
+            aria-label={theme === "dark" ? "切换为白色背景" : "切换为黑色背景"}
+            onClick={toggleTheme}
+          >
+            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
         </div>
 
         <button
@@ -342,7 +357,7 @@ export function App() {
       {saveStatus === "error" && (
         <div
           role="alert"
-          className="flex items-center justify-center gap-2 bg-red-950 px-3 text-xs text-red-200"
+          className="flex items-center justify-center gap-2 border-b border-red-500/25 bg-red-950/70 px-3 text-xs text-red-200 backdrop-blur-sm"
         >
           {saveError}
           <button
@@ -391,10 +406,10 @@ export function App() {
           )}
         </main>
       </div>
-      <footer className="studio-footer hidden shrink-0 items-center gap-3 border-t border-zinc-800 bg-zinc-900 px-4 text-xs text-zinc-400 md:flex">
-        <Package size={15} />
-        <span className="truncate">{namespace}</span>
-        <span className="ml-auto shrink-0">Bedrock {TARGET_BEDROCK_VERSION}</span>
+      <footer className="studio-footer studio-footer-bar">
+        <Package size={15} className="text-emerald-400/80" />
+        <span className="truncate font-mono text-[11px]">{namespace}</span>
+        <span className="chip ml-auto shrink-0">Bedrock {TARGET_BEDROCK_VERSION}</span>
         {validationButton}
       </footer>
       <MobileNavigation
@@ -404,6 +419,17 @@ export function App() {
         aiPending={!!preview}
         onAssistant={() => setTool("ai")}
         transfers={transfers}
+        appearance={
+          <button
+            type="button"
+            className="action justify-start"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "切换为白色背景" : "切换为黑色背景"}
+          >
+            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            {theme === "dark" ? "白色背景" : "黑色背景"}
+          </button>
+        }
       />
       {(tool === "projects" || tool === "new") && (
         <ProjectPanel
@@ -430,7 +456,7 @@ export function App() {
             <p className="whitespace-pre-wrap text-zinc-300 [overflow-wrap:anywhere]">{aiStatus}</p>
             <SnapshotDiff before={preview.base} after={preview.result} paths={preview.paths} />
           </div>
-          <div className="shrink-0 space-y-3 border-t border-zinc-800 p-4">
+          <div className="shrink-0 space-y-3 border-t border-ink/8 p-4">
             {stale ? (
               <p role="alert" className="text-amber-300">
                 发送后项目已有修改。为保留你的编辑，请放弃此建议，再用原需求重新生成。
@@ -480,7 +506,7 @@ export function App() {
           >
             {aiStatus || "你想创建什么物品，或调整哪些属性？"}
           </div>
-          <form onSubmit={handleAiSubmit} className="space-y-3 border-t border-zinc-800 p-4">
+          <form onSubmit={handleAiSubmit} className="space-y-3 border-t border-ink/8 p-4">
             <textarea
               aria-label="发送给 AI 的需求"
               rows={4}

@@ -31,10 +31,14 @@ export function Sidebar({ active, navigate, focused }: NavigationProps & { focus
   return (
     <nav
       aria-label="工作台导航"
-      className={`hidden h-full shrink-0 flex-col overflow-y-auto border-r border-zinc-800 bg-zinc-900/65 p-2 md:flex ${compact ? "w-16" : "w-44 lg:w-52"}`}
+      className={`studio-sidebar ${compact ? "w-16" : "w-44 lg:w-52"}`}
     >
       <div className="mb-3 flex items-center justify-between px-0.5 pt-1">
-        {!compact && <span className="px-2 text-xs text-zinc-400">工作台</span>}
+        {!compact && (
+          <span className="px-2 text-[11px] font-medium tracking-wider text-zinc-500 uppercase">
+            工作台
+          </span>
+        )}
         <button
           type="button"
           title={toggleLabel}
@@ -53,15 +57,19 @@ export function Sidebar({ active, navigate, focused }: NavigationProps & { focus
         title="项目概览"
         aria-label="项目概览"
         aria-pressed={!active}
-        className={`action h-11 gap-3 ${compact ? "" : "justify-start"}`}
+        className={`action nav-item h-11 gap-3 ${compact ? "" : "justify-start"}`}
         onClick={() => navigate("overview")}
       >
         <LayoutDashboard size={18} />
         {!compact && "项目概览"}
       </button>
       {moduleGroups.map((group) => (
-        <div key={group.id} className="mt-4 space-y-1 border-t border-zinc-800 pt-3">
-          {!compact && <h2 className="mb-2 px-3 text-xs text-zinc-400">{group.label}</h2>}
+        <div key={group.id} className="mt-4 space-y-1 border-t border-ink/6 pt-3">
+          {!compact && (
+            <h2 className="mb-2 px-3 text-[11px] font-medium tracking-wider text-zinc-500 uppercase">
+              {group.label}
+            </h2>
+          )}
           {group.entries.map(({ id, icon: Icon, label }) => (
             <button
               key={id}
@@ -69,7 +77,7 @@ export function Sidebar({ active, navigate, focused }: NavigationProps & { focus
               title={label}
               aria-label={label}
               aria-pressed={active?.id === id}
-              className={`action h-11 w-full gap-3 ${compact ? "" : "justify-start"}`}
+              className={`action nav-item h-11 w-full gap-3 ${compact ? "" : "justify-start"}`}
               onClick={() => navigate(id)}
             >
               <Icon size={18} />
@@ -87,6 +95,7 @@ interface MobileProps extends NavigationProps {
   aiPending: boolean;
   onAssistant: () => void;
   transfers: (close: () => void) => ReactNode;
+  appearance?: ReactNode;
 }
 
 export function MobileNavigation({
@@ -96,6 +105,7 @@ export function MobileNavigation({
   aiPending,
   onAssistant,
   transfers,
+  appearance,
 }: MobileProps) {
   const [menu, setMenu] = useState<string | null>(null);
   const group = moduleGroups.find((g) => g.id === menu);
@@ -149,7 +159,7 @@ export function MobileNavigation({
     <>
       <nav
         aria-label="底部导航"
-        className="studio-footer grid shrink-0 grid-cols-5 border-t border-zinc-800 bg-zinc-900 md:hidden"
+        className="studio-footer grid shrink-0 grid-cols-5 border-t border-ink/8 bg-zinc-900/80 backdrop-blur-xl md:hidden"
       >
         {tabs.map(({ id, label, icon: Icon, selected, click }) => (
           <button
@@ -157,8 +167,11 @@ export function MobileNavigation({
             key={id}
             onClick={click}
             aria-current={selected ? "page" : undefined}
-            className={`flex flex-col items-center justify-center gap-1 py-2 text-xs ${selected ? "font-semibold text-emerald-300" : "text-zinc-400"}`}
+            className={`relative flex flex-col items-center justify-center gap-1 py-2 text-xs transition-colors ${selected ? "font-semibold text-emerald-300" : "text-zinc-400 hover:text-zinc-200"}`}
           >
+            {selected && (
+              <span className="absolute top-0 h-0.5 w-8 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+            )}
             <Icon size={20} strokeWidth={selected ? 2.4 : 1.8} />
             {label}
           </button>
@@ -195,7 +208,8 @@ export function MobileNavigation({
               </div>
             ))}
             {menu === "tools" && (
-              <div className="flex flex-col gap-2 border-t border-zinc-800 pt-2 [&>button]:justify-start">
+              <div className="flex flex-col gap-2 border-t border-ink/8 pt-2 [&>button]:justify-start">
+                {appearance}
                 {transfers(() => setMenu(null))}
               </div>
             )}

@@ -49,20 +49,20 @@ export function ItemsOverview({ onOpenItem, onCreateNew }: ItemsOverviewProps) {
   return (
     <div className="page @container">
       <div className="flex items-center gap-2.5">
-        <h1 className="text-xl font-semibold sm:text-2xl">物品库</h1>
-        <span className="text-xs text-zinc-400">{items.length} 件物品</span>
+        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">物品库</h1>
+        <span className="chip">{items.length} 件物品</span>
         <button className="action primary ml-auto" type="button" onClick={onCreateNew}>
           <Plus size={17} />
           新建物品
         </button>
       </div>
       <div className="my-4 flex items-center gap-2 sm:my-6">
-        <div className="hidden gap-1 @2xl:flex">
+        <div className="hidden gap-1 rounded-xl border border-ink/8 bg-ink/[0.03] p-1 @2xl:flex">
           {filters.map((c) => (
             <button
               key={c.id}
               type="button"
-              className="action"
+              className="action min-h-8 px-3"
               aria-pressed={categoryFilter === c.id}
               onClick={() => setCategoryFilter(c.id)}
             >
@@ -98,8 +98,8 @@ export function ItemsOverview({ onOpenItem, onCreateNew }: ItemsOverviewProps) {
         </select>
       </div>
       {filteredItems.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-zinc-800 border-dashed px-4 py-20 text-center text-zinc-400">
-          <PackageOpen size={36} />
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-ink/10 border-dashed bg-ink/[0.015] px-4 py-20 text-center text-zinc-400">
+          <PackageOpen size={36} className="text-zinc-500" />
           {items.length === 0
             ? "还没有物品，点击「新建物品」选择模板。"
             : "没有匹配的物品，试试其他分类或关键词。"}
@@ -114,17 +114,19 @@ export function ItemsOverview({ onOpenItem, onCreateNew }: ItemsOverviewProps) {
                 type="button"
                 onClick={() => onOpenItem(item.path, item.parseError ? "code" : "gui")}
                 title={item.parseError || name}
-                className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 text-left transition hover:border-emerald-500/80 hover:bg-zinc-800/80"
+                className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-ink/8 bg-zinc-900/70 text-left shadow-[0_10px_30px_-18px_rgba(0,0,0,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/45 hover:shadow-[0_18px_36px_-20px_rgba(16,185,129,0.4)]"
               >
                 <ItemArt item={item} />
                 <span className="block w-full p-3 sm:p-4">
                   <span className="flex items-center gap-2">
-                    <strong className="truncate font-semibold sm:text-base">{name}</strong>
-                    <span className="ml-auto hidden shrink-0 text-xs text-zinc-400 @xl:block">
+                    <strong className="truncate font-semibold transition-colors group-hover:text-emerald-200 sm:text-base">
+                      {name}
+                    </strong>
+                    <span className="chip ml-auto hidden shrink-0 @xl:inline-flex">
                       {CATEGORY_LABELS[item.menuCategory]}
                     </span>
                   </span>
-                  <code className="mt-1 block truncate text-xs text-zinc-400">
+                  <code className="mt-1 block truncate text-xs text-zinc-500">
                     {item.identifier}
                   </code>
                   {item.parseError && (

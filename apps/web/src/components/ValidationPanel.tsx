@@ -75,7 +75,7 @@ export function ValidationPanel({ onClose, onLocate, onExport }: Props) {
         })}
       </div>
       {onExport && (
-        <div className="flex shrink-0 justify-end gap-2 border-t border-zinc-800 p-4">
+        <div className="flex shrink-0 justify-end gap-2 border-t border-ink/8 p-4">
           <button type="button" className="action" onClick={onClose}>
             取消
           </button>

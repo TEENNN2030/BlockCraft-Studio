@@ -106,7 +106,7 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
             </button>
             <button
               type="button"
-              className="action border border-zinc-700"
+              className="action border border-ink/12"
               disabled={busy}
               onClick={() => changeMode("settings")}
             >
@@ -115,7 +115,7 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
             </button>
             <button
               type="button"
-              className="action col-span-2 border border-zinc-700"
+              className="action col-span-2 border border-ink/12"
               disabled={busy}
               onClick={onHistory}
             >
@@ -135,7 +135,7 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
               <div className="mb-4">
                 <button
                   type="button"
-                  className="action w-full border border-zinc-700 text-emerald-300"
+                  className="action w-full border border-ink/12 text-emerald-300"
                   disabled={busy}
                   onClick={() =>
                     void run(async () => setLocal(local ? null : await listRecentProjects()))
@@ -183,7 +183,7 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
                 key={item.id}
                 disabled={busy}
                 aria-current={item.id === projectId}
-                className="mb-2 flex w-full items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950/40 p-3 text-left hover:border-zinc-600 aria-current:border-emerald-500/50"
+                className="mb-2 flex w-full items-center gap-3 rounded-xl border border-ink/8 bg-zinc-950/40 p-3 text-left hover:border-ink/20 aria-current:border-emerald-500/50"
                 onClick={() =>
                   void run(async () => {
                     if (item.id !== projectId) await openProject(item.id);
