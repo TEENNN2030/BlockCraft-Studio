@@ -2,16 +2,22 @@ import {
   type CreateItemFromTemplateInput,
   type ItemDefinitionInput,
   type ItemMenuCategory,
+  type ProjectReferences,
   type ProjectSettings,
   type Recipe,
+  type TextureCleanupResult,
+  type TextureDeletionResult,
   type ValidationResult,
   type VfsSnapshot,
   VirtualFileSystem,
   addItemToVfs,
+  analyzeProject,
   bindItemTexture,
+  cleanupUnusedTextures,
   createEmptyAddonProject,
   createItemFromTemplate,
   deleteItemFile,
+  deleteTextureAsset,
   exportMcaddon,
   isRecipeFilePath,
   readProjectSettings,
@@ -20,23 +26,25 @@ import {
   setProjectIcon,
   updateItemMeta,
   updateProjectSettings,
-  analyzeProject,
-  type ProjectReferences,
   writeRecipe,
   writeTexture,
 } from "@mc-studio/bedrock";
 import { create } from "zustand";
-import { saveVersion } from "./history.js";
+import { makeBackup } from "./backup.js";
 import {
-  type CloudUser,
   CloudError,
+  type CloudUser,
   currentUser,
   listCloudProjects,
   readCloudProject,
   saveCloudProject,
 } from "./cloudApi.js";
+import { useDraftStore } from "./editorDraft.js";
+import { saveVersion } from "./history.js";
+import { checkpoint } from "./recovery.js";
 
 import {
+  LocalConflict,
   type ProjectData,
   type RecentProject,
   listRecentProjects,
@@ -52,6 +60,10 @@ interface ProjectState extends ProjectData {
   revision: string | null;
   saveError: string;
   conflict: boolean;
+  outdated: boolean;
+  loadGeneration: number;
+  reloadLocal: () => Promise<void>;
+  importBackup: (project: ProjectData) => Promise<void>;
   past: ProjectData[];
   future: ProjectData[];
   undo: () => void;
@@ -65,6 +77,8 @@ interface ProjectState extends ProjectData {
     png?: string;
     replace?: boolean;
   }) => void;
+  deleteTexture: (assetId: string) => Promise<TextureDeletionResult>;
+  cleanupTextures: () => Promise<TextureCleanupResult>;
   validation: ValidationResult;
   references: ProjectReferences;
   initProject: (settings: ProjectSettings, imported?: VirtualFileSystem) => Promise<void>;
@@ -126,6 +140,8 @@ function restore(project: ProjectData) {
   };
 }
 
+const recordedBeforeDeletion = new WeakSet<VfsSnapshot>();
+
 export const useProjectStore = create<ProjectState>((set, get) => {
   let lastEdit = { key: "", time: 0 };
 
@@ -147,18 +163,37 @@ export const useProjectStore = create<ProjectState>((set, get) => {
     });
   }
 
-  function switchProject(projectId: string, project: ProjectData, revision: string | null = null) {
+  function switchProject(projectId: string, project: ProjectData, revision?: string | null) {
     lastEdit.key = "";
     set({
       ...restore(capture(project)),
       focusRange: undefined,
       projectId,
-      revision,
+      revision: revision ?? null,
+      loadGeneration: get().loadGeneration + 1,
+      outdated: false,
       past: [],
       future: [],
-      saveStatus: revision ? "saved" : "pending",
+      saveStatus: revision !== undefined ? "saved" : "pending",
       saveError: "",
       conflict: false,
+    });
+  }
+
+  async function commitTextureDeletion(vfs: VirtualFileSystem) {
+    const before = get();
+    try {
+      await saveVersion(before, capture(before));
+    } catch {
+      throw new Error("无法写入删除前的历史版本，已取消操作。请检查本机存储空间。");
+    }
+    const state = get();
+    if (state.snapshot !== before.snapshot || state.projectId !== before.projectId) {
+      throw new Error("项目已变化，请重新检查删除清单。");
+    }
+    recordedBeforeDeletion.add(before.snapshot);
+    commit(vfs, {
+      selectedPath: state.selectedPath && vfs.has(state.selectedPath) ? state.selectedPath : null,
     });
   }
 
@@ -176,8 +211,26 @@ export const useProjectStore = create<ProjectState>((set, get) => {
     revision: null,
     saveError: "",
     conflict: false,
+    loadGeneration: 0,
+    outdated: false,
     past: [],
     future: [],
+    async reloadLocal() {
+      const state = get();
+      if (state.user || pending) throw new Error("请等保存完成后再加载。");
+      const latest = await readProject(state.projectId);
+      if (get().projectId !== state.projectId || get().snapshot !== state.snapshot || pending) {
+        throw new Error("当前窗口已有修改。");
+      }
+      switchProject(state.projectId, latest, latest.revision ?? null);
+    },
+    async importBackup(project) {
+      await flushProject();
+      switchProject(crypto.randomUUID(), {
+        ...capture(project),
+        projectName: `${project.projectName}（恢复副本）`,
+      });
+    },
     undo() {
       const state = get();
       const previous = state.past.at(-1);
@@ -207,9 +260,10 @@ export const useProjectStore = create<ProjectState>((set, get) => {
         await flushProject();
         switchProject(id, project, project.revision);
       } else {
-        const project = await readProject(id);
         await flushProject();
-        switchProject(id, project);
+        const project = await readProject(id, true);
+        switchProject(id, project, project.revision ?? null);
+        set({ recent: await listRecentProjects() });
       }
     },
     async uploadLocal(id) {
@@ -217,7 +271,7 @@ export const useProjectStore = create<ProjectState>((set, get) => {
       if (!user) return;
       const project = await readProject(id);
       await flushProject();
-      const summary = await saveCloudProject(user, crypto.randomUUID(), project, null);
+      const summary = await saveCloudProject(user, crypto.randomUUID(), capture(project), null);
       set({ recent: [summary, ...get().recent] });
       switchProject(summary.id, project, summary.revision);
     },
@@ -251,6 +305,19 @@ export const useProjectStore = create<ProjectState>((set, get) => {
       const target = png ? writeTexture(vfs, path, png, replace) : path;
       if (itemPath && !replace) bindItemTexture(vfs, get().namespace, itemPath, target);
       commit(vfs, { selectedPath: itemPath ?? target });
+    },
+    async deleteTexture(assetId) {
+      const vfs = current();
+      const result = deleteTextureAsset(vfs, assetId);
+      await commitTextureDeletion(vfs);
+      return result;
+    },
+    async cleanupTextures() {
+      const vfs = current();
+      const result = cleanupUnusedTextures(vfs);
+      if (result.removedFiles.length || result.removedAtlasKeys.length)
+        await commitTextureDeletion(vfs);
+      return result;
     },
     selectFile(path, focusRange) {
       lastEdit.key = "";
@@ -322,6 +389,7 @@ export const useProjectStore = create<ProjectState>((set, get) => {
 });
 
 // Serialize writes so each edit uses the revision returned by the preceding save.
+let localUpdates: BroadcastChannel | undefined;
 let pending: Promise<void> | undefined;
 let timer: number | undefined;
 export async function flushProject(): Promise<void> {
@@ -331,12 +399,14 @@ export async function flushProject(): Promise<void> {
   if (state.saveStatus === "saved") return;
   const write = state.user
     ? saveCloudProject(state.user, state.projectId, capture(state), state.revision)
-    : saveProject(state.projectId, capture(state));
+    : saveProject(state.projectId, capture(state), state.revision);
   pending = write
     .then((summary) => {
+      if (!state.user) localUpdates?.postMessage({ id: summary.id, revision: summary.revision });
       useProjectStore.setState((current) => ({
         recent: [summary, ...current.recent.filter((item) => item.id !== summary.id)],
-        revision: "revision" in summary ? String(summary.revision) : null,
+        revision: summary.revision,
+        outdated: false,
         saveError: "",
         conflict: false,
         saveStatus:
@@ -346,15 +416,16 @@ export async function flushProject(): Promise<void> {
       }));
     })
     .catch((err) => {
-      const saveError = state.user
-        ? err instanceof Error
-          ? err.message
-          : "云端保存失败，请检查网络连接。"
-        : "本地保存失败，请检查浏览器存储空间或导出备份。";
+      const saveError =
+        state.user || err instanceof LocalConflict
+          ? err instanceof Error
+            ? err.message
+            : "云端保存失败，请检查网络连接。"
+          : "本地保存失败，请检查浏览器存储空间或导出备份。";
       useProjectStore.setState({
         saveStatus: "error",
         saveError,
-        conflict: err instanceof CloudError && err.status === 409,
+        conflict: err instanceof LocalConflict || (err instanceof CloudError && err.status === 409),
       });
       throw new Error(saveError);
     })
@@ -370,7 +441,8 @@ export async function saveConflictCopy() {
   if (!state.conflict || pending) return;
   useProjectStore.setState({
     projectId: crypto.randomUUID(),
-    projectName: state.projectName + "（副本）",
+    projectName: `${state.projectName}（副本）`,
+    outdated: false,
     revision: null,
     conflict: false,
     saveStatus: "pending",
@@ -392,7 +464,7 @@ export async function initializeProjects() {
         ...restore(capture(project)),
         projectId: latest.id,
         saveStatus: "saved",
-        revision: "revision" in project ? String(project.revision) : null,
+        revision: project.revision ?? null,
       });
     } else await flushProject();
   } catch (err) {
@@ -402,15 +474,28 @@ export async function initializeProjects() {
       saveError: "本地项目加载失败，请检查浏览器存储空间。",
     });
   }
+  if (!user && typeof BroadcastChannel !== "undefined") {
+    localUpdates = new BroadcastChannel("mc-studio-local-projects");
+    localUpdates.onmessage = ({ data }) => {
+      const state = useProjectStore.getState();
+      if (data.id === state.projectId && state.revision !== data.revision) {
+        useProjectStore.setState({ outdated: true });
+      }
+    };
+  }
+  const unsaved = () =>
+    useProjectStore.getState().saveStatus !== "saved" || !!useDraftStore.getState().active;
   window.addEventListener("storage", (event) => {
     if (event.key !== "studio-account" || event.newValue === (user?.id ?? "")) return;
-    if (useProjectStore.getState().saveStatus === "saved") window.location.reload();
+    if (!unsaved()) window.location.reload();
   });
   useProjectStore.subscribe((current, previous) => {
     if (
       current.projectId === previous.projectId &&
+      current.loadGeneration === previous.loadGeneration &&
       current.snapshot !== previous.snapshot &&
-      current.past !== previous.past
+      current.past !== previous.past &&
+      !recordedBeforeDeletion.delete(previous.snapshot)
     ) {
       void saveVersion(previous, capture(previous)).then(
         () => {
@@ -422,7 +507,8 @@ export async function initializeProjects() {
     }
     if (current.snapshot === previous.snapshot && current.selectedPath === previous.selectedPath)
       return;
-    if (current.projectId !== previous.projectId && current.saveStatus === "saved") return;
+    if (current.saveStatus === "saved" && current.loadGeneration !== previous.loadGeneration)
+      return;
     if (current.conflict) return;
     useProjectStore.setState({ saveStatus: "pending" });
     if (pending) return;
@@ -431,7 +517,40 @@ export async function initializeProjects() {
       timer = window.setTimeout(() => void flushProject().catch(() => {}), 600);
     } else void flushProject().catch(() => {});
   });
+  // Register after autosave so each checkpoint reflects the latest status.
+  // Coalesce the unregister/register pair of a React layout effect into one write.
+  let queued = false;
+  let hasCheckpoint = false;
+  function queueCheckpoint() {
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      const state = useProjectStore.getState();
+      const draft = useDraftStore.getState().active?.data;
+      // Keep an existing draft until the handoff to primary storage commits.
+      const needed =
+        !!draft ||
+        state.saveStatus === "error" ||
+        ((!!state.user || hasCheckpoint) && state.saveStatus === "pending");
+      if (!needed && !hasCheckpoint) return;
+      hasCheckpoint = needed;
+      void checkpoint(user?.id ?? "guest", needed ? makeBackup(state, draft) : undefined).then(
+        () => useDraftStore.setState({ recoveryError: false }),
+        () => useDraftStore.setState({ recoveryError: true }),
+      );
+    });
+  }
+  useProjectStore.subscribe((next, last) => {
+    if (next.snapshot !== last.snapshot || next.saveStatus !== last.saveStatus) queueCheckpoint();
+  });
+  useDraftStore.subscribe((next, last) => {
+    if (next.active !== last.active) queueCheckpoint();
+  });
   window.addEventListener("beforeunload", (event) => {
-    if (useProjectStore.getState().saveStatus !== "saved") event.preventDefault();
+    if (unsaved()) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
   });
 }

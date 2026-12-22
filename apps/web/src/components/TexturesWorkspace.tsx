@@ -1,13 +1,57 @@
-import { PLACEHOLDER_PNG_BASE64, textureUsers } from "@mc-studio/bedrock";
+import {
+  PLACEHOLDER_PNG_BASE64,
+  VirtualFileSystem,
+  planTextureCleanup,
+  textureUsers,
+} from "@mc-studio/bedrock";
 import { ImageIcon, Pencil, Plus, Upload } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useProjectStore } from "../store/projectStore.js";
 import type { WorkspaceProps } from "../workspace.js";
+import { Panel } from "./Panel.js";
 import { PixelEditor } from "./PixelEditor.js";
 import { TexturePanel } from "./TexturePanel.js";
 
 export function TexturesWorkspace({ paths, section, navigate }: WorkspaceProps) {
-  const { snapshot, selectedPath, selectFile, references } = useProjectStore();
+  const { snapshot, selectedPath, selectFile, references, deleteTexture, cleanupTextures } =
+    useProjectStore();
+  const plan = useMemo(
+    () => planTextureCleanup(VirtualFileSystem.fromSnapshot(snapshot)),
+    [snapshot],
+  );
+  const [target, setTarget] = useState<string>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const files = plan.orphanAssets.filter((asset) => target === "all" || asset.path === target);
+  const keys = plan.staleAtlasKeys.filter(
+    (entry) => target === "all" || entry.texturePath === target,
+  );
+  function prepare(selection?: string) {
+    if (busy) return;
+    setError("");
+    setTarget(selection);
+  }
+  async function remove() {
+    if (!target || busy) return;
+    setBusy(true);
+    try {
+      if (target === "all") {
+        const result = await cleanupTextures();
+        setNotice(
+          `已清理 ${result.removedFiles.length} 个零引用贴图、${result.removedAtlasKeys.length} 个失效图标键。`,
+        );
+      } else {
+        await deleteTexture(target);
+        setNotice(`已删除 ${target}。可使用顶部撤销恢复。`);
+      }
+      setTarget(undefined);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setBusy(false);
+    }
+  }
   const [query, setQuery] = useState("");
   const [upload, setUpload] = useState(false);
   const usage = useMemo(() => {
@@ -34,7 +78,15 @@ export function TexturesWorkspace({ paths, section, navigate }: WorkspaceProps) 
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-xl font-semibold sm:text-2xl">贴图编辑器</h1>
           <span className="text-xs text-zinc-400">{paths.length} 张</span>
-          <div className="ml-auto flex gap-2">
+          <div className="ml-auto flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="action ghost-outline"
+              disabled={!plan.orphanAssets.length && !plan.staleAtlasKeys.length}
+              onClick={() => prepare("all")}
+            >
+              清理零引用
+            </button>
             <button
               type="button"
               className="action border border-ink/12"
@@ -53,6 +105,14 @@ export function TexturesWorkspace({ paths, section, navigate }: WorkspaceProps) 
             </button>
           </div>
         </div>
+        {plan.blocked && (
+          <p className="mt-3 break-all text-xs text-amber-300">
+            {plan.blocked}。为防止误删，已暂停贴图删除和批量清理。
+          </p>
+        )}
+        {notice && (
+          <output className="mt-3 block break-all text-xs text-emerald-300">{notice}</output>
+        )}
         <input
           type="search"
           aria-label="搜索贴图"
@@ -116,11 +176,59 @@ export function TexturesWorkspace({ paths, section, navigate }: WorkspaceProps) 
                 >
                   查看引用
                 </button>
+                {plan.orphanAssets.some((asset) => asset.path === p) && (
+                  <button
+                    type="button"
+                    className="action danger w-full text-xs"
+                    onClick={() => prepare(p)}
+                  >
+                    删除贴图
+                  </button>
+                )}
               </div>
             );
           })}
         </div>
       </div>
+      {target && (
+        <Panel
+          layout="picker"
+          title={target === "all" ? "清理零引用贴图" : "删除贴图"}
+          onClose={() => prepare()}
+        >
+          <div className="space-y-3 overflow-auto p-4 text-sm">
+            <p>以下物品贴图或图标键未检测到引用。删除前会保存历史版本，操作后可撤销。</p>
+            {files.map((asset) => (
+              <p key={asset.id} className="break-all font-mono text-xs">
+                {asset.path}
+              </p>
+            ))}
+            {keys.map((entry) => (
+              <p key={entry.key} className="break-all text-xs">
+                图标键：{entry.key}
+              </p>
+            ))}
+            {error && (
+              <p role="alert" className="text-red-300">
+                {error}
+              </p>
+            )}
+          </div>
+          <div className="flex justify-end gap-2 border-t border-ink/8 p-3">
+            <button type="button" className="action" disabled={busy} onClick={() => prepare()}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="action danger"
+              disabled={busy || !(files.length + keys.length)}
+              onClick={remove}
+            >
+              {target === "all" ? "确认清理" : "确认删除"}
+            </button>
+          </div>
+        </Panel>
+      )}
       {upload && (
         <TexturePanel
           initialUpload

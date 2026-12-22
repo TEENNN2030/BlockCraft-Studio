@@ -1,7 +1,8 @@
 import type { ValidationIssue } from "@mc-studio/bedrock";
-import { findNodeAtLocation, parseTree, type ParseError } from "jsonc-parser";
+import { type ParseError, findNodeAtLocation, parseTree } from "jsonc-parser";
 import { ArrowUpRight, CheckCircle2, Download } from "lucide-react";
 import { useProjectStore } from "../store/projectStore.js";
+import { BackupButton } from "./BackupButton.js";
 import { Panel } from "./Panel.js";
 
 export function issueRange(content: string, issue: Pick<ValidationIssue, "pointer">) {
@@ -74,7 +75,18 @@ export function ValidationPanel({ onClose, onLocate, onExport }: Props) {
           );
         })}
       </div>
-      {onExport && (
+      {onExport && errors.length > 0 && (
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-ink/8 p-4">
+          <p role="alert" className="mr-auto text-xs text-red-300">
+            存在 {errors.length} 个错误，无法导出。
+          </p>
+          <BackupButton />
+          <button type="button" className="action" onClick={onClose}>
+            关闭
+          </button>
+        </div>
+      )}
+      {onExport && !errors.length && (
         <div className="flex shrink-0 justify-end gap-2 border-t border-ink/8 p-4">
           <button type="button" className="action" onClick={onClose}>
             取消

@@ -21,7 +21,9 @@ import {
   Trash2,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { guardDraft, useEditorDraft } from "../store/editorDraft.js";
 import { useProjectStore } from "../store/projectStore.js";
+import { BackupButton } from "./BackupButton.js";
 import { Panel } from "./Panel.js";
 
 export const types = {
@@ -110,6 +112,7 @@ function icon(item: Choice) {
 }
 
 interface Props {
+  recovered?: Recipe;
   initial?: Recipe;
   path?: string;
   output?: string;
@@ -117,13 +120,20 @@ interface Props {
   onSaved: () => void;
 }
 
-export function RecipeEditor({ initial, path, output, onClose, onSaved }: Props) {
+export function RecipeEditor({ initial, recovered, path, output, onClose, onSaved }: Props) {
   const { namespace, snapshot, saveRecipe } = useProjectStore();
-  const [recipe, setRecipe] = useState(() => initial ?? emptyRecipe(namespace, output));
+  const [recipe, setRecipe] = useState(
+    () => recovered ?? initial ?? emptyRecipe(namespace, output),
+  );
   const [active, setActive] = useState(0);
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
-  const [dirty, setDirty] = useState(false);
+  const [dirty, setDirty] = useState(!!recovered);
+  const draft = useMemo(
+    () => (dirty ? { kind: "recipe" as const, recipe, path } : undefined),
+    [dirty, recipe, path],
+  );
+  useEditorDraft(draft, () => setDirty(false), save);
   const [preview, setPreview] = useState(false);
   const choices = useMemo(() => {
     const project = listRegisteredItems(VirtualFileSystem.fromSnapshot(snapshot))
@@ -149,7 +159,17 @@ export function RecipeEditor({ initial, path, output, onClose, onSaved }: Props)
     setRecipe({ ...recipe, ...patch });
   }
   function close() {
-    if (!dirty || window.confirm("要放弃未保存的配方修改吗？")) onClose();
+    guardDraft(onClose);
+  }
+  function save() {
+    try {
+      saveRecipe(recipe, path, !!output);
+      onSaved();
+      return true;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+      return false;
+    }
   }
   function place(index: number, id: string) {
     if (index === 9) {
@@ -441,21 +461,11 @@ export function RecipeEditor({ initial, path, output, onClose, onSaved }: Props)
             {error}
           </p>
         )}
+        {dirty && <BackupButton />}
         <button type="button" className="action" onClick={close}>
           取消
         </button>
-        <button
-          type="button"
-          className="action primary"
-          onClick={() => {
-            try {
-              saveRecipe(recipe, path, !!output);
-              onSaved();
-            } catch (err) {
-              setError(err instanceof Error ? err.message : String(err));
-            }
-          }}
-        >
+        <button type="button" className="action primary" onClick={save}>
           保存配方
         </button>
       </div>

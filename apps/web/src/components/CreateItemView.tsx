@@ -1,22 +1,29 @@
 import { ITEM_TEMPLATES, type ItemTemplateId, type ItemTemplateSpec } from "@mc-studio/bedrock";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { useMemo, useState } from "react";
+import type { EditorDraft } from "../store/backup.js";
+import { guardDraft, useEditorDraft } from "../store/editorDraft.js";
 import { useProjectStore } from "../store/projectStore.js";
 import { TemplateArt } from "./ItemArt.js";
 
 interface CreateItemViewProps {
   onCreated: (itemPath: string) => void;
+  recovered?: Extract<EditorDraft, { kind: "item" }>;
   onBack: () => void;
 }
 
-export function CreateItemView({ onCreated, onBack }: CreateItemViewProps) {
+export function CreateItemView({ onCreated, onBack, recovered }: CreateItemViewProps) {
   const { namespace, snapshot, addItemFromTemplate } = useProjectStore();
   const initialTemplate = ITEM_TEMPLATES[0] as ItemTemplateSpec;
 
-  const [selectedTemplateId, setSelectedTemplateId] = useState<ItemTemplateId>(initialTemplate.id);
-  const [itemId, setItemId] = useState(initialTemplate.defaultIdSuggestion);
-  const [displayNameZh, setDisplayNameZh] = useState(initialTemplate.defaultNameZhSuggestion);
-  const [displayNameEn, setDisplayNameEn] = useState("");
+  const [selectedTemplateId, setSelectedTemplateId] = useState<ItemTemplateId>(
+    recovered?.template ?? initialTemplate.id,
+  );
+  const [itemId, setItemId] = useState(recovered?.id ?? initialTemplate.defaultIdSuggestion);
+  const [displayNameZh, setDisplayNameZh] = useState(
+    recovered?.zh ?? initialTemplate.defaultNameZhSuggestion,
+  );
+  const [displayNameEn, setDisplayNameEn] = useState(recovered?.en ?? "");
   const [error, setError] = useState<string | null>(null);
 
   const selectedTemplate =
@@ -30,14 +37,30 @@ export function CreateItemView({ onCreated, onBack }: CreateItemViewProps) {
     setError(null);
   }
 
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault();
+  const draft = useMemo(() => {
+    if (
+      itemId === selectedTemplate.defaultIdSuggestion &&
+      displayNameZh === selectedTemplate.defaultNameZhSuggestion &&
+      !displayNameEn
+    )
+      return;
+    return {
+      kind: "item" as const,
+      template: selectedTemplate.id,
+      id: itemId,
+      zh: displayNameZh,
+      en: displayNameEn,
+    };
+  }, [selectedTemplate, itemId, displayNameZh, displayNameEn]);
+  useEditorDraft(draft, () => handleSelectTemplate(selectedTemplate), handleSubmit);
+
+  function handleSubmit() {
     setError(null);
     const trimmedId = itemId.trim();
     const targetPath = `BP/items/${trimmedId}.json`;
     if (snapshot.files[targetPath]) {
       setError(`物品 "${namespace}:${trimmedId}" 已存在，请更换英文 ID。`);
-      return;
+      return false;
     }
 
     try {
@@ -48,8 +71,10 @@ export function CreateItemView({ onCreated, onBack }: CreateItemViewProps) {
         displayNameEn: displayNameEn.trim() || undefined,
       });
       onCreated(createdPath);
+      return true;
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
+      return false;
     }
   }
 
@@ -57,7 +82,7 @@ export function CreateItemView({ onCreated, onBack }: CreateItemViewProps) {
     <div className="min-w-0 flex-1 overflow-y-auto">
       <div className="page max-w-5xl space-y-5">
         <div className="flex items-center gap-3">
-          <button type="button" className="action px-2" onClick={onBack}>
+          <button type="button" className="action px-2" onClick={() => guardDraft(onBack)}>
             <ArrowLeft size={17} />
             物品库
           </button>
@@ -73,7 +98,9 @@ export function CreateItemView({ onCreated, onBack }: CreateItemViewProps) {
                   type="button"
                   key={tpl.id}
                   aria-pressed={selected}
-                  onClick={() => handleSelectTemplate(tpl)}
+                  onClick={() => {
+                    if (!selected) guardDraft(() => handleSelectTemplate(tpl));
+                  }}
                   className={`relative flex flex-col items-center gap-2 rounded-xl border px-2 py-4 sm:py-5 ${selected ? "border-emerald-500 bg-emerald-500/10" : "border-ink/8 bg-zinc-900 hover:border-ink/20"}`}
                 >
                   {selected && (
@@ -92,7 +119,13 @@ export function CreateItemView({ onCreated, onBack }: CreateItemViewProps) {
             {selectedTemplate.description}
           </p>
         </section>
-        <form onSubmit={handleSubmit} className="surface space-y-5">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            handleSubmit();
+          }}
+          className="surface space-y-5"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold">基本信息</h2>
             <code className="truncate text-xs text-emerald-400">
@@ -140,7 +173,7 @@ export function CreateItemView({ onCreated, onBack }: CreateItemViewProps) {
             </p>
           )}
           <div className="flex justify-end gap-3">
-            <button className="action" type="button" onClick={onBack}>
+            <button className="action" type="button" onClick={() => guardDraft(onBack)}>
               取消
             </button>
             <button className="action primary flex-1 sm:flex-none" type="submit">

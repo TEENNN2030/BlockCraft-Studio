@@ -1,7 +1,10 @@
-import { PLACEHOLDER_PNG_BASE64 } from "@mc-studio/bedrock";
+import { PLACEHOLDER_PNG_BASE64, base64ToBytes, bytesToBase64 } from "@mc-studio/bedrock";
 import { Eraser, Grid2X2, PaintBucket, Pencil, Pipette, Redo2, Trash2, Undo2 } from "lucide-react";
-import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { type PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { EditorDraft } from "../store/backup.js";
+import { guardDraft, useEditorDraft } from "../store/editorDraft.js";
 import { useProjectStore } from "../store/projectStore.js";
+import { BackupButton } from "./BackupButton.js";
 import { Panel } from "./Panel.js";
 
 const tools = {
@@ -72,12 +75,21 @@ interface Props {
   path?: string;
   source?: string;
   itemPath?: string;
+  recovered?: Extract<EditorDraft, { kind: "texture" }>;
   shared?: number;
   onClose: () => void;
   onSaved: () => void;
 }
 
-export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSaved }: Props) {
+export function PixelEditor({
+  path,
+  source,
+  itemPath,
+  shared = 0,
+  recovered,
+  onClose,
+  onSaved,
+}: Props) {
   const changeTexture = useProjectStore((s) => s.changeTexture);
   const canvas = useRef<HTMLCanvasElement>(null);
   const thumbnail = useRef<HTMLCanvasElement>(null);
@@ -90,14 +102,16 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
   const [ready, setReady] = useState(false);
   const [grid, setGrid] = useState(true);
   const [name, setName] = useState(
-    path
-      ? path
-          .split("/")
-          .at(-1)
-          ?.replace(/\.png$/i, "") + "_copy"
-      : "",
+    recovered?.name ??
+      (path
+        ? `${path
+            .split("/")
+            .at(-1)
+            ?.replace(/\.png$/i, "")}_copy`
+        : ""),
   );
-  const [copy, setCopy] = useState(!path || shared > 1);
+  const [copy, setCopy] = useState(recovered ? recovered.mode === "saveAs" : !path || shared > 1);
+  const [checkpoint, setCheckpoint] = useState(recovered?.rgba);
   const [error, setError] = useState("");
   const [past, setPast] = useState<ImageData[]>([]);
   const [future, setFuture] = useState<ImageData[]>([]);
@@ -105,13 +119,34 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
   const blank = !source || source === PLACEHOLDER_PNG_BASE64;
   const { width, height } = dimensions;
   const rgba = color + alpha.toString(16).padStart(2, "0");
-  const dirty = past.length > 0;
-  function preview() {
-    const small = thumbnail.current!;
-    const ctx = small.getContext("2d")!;
+  const dirty = past.length > 0 || !!recovered || (blank && size !== 16);
+  const draft = useMemo<EditorDraft | undefined>(() => {
+    if (!ready || !checkpoint || (!dirty && (path || !name))) return;
+    return {
+      kind: "texture",
+      name,
+      path,
+      itemPath,
+      width,
+      height,
+      mode: copy ? "saveAs" : "update",
+      rgba: checkpoint,
+    };
+  }, [ready, checkpoint, dirty, name, path, itemPath, width, height, copy]);
+  useEditorDraft(draft, () => setCheckpoint(undefined), save);
+  const capturePixels = useCallback(() => {
+    const ctx = canvas.current?.getContext("2d");
+    if (!ctx) return;
+    const data = pixels(ctx).data;
+    setCheckpoint(bytesToBase64(new Uint8Array(data.buffer, data.byteOffset, data.length)));
+  }, []);
+  const preview = useCallback(() => {
+    const small = thumbnail.current;
+    const ctx = small?.getContext("2d");
+    if (!small || !ctx || !canvas.current) return;
     ctx.clearRect(0, 0, small.width, small.height);
-    ctx.drawImage(canvas.current!, 0, 0);
-  }
+    ctx.drawImage(canvas.current, 0, 0);
+  }, []);
   useEffect(() => {
     const main = canvas.current!;
     const small = thumbnail.current!;
@@ -124,11 +159,20 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
       main.height = small.height = h;
       const ctx = main.getContext("2d", { willReadFrequently: true })!;
       if (image) ctx.drawImage(image, 0, 0);
+      if (recovered) {
+        const data = new Uint8ClampedArray(base64ToBytes(recovered.rgba));
+        ctx.putImageData(new ImageData(data, w, h), 0, 0);
+      }
+      capturePixels();
       setDimensions({ width: w, height: h });
       setPast([]);
       setFuture([]);
       setReady(true);
       preview();
+    }
+    if (recovered) {
+      load(recovered.width, recovered.height);
+      return;
     }
     if (blank) {
       load(size, size);
@@ -142,12 +186,13 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
       image.onload = null;
       image.onerror = null;
     };
-  }, [source, size, blank]);
+  }, [source, size, blank, recovered, capturePixels, preview]);
 
   function close() {
-    if (!dirty || window.confirm("要放弃未保存的绘制内容吗？")) onClose();
+    guardDraft(onClose);
   }
   function remember(image: ImageData) {
+    capturePixels();
     setPast((list) => [...list.slice(-29), image]);
     setFuture([]);
   }
@@ -165,6 +210,7 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
       setPast(past.slice(0, -1));
     }
     ctx.putImageData(image, 0, 0);
+    capturePixels();
     preview();
   }
   function point(e: PointerEvent<HTMLCanvasElement>) {
@@ -229,8 +275,10 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
       const png = canvas.current!.toDataURL("image/png").split(",")[1];
       changeTexture({ itemPath, path: copy ? name.trim() : path!, replace: !copy, png });
       onSaved();
+      return true;
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
+      return false;
     }
   }
 
@@ -309,8 +357,9 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
                 disabled={!ready}
                 onClick={() => {
                   const ctx = canvas.current!.getContext("2d")!;
-                  remember(pixels(ctx));
+                  const before = pixels(ctx);
                   ctx.clearRect(0, 0, width, height);
+                  remember(before);
                   preview();
                 }}
               >
@@ -394,7 +443,7 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
               </div>
               <div className="min-w-0 flex-1">
                 <h3 className="mb-1 text-xs text-zinc-400">实时预览</h3>
-                {blank ? (
+                {blank && !recovered ? (
                   <select
                     className="control w-full"
                     aria-label="画布尺寸"
@@ -411,7 +460,9 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
                     ))}
                   </select>
                 ) : (
-                  <p className="break-all text-xs">{path?.split("/").at(-1)}</p>
+                  <p className="break-all text-xs">
+                    {path?.split("/").at(-1) ?? `${width} × ${height} px`}
+                  </p>
                 )}
               </div>
             </div>
@@ -488,6 +539,7 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
                     className="control w-full"
                     autoCapitalize="off"
                     spellCheck={false}
+                    aria-label="贴图名称"
                     placeholder="ruby_sword"
                     value={name}
                     onChange={(e) => {
@@ -512,6 +564,7 @@ export function PixelEditor({ path, source, itemPath, shared = 0, onClose, onSav
             {error}
           </p>
         )}
+        {draft && <BackupButton />}
         <button type="button" className="action" onClick={close}>
           取消
         </button>

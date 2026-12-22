@@ -48,16 +48,40 @@ export async function listRecentProjects(): Promise<RecentProject[]> {
   return recent.sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
-export async function readProject(id: string): Promise<ProjectData> {
+export type LocalProject = ProjectData & { revision?: string };
+
+export class LocalConflict extends Error {
+  constructor() {
+    super("其他窗口已更新此项目。当前修改尚未写入，请另存副本或备份后重新加载。");
+  }
+}
+
+export async function readProject(id: string, markOpened = false): Promise<LocalProject> {
   const db = await database();
   const project = await read(db.transaction("projects").objectStore("projects").get(id));
   if (!project) throw new Error("找不到本地项目。");
+  // Reopening a project changes its position in the recent list, not its content
+  // revision. Never write a stale snapshot back just to move it to the top.
+  if (markOpened) {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction("recent", "readwrite");
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(tx.error);
+      const recent = tx.objectStore("recent");
+      const row = recent.get(id);
+      row.onsuccess = () => {
+        if (row.result) recent.put({ ...row.result, updatedAt: Date.now() });
+      };
+    });
+  }
   return project;
 }
 
-export async function saveProject(id: string, data: ProjectData) {
+export async function saveProject(id: string, data: ProjectData, expected: string | null) {
   const db = await database();
-  const summary: RecentProject = {
+  const revision = crypto.randomUUID();
+  const summary = {
+    revision,
     id,
     projectName: data.projectName,
     namespace: data.namespace,
@@ -67,8 +91,19 @@ export async function saveProject(id: string, data: ProjectData) {
     const tx = db.transaction(["projects", "recent"], "readwrite");
     tx.oncomplete = () => resolve();
     tx.onabort = () => reject(tx.error);
-    tx.objectStore("projects").put(data, id);
-    tx.objectStore("recent").put(summary);
+    const projects = tx.objectStore("projects");
+    // Compare and put inside ONE readwrite transaction. Older records have no
+    // revision, so the first successful edit upgrades them without a migration.
+    const prior = projects.get(id);
+    prior.onsuccess = () => {
+      if ((prior.result?.revision ?? null) !== expected) {
+        reject(new LocalConflict());
+        tx.abort();
+        return;
+      }
+      projects.put({ ...data, revision }, id);
+      tx.objectStore("recent").put(summary);
+    };
   });
   return summary;
 }

@@ -1,4 +1,10 @@
 import {
+  atlasEntryTexturePaths,
+  editableAtlas,
+  extractIconKey,
+  textureVfsPath,
+} from "../components/textureAtlas.js";
+import {
   NAMESPACE_REGEX,
   PLACEHOLDER_PNG_BASE64,
   SHORT_NAME_REGEX,
@@ -6,12 +12,6 @@ import {
 } from "../constants.js";
 import type { ItemDefinitionInput } from "../types.js";
 import type { VirtualFileSystem } from "../vfs.js";
-
-interface ItemTextureAtlas {
-  resource_pack_name: string;
-  texture_name: string;
-  texture_data: Record<string, { textures: string }>;
-}
 
 function upsertLangEntry(existing: string, key: string, value: string): string {
   const lines = existing
@@ -46,8 +46,51 @@ export function addItemToVfs(
 
   const identifier = `${input.namespace}:${input.id}`;
   const itemPath = `BP/items/${input.id}.json`;
-  const textureKey = `${input.namespace}_${input.id}`;
-  const textureAtlasPath = `textures/items/${input.id}`;
+  if (vfs.has(itemPath)) throw new Error(`物品文件已存在：${itemPath}`);
+  const atlas = editableAtlas(vfs, input.namespace);
+  const reservedKeys = new Set(Object.keys(atlas.texture_data));
+  const reservedPaths = new Set(
+    Object.values(atlas.texture_data).flatMap((entry) =>
+      atlasEntryTexturePaths(entry).map(textureVfsPath),
+    ),
+  );
+  const langKey = `item.${identifier}.name`;
+  for (const path of vfs.listFiles("BP/items/")) {
+    if (!/\.json$/i.test(path)) continue;
+    const doc = vfs.readJson<{
+      "minecraft:item"?: {
+        description?: { identifier?: string };
+        components?: Record<string, unknown>;
+      };
+    }>(path)?.["minecraft:item"];
+    if (doc?.description?.identifier === identifier)
+      throw new Error(`物品 ${identifier} 已存在于 ${path}`);
+    const key = extractIconKey(doc?.components?.["minecraft:icon"]);
+    if (key) reservedKeys.add(key);
+    const display = doc?.components?.["minecraft:display_name"] as { value?: string } | undefined;
+    if (display?.value === langKey) throw new Error(`名称键 ${langKey} 已被 ${path} 使用。`);
+  }
+  const zhLang = vfs.readText("RP/texts/zh_CN.lang") ?? "";
+  const enLang = vfs.readText("RP/texts/en_US.lang") ?? "";
+  if (
+    [zhLang, enLang].some((text) =>
+      text.split(/\r?\n/).some((line) => line.startsWith(`${langKey}=`)),
+    )
+  ) {
+    throw new Error(`语言文件已有名称键 ${langKey}，请更换 ID 或先整理语言文件。`);
+  }
+  // A new item must neither redirect an existing key nor adopt somebody else's PNG.
+  const base = `${input.namespace}_${input.id}`;
+  let textureKey = base;
+  for (let i = 2; reservedKeys.has(textureKey); i++) textureKey = `${base}_${i}`;
+  let textureAtlasPath = `textures/items/${input.id}`;
+  for (
+    let i = 2;
+    vfs.has(`RP/${textureAtlasPath}.png`) || reservedPaths.has(`RP/${textureAtlasPath}.png`);
+    i++
+  ) {
+    textureAtlasPath = `textures/items/${input.id}_${i}`;
+  }
   const textureFilePath = `RP/${textureAtlasPath}.png`;
 
   const components: Record<string, unknown> = {
@@ -83,15 +126,9 @@ export function addItemToVfs(
     },
   };
 
-  vfs.writeJson(itemPath, itemJson);
-
-  // Sync RP/textures/item_texture.json
-  const atlas = vfs.readJson<ItemTextureAtlas>("RP/textures/item_texture.json") ?? {
-    resource_pack_name: input.namespace,
-    texture_name: "atlas.items",
-    texture_data: {},
-  };
+  // No files are changed until all collision and format checks above pass.
   atlas.texture_data[textureKey] = { textures: textureAtlasPath };
+  vfs.writeJson(itemPath, itemJson);
   vfs.writeJson("RP/textures/item_texture.json", atlas);
 
   // Write placeholder texture if requested and missing
@@ -100,11 +137,7 @@ export function addItemToVfs(
   }
 
   // Sync localization files
-  const langKey = `item.${identifier}.name`;
-  const zhLang = vfs.readText("RP/texts/zh_CN.lang") ?? "";
   vfs.writeText("RP/texts/zh_CN.lang", upsertLangEntry(zhLang, langKey, input.displayNameZh));
-
-  const enLang = vfs.readText("RP/texts/en_US.lang") ?? "";
   vfs.writeText(
     "RP/texts/en_US.lang",
     upsertLangEntry(enLang, langKey, input.displayNameEn ?? input.displayNameZh),

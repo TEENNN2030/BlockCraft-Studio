@@ -10,6 +10,7 @@ import {
   AlertCircle,
   CheckCircle2,
   ChevronDown,
+  CircleUserRound,
   Download,
   Moon,
   Package,
@@ -18,17 +19,25 @@ import {
   Sun,
   Undo2,
   Upload,
-  CircleUserRound,
 } from "lucide-react";
 import { type ChangeEvent, type FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { Panel } from "./components/Panel.js";
-import { ValidationPanel } from "./components/ValidationPanel.js";
+import { AccountPanel } from "./components/AccountPanel.js";
+import { BackupButton } from "./components/BackupButton.js";
+import {
+  LeavePrompt,
+  LocalChanges,
+  RecoveredEditor,
+  RecoveryBar,
+} from "./components/DataSafety.js";
 import { HistoryPanel } from "./components/HistoryPanel.js";
-import { SnapshotDiff, changedPaths } from "./components/SnapshotDiff.js";
+import { Panel } from "./components/Panel.js";
 import { ProjectOverview } from "./components/ProjectOverview.js";
 import { ProjectPanel } from "./components/ProjectPanel.js";
-import { AccountPanel } from "./components/AccountPanel.js";
+import { SnapshotDiff, changedPaths } from "./components/SnapshotDiff.js";
+import { ValidationPanel } from "./components/ValidationPanel.js";
 import { MobileNavigation, Sidebar } from "./components/WorkspaceNavigation.js";
+import { type EditorDraft, type ProjectBackup, decodeBackup } from "./store/backup.js";
+import { guardDraft, useDraftStore } from "./store/editorDraft.js";
 import { flushProject, saveConflictCopy, useProjectStore } from "./store/projectStore.js";
 import { toggleTheme, useTheme } from "./theme.js";
 import { type Section, type WorkspaceId, modules } from "./workspace.js";
@@ -53,7 +62,12 @@ export function App() {
     saveError,
     conflict,
     exportArchive,
+    outdated,
   } = useProjectStore();
+  const hasDraft = useDraftStore((s) => !!s.active);
+  const generation = useProjectStore((s) => s.loadGeneration);
+  const [recovered, setRecovered] = useState<EditorDraft>();
+  const [importing, setImporting] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const theme = useTheme();
@@ -78,6 +92,7 @@ export function App() {
       if (
         !(event.ctrlKey || event.metaKey) ||
         event.altKey ||
+        useDraftStore.getState().active ||
         document.querySelector("dialog[open]")
       )
         return;
@@ -116,6 +131,14 @@ export function App() {
   function navigate(id: WorkspaceId, section: Section = "list") {
     setPage({ id, section });
   }
+  function guardedNavigation(id: WorkspaceId, section: Section = "list") {
+    guardDraft(() => navigate(id, section));
+  }
+  async function restoreBackup(backup: ProjectBackup) {
+    await useProjectStore.getState().importBackup(backup.project);
+    openProject(false);
+    setRecovered(backup.draft);
+  }
   function closeTool() {
     setTool(null);
   }
@@ -132,6 +155,10 @@ export function App() {
     else navigate(String(path).startsWith("RP/") ? "resources" : "files", "edit");
   }
   function handleExport() {
+    if (!useProjectStore.getState().validation.valid) {
+      setTool("export");
+      return;
+    }
     const bytes = exportArchive();
     const copy = new Uint8Array(bytes);
     const blob = new Blob([copy], { type: "application/zip" });
@@ -147,7 +174,12 @@ export function App() {
     const file = e.target.files?.[0];
     if (!file) return;
     e.target.value = "";
+    setImporting(true);
     try {
+      if (/\.bcstudio$/i.test(file.name)) {
+        await restoreBackup(await decodeBackup(file));
+        return;
+      }
       const vfs = importMcaddon(new Uint8Array(await file.arrayBuffer()));
       const settings = readProjectSettings(vfs);
       if (!vfs.has("BP/manifest.json") || !vfs.has("RP/manifest.json")) {
@@ -163,7 +195,9 @@ export function App() {
       await initProject(settings, vfs);
       openProject(false);
     } catch (err) {
-      setNotice("导入失败：" + (err instanceof Error ? err.message : String(err)));
+      setNotice(`导入失败：${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setImporting(false);
     }
   }
 
@@ -208,7 +242,7 @@ export function App() {
     <button
       type="button"
       className={`action ml-auto min-h-9 px-1 text-xs md:ml-0 ${!validation.valid ? "text-red-300" : validation.issues.length ? "text-amber-300" : "text-emerald-400"}`}
-      onClick={() => setTool("validation")}
+      onClick={() => guardDraft(() => setTool("validation"))}
     >
       {!validation.issues.length ? (
         <>
@@ -225,12 +259,14 @@ export function App() {
   );
   const transfers = (close: () => void) => (
     <>
+      <BackupButton />
       <button
         type="button"
         className="action"
+        title="导入游戏包或恢复 .bcstudio 工程备份（新建副本）"
         onClick={() => {
           close();
-          fileInputRef.current?.click();
+          guardDraft(() => fileInputRef.current?.click());
         }}
       >
         <Upload size={17} />
@@ -241,8 +277,10 @@ export function App() {
         className="action ghost-outline"
         onClick={() => {
           close();
-          if (validation.issues.length) setTool("export");
-          else handleExport();
+          guardDraft(() => {
+            if (useProjectStore.getState().validation.issues.length) setTool("export");
+            else handleExport();
+          });
         }}
       >
         <Download size={17} />
@@ -256,7 +294,7 @@ export function App() {
       <input
         ref={fileInputRef}
         type="file"
-        accept=".mcaddon,.mcpack,.zip"
+        accept=".mcaddon,.mcpack,.zip,.bcstudio"
         className="hidden"
         onChange={handleImportChange}
       />
@@ -278,20 +316,28 @@ export function App() {
             className="flex min-w-0 items-center gap-1 rounded-lg px-2 py-1 text-left transition-colors hover:bg-ink/7 lg:ml-3 lg:px-3"
             aria-label="项目管理"
             title="项目管理"
-            onClick={() => setTool("projects")}
+            onClick={() => guardDraft(() => setTool("projects"))}
           >
             <span className="min-w-0">
               <strong className="block truncate text-zinc-200">{projectName}</strong>
               <span
                 className={`block truncate text-[11px] ${saveStatus === "error" ? "text-red-300" : "text-zinc-400"}`}
               >
-                {saveStatus === "saved"
-                  ? user
-                    ? "已保存到云端"
-                    : "已保存到本机"
-                  : saveStatus === "pending"
-                    ? "保存中…"
-                    : "保存失败"}
+                {saveStatus === "error"
+                  ? conflict
+                    ? "版本冲突"
+                    : "保存失败"
+                  : hasDraft
+                    ? "有未保存的修改"
+                    : outdated
+                      ? "其他窗口已更新"
+                      : saveStatus === "pending"
+                        ? user
+                          ? "正在同步云端…"
+                          : "正在保存到本机…"
+                        : user
+                          ? "已保存到云端"
+                          : "已保存到本机"}
               </span>
             </span>
             <ChevronDown className="shrink-0 text-zinc-400" size={15} />
@@ -302,7 +348,7 @@ export function App() {
           className="action px-2 text-xs"
           aria-label={user ? "账号与云端" : "登录"}
           title={user?.username ?? "登录"}
-          onClick={() => setTool("account")}
+          onClick={() => guardDraft(() => setTool("account"))}
         >
           <CircleUserRound size={17} className={user ? "text-emerald-300" : ""} />
           {user ? (
@@ -318,7 +364,7 @@ export function App() {
             title="撤销 (Ctrl+Z)"
             aria-label="撤销"
             onClick={undo}
-            disabled={!past.length}
+            disabled={hasDraft || !past.length}
           >
             <Undo2 size={17} />
           </button>
@@ -328,7 +374,7 @@ export function App() {
             title="重做 (Ctrl+Y)"
             aria-label="重做"
             onClick={redo}
-            disabled={!future.length}
+            disabled={hasDraft || !future.length}
           >
             <Redo2 size={17} />
           </button>
@@ -346,7 +392,7 @@ export function App() {
         <button
           type="button"
           className="action ml-auto hidden md:inline-flex"
-          onClick={() => setTool("ai")}
+          onClick={() => guardDraft(() => setTool("ai"))}
         >
           <Sparkles size={17} className="text-emerald-400" />
           {aiBusy ? "生成中…" : preview ? "AI 待确认" : "AI 助手"}
@@ -354,16 +400,29 @@ export function App() {
         <div className="hidden items-center gap-2 md:flex">{transfers(closeTool)}</div>
         <div className="ml-auto shrink-0 md:hidden">{validationButton}</div>
       </header>
+      <RecoveryBar restore={restoreBackup} />
+      {outdated && saveStatus === "saved" && (
+        <div className="flex flex-wrap items-center justify-center bg-amber-950 px-2 text-xs text-amber-200">
+          其他窗口已更新此项目，继续编辑可能产生冲突。
+          <LocalChanges />
+        </div>
+      )}
       {saveStatus === "error" && (
         <div
           role="alert"
-          className="flex items-center justify-center gap-2 border-b border-red-500/25 bg-red-950/70 px-3 text-xs text-red-200 backdrop-blur-sm"
+          className="flex flex-wrap items-center justify-center gap-2 border-b border-red-500/25 bg-red-950/70 px-3 text-xs text-red-200 backdrop-blur-sm"
         >
           {saveError}
+          <BackupButton />
+          {conflict && !user && <LocalChanges />}
           <button
             className="action"
             type="button"
-            onClick={() => void (conflict ? saveConflictCopy() : flushProject()).catch(() => {})}
+            onClick={() =>
+              guardDraft(
+                () => void (conflict ? saveConflictCopy() : flushProject()).catch(() => {}),
+              )
+            }
           >
             {conflict ? "另存副本" : "重试"}
           </button>
@@ -372,13 +431,13 @@ export function App() {
       <div className="flex min-h-0 flex-1">
         <Sidebar
           active={active}
-          navigate={navigate}
+          navigate={guardedNavigation}
           focused={
             page.section !== "list" || active?.group === "resources" || active?.group === "tools"
           }
         />
         <main
-          key={projectId}
+          key={`${projectId}:${generation}`}
           className="flex min-w-0 flex-1"
           data-project-editor={
             active &&
@@ -414,10 +473,10 @@ export function App() {
       </footer>
       <MobileNavigation
         active={active}
-        navigate={navigate}
+        navigate={guardedNavigation}
         aiBusy={aiBusy}
         aiPending={!!preview}
-        onAssistant={() => setTool("ai")}
+        onAssistant={() => guardDraft(() => setTool("ai"))}
         transfers={transfers}
         appearance={
           <button
@@ -443,6 +502,13 @@ export function App() {
         <HistoryPanel key={projectId} onClose={closeTool} onRestore={() => openProject(false)} />
       )}
       {tool === "account" && <AccountPanel onClose={closeTool} />}
+      {importing && (
+        <Panel title="正在打开工程…" layout="confirm" onClose={() => {}}>
+          <p className="p-4">正在读取文件并保存当前项目。</p>
+        </Panel>
+      )}
+      {recovered && <RecoveredEditor draft={recovered} close={() => setRecovered(undefined)} />}
+      <LeavePrompt />
       {notice && (
         <Panel layout="confirm" title="导入包" onClose={() => setNotice("")}>
           <p role="alert" className="break-words p-5 text-red-300">

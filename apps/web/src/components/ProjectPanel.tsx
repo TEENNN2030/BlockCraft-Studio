@@ -5,27 +5,31 @@ import {
   readProjectSettings,
 } from "@mc-studio/bedrock";
 import { ArrowLeft, Check, FolderPlus, History, Package, Settings2 } from "lucide-react";
-import { useState } from "react";
-import { listRecentProjects, type RecentProject } from "../store/projectDatabase.js";
+import { useMemo, useState } from "react";
+import type { EditorDraft } from "../store/backup.js";
+import { guardDraft, useEditorDraft } from "../store/editorDraft.js";
+import { type RecentProject, listRecentProjects } from "../store/projectDatabase.js";
 import { useProjectStore } from "../store/projectStore.js";
-import { Panel } from "./Panel.js";
-import { PngInput } from "./PngInput.js";
+import { BackupButton } from "./BackupButton.js";
 import {
   Dependencies,
   type DependencyDraft,
-  readDraft,
   parseDependencies,
+  readDraft,
 } from "./Dependencies.js";
+import { Panel } from "./Panel.js";
+import { PngInput } from "./PngInput.js";
 
 type Mode = "projects" | "new" | "settings";
 interface Props {
   initial: Mode;
+  recovered?: Extract<EditorDraft, { kind: "project" }>;
   onClose: () => void;
   onOpen: (resume: boolean) => void;
   onHistory: () => void;
 }
 
-export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
+export function ProjectPanel({ initial, recovered, onClose, onOpen, onHistory }: Props) {
   const {
     recent,
     projectId,
@@ -42,13 +46,21 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
   const [mode, setMode] = useState<Mode>(initial);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [migrate, setMigrate] = useState(false);
-  const [name, setName] = useState("");
-  const [ns, setNs] = useState("");
-  const [description, setDescription] = useState("");
-  const [version, setVersion] = useState("1.0.0");
-  const [dependencies, setDependencies] = useState<DependencyDraft>();
-  const [icon, setIcon] = useState<string | null>();
+  const [dirty, setDirty] = useState(!!recovered);
+  const [migrate, setMigrate] = useState(recovered?.migrate ?? false);
+  const [name, setName] = useState(recovered?.name ?? "");
+  const [ns, setNs] = useState(recovered?.ns ?? "");
+  const [description, setDescription] = useState(recovered?.description ?? "");
+  const [version, setVersion] = useState(recovered?.version ?? "1.0.0");
+  const [dependencies, setDependencies] = useState<DependencyDraft | undefined>(
+    recovered?.dependencies,
+  );
+  const [icon, setIcon] = useState<string | null | undefined>(recovered?.icon);
+  const draft = useMemo<EditorDraft | undefined>(() => {
+    if (dirty && mode !== "projects")
+      return { kind: "project", mode, name, ns, description, version, icon, dependencies, migrate };
+  }, [dirty, mode, name, ns, description, version, icon, dependencies, migrate]);
+  useEditorDraft(draft, () => setDirty(false));
   const [local, setLocal] = useState<RecentProject[] | null>(null);
   const existing = snapshot.files["RP/pack_icon.png"] ?? snapshot.files["BP/pack_icon.png"];
   const preview =
@@ -89,7 +101,7 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
     <Panel
       title={title}
       onClose={() => {
-        if (!busy) onClose();
+        if (!busy) guardDraft(onClose);
       }}
     >
       {mode === "projects" ? (
@@ -123,6 +135,10 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
               历史版本
               {historyError && <span className="text-xs text-amber-300">记录失败</span>}
             </button>
+          </div>
+          <div className="flex items-center justify-between gap-2 text-xs text-zinc-400">
+            <span>含草稿的 .bcstudio 文件，可用「导入包」恢复为副本。</span>
+            <BackupButton />
           </div>
           <section>
             <h3 className="font-semibold">{user ? "个人云端" : "最近项目"}</h3>
@@ -210,6 +226,7 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
       ) : (
         <form
           className="space-y-4 p-4"
+          onChangeCapture={() => setDirty(true)}
           onSubmit={(event) => {
             event.preventDefault();
             void run(async () => {
@@ -239,7 +256,13 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
             });
           }}
         >
-          <button className="action px-0" type="button" onClick={() => changeMode("projects")}>
+          {dirty && <BackupButton />}
+          <button
+            className="action px-0"
+            type="button"
+            disabled={busy}
+            onClick={() => guardDraft(() => (recovered ? onClose() : changeMode("projects")))}
+          >
             <ArrowLeft size={16} />
             最近项目
           </button>
@@ -248,7 +271,7 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
               {preview ? (
                 <img
                   className="size-full object-contain [image-rendering:pixelated]"
-                  src={"data:image/png;base64," + preview}
+                  src={`data:image/png;base64,${preview}`}
                   alt="包图标"
                 />
               ) : (
@@ -261,7 +284,14 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
                 onLoad={(data) => setIcon(data)}
               />
               {preview && (
-                <button type="button" className="action danger" onClick={() => setIcon(null)}>
+                <button
+                  type="button"
+                  className="action danger"
+                  onClick={() => {
+                    setDirty(true);
+                    setIcon(null);
+                  }}
+                >
                   移除图标
                 </button>
               )}
@@ -319,7 +349,14 @@ export function ProjectPanel({ initial, onClose, onOpen, onHistory }: Props) {
             />
           </label>
           {edit && dependencies && (
-            <Dependencies draft={dependencies} version={version} onChange={setDependencies} />
+            <Dependencies
+              draft={dependencies}
+              version={version}
+              onChange={(value) => {
+                setDirty(true);
+                setDependencies(value);
+              }}
+            />
           )}
           <button type="submit" disabled={busy} className="action primary w-full">
             {edit ? "保存设置" : "创建项目"}

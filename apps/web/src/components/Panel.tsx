@@ -20,7 +20,7 @@ export function Panel({ title, onClose, children, layout = "drawer" }: PanelProp
       ref={ref}
       aria-label={title}
       onCancel={(event) => {
-        if (layout === "editor") event.preventDefault();
+        event.preventDefault();
         onClose();
       }}
       className={"studio-panel " + layout}

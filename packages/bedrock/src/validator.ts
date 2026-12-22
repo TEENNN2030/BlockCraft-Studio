@@ -1,6 +1,6 @@
 import AjvModule from "ajv";
-import { buildReferences } from "./references.js";
 import { IDENTIFIER_REGEX } from "./constants.js";
+import { buildReferences } from "./references.js";
 import type { ValidationIssue, ValidationResult } from "./types.js";
 import type { VirtualFileSystem } from "./vfs.js";
 
@@ -257,6 +257,19 @@ export function analyzeProject(vfs: VirtualFileSystem, namespace?: string) {
       seenIdentifiers.set(identifier, path);
     }
 
+    const stack = itemBody.components["minecraft:max_stack_size"];
+    if (
+      stack !== undefined &&
+      (typeof stack !== "number" || !Number.isInteger(stack) || stack < 1 || stack > 64)
+    ) {
+      issues.push({
+        severity: "error",
+        code: "STACK_SIZE_RANGE",
+        path,
+        pointer: "/minecraft:item/components/minecraft:max_stack_size",
+        message: "最大堆叠数量必须是 1–64 之间的整数。",
+      });
+    }
     const iconKey = extractIconKey(itemBody.components["minecraft:icon"]);
     if (iconKey) {
       const atlasEntry = textureData[iconKey];
