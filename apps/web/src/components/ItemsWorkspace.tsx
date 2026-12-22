@@ -8,10 +8,19 @@ import { FileContent } from "./FileContent.js";
 import { ItemGuiEditor } from "./ItemGuiEditor.js";
 import { ItemsOverview } from "./ItemsOverview.js";
 import { Panel } from "./Panel.js";
+import { listRegisteredItems } from "@mc-studio/bedrock";
+import { ItemWorkshop } from "./ItemWorkshop.js";
 
 export function ItemsWorkspace({ section, navigate }: WorkspaceProps) {
   const { snapshot, selectedPath, selectFile, removeItem } = useProjectStore();
-  const [tool, setTool] = useState<"more" | "delete" | null>(null);
+  const [tool, setTool] = useState<"more" | "delete" | "save" | "copy" | null>(null);
+  const items = useMemo(
+    () =>
+      tool === "save" || tool === "copy"
+        ? listRegisteredItems(VirtualFileSystem.fromSnapshot(snapshot))
+        : [],
+    [tool, snapshot],
+  );
   const showGui = section === "edit";
   const parsed = useMemo(
     () =>
@@ -108,9 +117,24 @@ export function ItemsWorkspace({ section, navigate }: WorkspaceProps) {
           <FileContent />
         )}
       </div>
+      {(tool === "save" || tool === "copy") && (
+        <ItemWorkshop
+          mode={tool}
+          items={items}
+          selected={items.find((i) => i.path === selectedPath)}
+          onClose={closeTool}
+          onOpen={(p) => openItem(p, "gui")}
+        />
+      )}
       {tool === "more" && (
         <Panel title="物品操作" onClose={closeTool} layout="confirm">
           <div className="flex flex-col gap-2 p-3">
+            <button type="button" className="action justify-start" onClick={() => setTool("copy")}>
+              复制物品
+            </button>
+            <button type="button" className="action justify-start" onClick={() => setTool("save")}>
+              保存为个人模板
+            </button>
             <button
               type="button"
               className="action justify-start"

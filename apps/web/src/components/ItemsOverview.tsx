@@ -3,6 +3,7 @@ import { AlertTriangle, PackageOpen, Plus, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useProjectStore } from "../store/projectStore.js";
 import { ItemArt } from "./ItemArt.js";
+import { ItemWorkshop } from "./ItemWorkshop.js";
 
 interface ItemsOverviewProps {
   onOpenItem: (path: string, mode: "gui" | "code") => void;
@@ -25,6 +26,7 @@ const filters = [
 export function ItemsOverview({ onOpenItem, onCreateNew }: ItemsOverviewProps) {
   const snapshot = useProjectStore((state) => state.snapshot);
   const [search, setSearch] = useState("");
+  const [tool, setTool] = useState<"batch" | "gear" | "templates" | null>(null);
   const [categoryFilter, setCategoryFilter] = useState("all");
 
   const items = useMemo(() => {
@@ -48,10 +50,38 @@ export function ItemsOverview({ onOpenItem, onCreateNew }: ItemsOverviewProps) {
 
   return (
     <div className="page @container">
-      <div className="flex items-center gap-2.5">
+      {tool && (
+        <ItemWorkshop
+          mode={tool}
+          items={items}
+          onClose={() => setTool(null)}
+          onOpen={(p) => onOpenItem(p, "gui")}
+        />
+      )}
+      <div className="flex flex-wrap items-center gap-2.5">
         <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">物品库</h1>
         <span className="chip">{items.length} 件物品</span>
-        <button className="action primary ml-auto" type="button" onClick={onCreateNew}>
+        <div className="order-last flex w-full flex-wrap gap-1 @3xl:order-none @3xl:ml-auto @3xl:w-auto">
+          <button
+            type="button"
+            className="action ghost-outline"
+            onClick={() => setTool("templates")}
+          >
+            个人模板
+          </button>
+          <button type="button" className="action ghost-outline" onClick={() => setTool("gear")}>
+            套装生成
+          </button>
+          <button
+            type="button"
+            className="action ghost-outline"
+            disabled={!items.length}
+            onClick={() => setTool("batch")}
+          >
+            批量修改
+          </button>
+        </div>
+        <button className="action primary ml-auto @3xl:ml-0" type="button" onClick={onCreateNew}>
           <Plus size={17} />
           新建物品
         </button>

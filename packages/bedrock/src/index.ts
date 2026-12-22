@@ -7,6 +7,7 @@ export * from "./projectSettings.js";
 export * from "./recipes.js";
 export * from "./components/itemTextures.js";
 export * from "./builders/item.js";
+export * from "./builders/itemWorkshop.js";
 export * from "./builders/itemTemplates.js";
 export * from "./components/itemCatalog.js";
 export * from "./components/itemEditor.js";

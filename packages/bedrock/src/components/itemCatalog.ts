@@ -20,7 +20,16 @@ export interface ComponentFieldSpec {
   key: string;
   label: string;
   description: string;
-  type: "integer" | "number" | "boolean" | "string" | "enum";
+  type:
+    | "integer"
+    | "number"
+    | "boolean"
+    | "string"
+    | "enum"
+    | "rules"
+    | "block"
+    | "entity"
+    | "interaction";
   min?: number;
   max?: number;
   step?: number;
@@ -40,7 +49,173 @@ export interface BedrockComponentSpec {
   fields: ComponentFieldSpec[];
 }
 
+function field(
+  key: string,
+  label: string,
+  type: ComponentFieldSpec["type"],
+  description: string,
+  max?: number,
+): ComponentFieldSpec {
+  return {
+    key,
+    label,
+    type,
+    description,
+    ...(type === "integer" || type === "number" ? { min: 0, max } : {}),
+  };
+}
+const swing = field("do_swing_animation", "挥手动画", "boolean", "投掷时播放挥手动作。");
 export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
+  {
+    id: "minecraft:digger",
+    label: "挖掘工具",
+    category: "equipment",
+    valueMode: "object",
+    summary: "为方块或方块标签设置挖掘速度。数值越大，破坏越快。",
+    defaultValue: {
+      use_efficiency: true,
+      destroy_speeds: [{ block: "minecraft:stone", speed: 8 }],
+    },
+    fields: [
+      field("use_efficiency", "效率附魔生效", "boolean", "允许效率附魔提高挖掘速度。"),
+      field("destroy_speeds", "挖掘目标", "rules", "每项设置一种方块或标签的速度。"),
+    ],
+  },
+  {
+    id: "minecraft:repairable",
+    label: "材料修复",
+    category: "equipment",
+    valueMode: "object",
+    summary: "配置铁砧修复材料和耐久恢复量，需要同时设置耐久度。",
+    defaultValue: { repair_items: [{ items: ["minecraft:iron_ingot"], repair_amount: 100 }] },
+    fields: [field("repair_items", "修复材料", "rules", "同一行的材料共用恢复量。")],
+  },
+  {
+    id: "minecraft:projectile",
+    label: "弹射物",
+    category: "combat",
+    valueMode: "object",
+    summary: "作为弹药发射或与投掷组件组合，指定生成的弹射物实体。",
+    defaultValue: { projectile_entity: "minecraft:arrow", minimum_critical_power: 1 },
+    fields: [
+      field("projectile_entity", "弹射物实体", "entity", "需使用具有弹射物行为的实体。"),
+      field("minimum_critical_power", "暴击所需力度", "number", "达到该力度时允许暴击。"),
+    ],
+  },
+  {
+    id: "minecraft:shooter",
+    label: "远程发射器",
+    category: "combat",
+    valueMode: "object",
+    summary: "为弓弩选择弹药，搭配使用时长和带弹射物组件的弹药。",
+    defaultValue: {
+      ammunition: [
+        {
+          item: "minecraft:arrow",
+          search_inventory: true,
+          use_in_creative: true,
+          use_offhand: true,
+        },
+      ],
+      max_draw_duration: 1,
+      scale_power_by_draw_duration: true,
+      charge_on_draw: false,
+    },
+    fields: [
+      field("ammunition", "可用弹药", "rules", "按顺序查找弹药。"),
+      field("max_draw_duration", "最大蓄力时间（秒）", "number", "达到最大力度需要的时间。"),
+      field("scale_power_by_draw_duration", "蓄力增加力度", "boolean", "按拉弓时长计算力度。"),
+      field("charge_on_draw", "拉弓时装填", "boolean", "拉弓时装填弹药。"),
+    ],
+  },
+  {
+    id: "minecraft:throwable",
+    label: "可投掷",
+    category: "combat",
+    valueMode: "object",
+    summary: "设置投掷力度和蓄力时间，需要同时添加弹射物组件。",
+    defaultValue: {
+      do_swing_animation: true,
+      launch_power: 1,
+      max_draw_duration: 0,
+      max_launch_power: 1,
+      min_draw_duration: 0,
+      scale_power_by_draw_duration: false,
+    },
+    fields: [
+      swing,
+      field("launch_power", "初始力度", "number", "投掷的基础力度。"),
+      field("max_launch_power", "最大力度", "number", "蓄力后的力度上限。"),
+      field("min_draw_duration", "最短蓄力（秒）", "number", "允许投掷前的等待时间。"),
+      field("max_draw_duration", "最长蓄力（秒）", "number", "蓄满所需时间。"),
+      field("scale_power_by_draw_duration", "蓄力增加力度", "boolean", "根据蓄力时长调整力度。"),
+    ],
+  },
+  {
+    id: "minecraft:entity_placer",
+    label: "实体放置",
+    category: "behavior",
+    valueMode: "object",
+    summary: "使用物品生成实体，可限制允许使用和发射器放置的方块。",
+    defaultValue: { entity: "minecraft:pig" },
+    fields: [
+      field("entity", "生成实体", "entity", "选择实体或填写实体 ID。"),
+      field("use_on", "使用目标", "rules", "留空不限制。"),
+      field("dispense_on", "发射器目标", "rules", "留空不限制。"),
+    ],
+  },
+  {
+    id: "minecraft:block_placer",
+    label: "方块放置",
+    category: "behavior",
+    valueMode: "object",
+    summary: "使用物品放置指定方块，可限制放置表面。",
+    defaultValue: { block: "minecraft:stone" },
+    fields: [
+      field("block", "放置方块", "block", "选择原版或项目方块。"),
+      field("use_on", "使用目标", "rules", "留空不限制。"),
+    ],
+  },
+  {
+    id: "minecraft:tags",
+    label: "物品标签",
+    category: "basic",
+    valueMode: "object",
+    summary: "给物品添加标签，方便按类别匹配材料。",
+    defaultValue: { tags: ["myteam:material"] },
+    fields: [field("tags", "标签", "rules", "填写带命名空间的标签。")],
+  },
+  {
+    id: "minecraft:record",
+    label: "音乐唱片",
+    category: "behavior",
+    valueMode: "object",
+    summary: "在唱片机中播放已经注册的音乐事件。",
+    defaultValue: { sound_event: "record.cat", duration: 185, comparator_signal: 2 },
+    fields: [
+      field("sound_event", "音效事件", "string", "填写音效事件名称，例如 record.cat。"),
+      field("duration", "时长（秒）", "number", "音轨播放时间。"),
+      field("comparator_signal", "比较器信号", "integer", "红石信号强度，范围 0–15。", 15),
+    ],
+  },
+  {
+    id: "minecraft:interact_button",
+    label: "移动端交互按钮",
+    category: "behavior",
+    valueMode: "primitive",
+    summary: "控制触屏交互按钮，支持默认按钮和自定义文字。",
+    defaultValue: true,
+    fields: [field("$value", "交互按钮", "interaction", "配置触屏按钮显示方式。")],
+  },
+  {
+    id: "minecraft:liquid_clipped",
+    label: "液体交互",
+    category: "behavior",
+    valueMode: "primitive",
+    summary: "控制物品使用时是否能选中液体方块。",
+    defaultValue: true,
+    fields: [field("$value", "选中液体", "boolean", "启用后可瞄准水和岩浆等液体。")],
+  },
   {
     id: "minecraft:max_stack_size",
     label: "最大堆叠数",

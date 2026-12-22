@@ -1,4 +1,6 @@
 import {
+  VirtualFileSystem,
+  listRegisteredItems,
   type BedrockComponentSpec,
   COMPONENT_CATEGORY_LABELS,
   type ComponentCategory,
@@ -15,8 +17,10 @@ import { useState } from "react";
 import { useProjectStore } from "../store/projectStore.js";
 
 import { Panel } from "./Panel.js";
+import { ItemPreview } from "./ItemPreview.js";
 import { TextureButton } from "./TexturePanel.js";
 import { RecipeEditor } from "./RecipeEditor.js";
+import { ItemChoices, ItemRules } from "./ItemRules.js";
 
 interface ItemGuiEditorProps {
   parsed: ReturnType<typeof parseItemDocument>;
@@ -62,12 +66,19 @@ function writeFieldValue(
     rawValue && typeof rawValue === "object" && !Array.isArray(rawValue)
       ? { ...(rawValue as Record<string, unknown>) }
       : { ...(spec.defaultValue as Record<string, unknown>) };
-  base[field.key] = nextFieldValue;
+  if (
+    Array.isArray(nextFieldValue) &&
+    nextFieldValue.length === 0 &&
+    ["use_on", "dispense_on"].includes(field.key)
+  )
+    delete base[field.key];
+  else base[field.key] = nextFieldValue;
   return base;
 }
 
 export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEditorProps) {
-  const { setItemComponentValue, deleteItemComponent, patchItemMeta, snapshot } = useProjectStore();
+  const { setItemComponentValue, deleteItemComponent, patchItemMeta, snapshot, namespace } =
+    useProjectStore();
   const [pickerOpen, setPickerOpen] = useState(false);
   const [recipeOpen, setRecipeOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -91,6 +102,7 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
   }
 
   const { doc } = parsed;
+  const item = listRegisteredItems(VirtualFileSystem.fromSnapshot(snapshot), filePath)[0];
   const recipeCount = Object.entries(snapshot.files).filter(([path, file]) => {
     if (!isRecipeFilePath(path) || file.kind !== "text") return false;
     try {
@@ -116,82 +128,92 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
   });
 
   function handleAddComponent(spec: BedrockComponentSpec) {
-    setItemComponentValue(filePath, spec.id, structuredClone(spec.defaultValue));
+    setItemComponentValue(
+      filePath,
+      spec.id,
+      spec.id === "minecraft:tags"
+        ? { tags: [namespace + ":material"] }
+        : structuredClone(spec.defaultValue),
+    );
     setPickerOpen(false);
   }
 
   return (
     <div className="h-full overflow-y-auto">
       <div className="page grid items-start gap-4 lg:grid-cols-[minmax(17rem,1fr)_minmax(0,2fr)] lg:gap-6">
-        <section className="surface">
-          <h2 className="mb-4 text-base font-semibold">基本信息</h2>
-          <TextureButton itemPath={filePath} />
-          <button
-            type="button"
-            className="action mb-4 w-full border border-ink/12"
-            onClick={() => setRecipeOpen(true)}
-          >
-            <Grid3X3 size={16} />
-            {recipeCount ? `${recipeCount} 份配方 · 新建` : "为此物品新建配方"}
-          </button>
-          {recipeOpen && (
-            <RecipeEditor
-              output={doc.identifier}
-              onClose={() => setRecipeOpen(false)}
-              onSaved={() => setRecipeOpen(false)}
-            />
-          )}
-          <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-1">
-            <div>
-              <label className="mb-1.5 block text-sm text-zinc-300" htmlFor="meta-zh">
-                中文显示名
-              </label>
-              <input
-                id="meta-zh"
-                type="text"
-                className="control w-full"
-                value={doc.displayNameZh}
-                onChange={(e) => patchItemMeta(filePath, { displayNameZh: e.target.value })}
-                placeholder="例如：红宝石剑"
+        <div className="min-w-0 space-y-4">
+          {item && <ItemPreview item={item} />}
+          <section className="surface">
+            <h2 className="mb-4 text-base font-semibold">基本信息</h2>
+            <TextureButton itemPath={filePath} />
+            <button
+              type="button"
+              className="action mb-4 w-full border border-ink/12"
+              onClick={() => setRecipeOpen(true)}
+            >
+              <Grid3X3 size={16} />
+              {recipeCount ? `${recipeCount} 份配方 · 新建` : "为此物品新建配方"}
+            </button>
+            {recipeOpen && (
+              <RecipeEditor
+                output={doc.identifier}
+                onClose={() => setRecipeOpen(false)}
+                onSaved={() => setRecipeOpen(false)}
               />
-            </div>
+            )}
+            <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-1">
+              <div>
+                <label className="mb-1.5 block text-sm text-zinc-300" htmlFor="meta-zh">
+                  中文显示名
+                </label>
+                <input
+                  id="meta-zh"
+                  type="text"
+                  className="control w-full"
+                  value={doc.displayNameZh}
+                  onChange={(e) => patchItemMeta(filePath, { displayNameZh: e.target.value })}
+                  placeholder="例如：红宝石剑"
+                />
+              </div>
 
-            <div>
-              <label className="mb-1.5 block text-sm text-zinc-300" htmlFor="meta-en">
-                英文显示名
-              </label>
-              <input
-                id="meta-en"
-                type="text"
-                className="control w-full"
-                value={doc.displayNameEn}
-                onChange={(e) => patchItemMeta(filePath, { displayNameEn: e.target.value })}
-                placeholder="e.g. Ruby Sword"
-              />
-            </div>
+              <div>
+                <label className="mb-1.5 block text-sm text-zinc-300" htmlFor="meta-en">
+                  英文显示名
+                </label>
+                <input
+                  id="meta-en"
+                  type="text"
+                  className="control w-full"
+                  value={doc.displayNameEn}
+                  onChange={(e) => patchItemMeta(filePath, { displayNameEn: e.target.value })}
+                  placeholder="e.g. Ruby Sword"
+                />
+              </div>
 
-            <div>
-              <label className="mb-1.5 block text-sm text-zinc-300" htmlFor="meta-cat">
-                创造栏分类
-              </label>
-              <select
-                id="meta-cat"
-                className="control w-full"
-                value={doc.menuCategory}
-                onChange={(e) =>
-                  patchItemMeta(filePath, { menuCategory: e.target.value as ItemMenuCategory })
-                }
-              >
-                {MENU_CATEGORY_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
+              <div>
+                <label className="mb-1.5 block text-sm text-zinc-300" htmlFor="meta-cat">
+                  创造栏分类
+                </label>
+                <select
+                  id="meta-cat"
+                  className="control w-full"
+                  value={doc.menuCategory}
+                  onChange={(e) =>
+                    patchItemMeta(filePath, { menuCategory: e.target.value as ItemMenuCategory })
+                  }
+                >
+                  {MENU_CATEGORY_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
         <section className="surface">
+          <ItemChoices />
           <div className="mb-2 flex items-center gap-2">
             <h2 className="text-base font-semibold">物品组件</h2>
             <span className="text-zinc-400">{attachedIds.length}</span>
@@ -273,6 +295,24 @@ export function ItemGuiEditor({ parsed, filePath, onSwitchToCode }: ItemGuiEdito
                   {spec.fields.map((field) => {
                     const val = readFieldValue(spec, rawValue, field);
                     const inputId = componentId + "-" + field.key;
+                    if (["rules", "block", "entity", "interaction"].includes(field.type))
+                      return (
+                        <div key={field.key} className="grid gap-2">
+                          <span className="text-sm text-zinc-300">{field.label}</span>
+                          <ItemRules
+                            field={field}
+                            namespace={namespace}
+                            value={val}
+                            change={(next) =>
+                              setItemComponentValue(
+                                filePath,
+                                componentId,
+                                writeFieldValue(spec, rawValue, field, next),
+                              )
+                            }
+                          />
+                        </div>
+                      );
                     return (
                       <div
                         key={field.key}
