@@ -3,6 +3,7 @@ import {
   type ProjectSettings,
   VirtualFileSystem,
   readProjectSettings,
+  updateProjectSettings,
 } from "@mc-studio/bedrock";
 import { ArrowLeft, Check, FolderPlus, History, Package, Settings2 } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -19,6 +20,7 @@ import {
 } from "./Dependencies.js";
 import { Panel } from "./Panel.js";
 import { PngInput } from "./PngInput.js";
+import { type ChangePlan, ResourcePreview } from "./ResourcePreview.js";
 
 type Mode = "projects" | "new" | "settings";
 interface Props {
@@ -43,6 +45,7 @@ export function ProjectPanel({ initial, recovered, onClose, onOpen, onHistory }:
     uploadLocal,
     historyError,
   } = useProjectStore();
+  const [plan, setPlan] = useState<ChangePlan>();
   const [mode, setMode] = useState<Mode>(initial);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -247,7 +250,25 @@ export function ProjectPanel({ initial, recovered, onClose, onOpen, onHistory }:
               };
               if (edit) {
                 if (dependencies) settings.dependencies = parseDependencies(dependencies);
-                updateSettings(settings, migrate);
+                if (migrate && ns !== namespace) {
+                  const draft = VirtualFileSystem.fromSnapshot(snapshot);
+                  const impact = updateProjectSettings(
+                    draft,
+                    { ...readProjectSettings(draft), namespace },
+                    settings,
+                    true,
+                  );
+                  setPlan({
+                    base: snapshot,
+                    result: draft.toSnapshot(),
+                    impact,
+                    namespace: ns,
+                    projectName: settings.name,
+                    title: `迁移命名空间 · ${namespace} → ${ns}`,
+                  });
+                  return;
+                }
+                updateSettings(settings, false);
                 onClose();
               } else {
                 await initProject(settings);
@@ -326,8 +347,8 @@ export function ProjectPanel({ initial, recovered, onClose, onOpen, onHistory }:
                 checked={migrate}
                 onChange={(e) => setMigrate(e.target.checked)}
               />
-              同步修改 JSON、语言键和函数里的 {namespace}:
-              引用。默认只用于新内容，脚本需要手动调整。
+              同步迁移 {namespace}: 下的物品、支持的配方
+              ID、结构化物品引用和标准语言键。脚本、函数和其他文本保留原文，需手动核对。
             </label>
           )}
           <label className="grid gap-1.5">
@@ -359,7 +380,7 @@ export function ProjectPanel({ initial, recovered, onClose, onOpen, onHistory }:
             />
           )}
           <button type="submit" disabled={busy} className="action primary w-full">
-            {edit ? "保存设置" : "创建项目"}
+            {edit ? (migrate && ns !== namespace ? "预览迁移" : "保存设置") : "创建项目"}
           </button>
         </form>
       )}
@@ -368,6 +389,7 @@ export function ProjectPanel({ initial, recovered, onClose, onOpen, onHistory }:
           {error}
         </p>
       )}
+      {plan && <ResourcePreview plan={plan} cancel={() => setPlan(undefined)} done={onClose} />}
     </Panel>
   );
 }

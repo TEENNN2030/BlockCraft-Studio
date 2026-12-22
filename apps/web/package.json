@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test:phase1": "node e2e/phase1.mjs",
+    "test:phase2": "node e2e/phase2.mjs",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {

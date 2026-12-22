@@ -2,6 +2,8 @@ import AjvModule from "ajv";
 import { IDENTIFIER_REGEX } from "./constants.js";
 import { buildReferences } from "./references.js";
 import type { ValidationIssue, ValidationResult } from "./types.js";
+import { validateItemComponents } from "./validation/componentRules.js";
+import { validateRecipes } from "./validation/recipeRules.js";
 import type { VirtualFileSystem } from "./vfs.js";
 
 // Handle ESM/CJS interop for Ajv cleanly under NodeNext/Bundler
@@ -103,22 +105,6 @@ const itemSchema = {
 const validateManifestSchema = ajv.compile(manifestSchema);
 const validateItemSchema = ajv.compile(itemSchema);
 
-function extractIconKey(iconComponent: unknown): string | undefined {
-  if (typeof iconComponent === "string") return iconComponent;
-  if (
-    iconComponent &&
-    typeof iconComponent === "object" &&
-    "textures" in iconComponent &&
-    iconComponent.textures &&
-    typeof iconComponent.textures === "object" &&
-    "default" in iconComponent.textures &&
-    typeof iconComponent.textures.default === "string"
-  ) {
-    return iconComponent.textures.default;
-  }
-  return undefined;
-}
-
 export function validateProject(vfs: VirtualFileSystem, namespace?: string): ValidationResult {
   return analyzeProject(vfs, namespace).validation;
 }
@@ -137,6 +123,8 @@ export function analyzeProject(vfs: VirtualFileSystem, namespace?: string) {
       issues.push({
         severity: "error",
         code: "JSON_SYNTAX",
+        title: "JSON 语法错误",
+        suggestion: "请检查括号、引号与逗号。",
         path,
         message: `JSON 语法错误：${err instanceof Error ? err.message : String(err)}`,
       });
@@ -149,6 +137,7 @@ export function analyzeProject(vfs: VirtualFileSystem, namespace?: string) {
       issues.push({
         severity: "error",
         code: "MISSING_MANIFEST",
+        title: "缺少包清单",
         path: manifestPath,
         message: "缺少包清单，无法定位到文件。请补齐后重新导入。",
       });
@@ -208,13 +197,7 @@ export function analyzeProject(vfs: VirtualFileSystem, namespace?: string) {
     }
   }
 
-  // 4. Item atlas map for cross-file icon checks
-  const itemAtlas = parsedJson.get("RP/textures/item_texture.json") as
-    | { texture_data?: Record<string, { textures?: string | string[] }> }
-    | undefined;
-  const textureData = itemAtlas?.texture_data ?? {};
-
-  // 5. Validate all BP/items/*.json files + cross-file references
+  // Validate components; all graph edges (including atlas links) are resolved once below.
   const seenIdentifiers = new Map<string, string>();
   for (const path of vfs.listFiles("BP/items/")) {
     if (!path.endsWith(".json")) continue;
@@ -257,54 +240,20 @@ export function analyzeProject(vfs: VirtualFileSystem, namespace?: string) {
       seenIdentifiers.set(identifier, path);
     }
 
-    const stack = itemBody.components["minecraft:max_stack_size"];
-    if (
-      stack !== undefined &&
-      (typeof stack !== "number" || !Number.isInteger(stack) || stack < 1 || stack > 64)
-    ) {
-      issues.push({
-        severity: "error",
-        code: "STACK_SIZE_RANGE",
-        path,
-        pointer: "/minecraft:item/components/minecraft:max_stack_size",
-        message: "最大堆叠数量必须是 1–64 之间的整数。",
-      });
-    }
-    const iconKey = extractIconKey(itemBody.components["minecraft:icon"]);
-    if (iconKey) {
-      const atlasEntry = textureData[iconKey];
-      if (!atlasEntry || !atlasEntry.textures) {
-        issues.push({
-          severity: "error",
-          code: "MISSING_ICON_MAPPING",
-          path,
-          pointer: "/minecraft:item/components/minecraft:icon",
-          message: `图标「${iconKey}」尚未在 RP/textures/item_texture.json 中注册。`,
-        });
-      } else {
-        const texPaths = Array.isArray(atlasEntry.textures)
-          ? atlasEntry.textures
-          : [atlasEntry.textures];
-        for (const relTex of texPaths) {
-          const normalizedTex = /\.png$/i.test(relTex) ? `RP/${relTex}` : `RP/${relTex}.png`;
-          if (!vfs.has(normalizedTex)) {
-            issues.push({
-              severity: "error",
-              code: "MISSING_TEXTURE_FILE",
-              path,
-              pointer: "/minecraft:item/components/minecraft:icon",
-              message: `图标「${iconKey}」引用的贴图文件 ${normalizedTex} 不存在。`,
-            });
-          }
-        }
-      }
-    }
+    issues.push(...validateItemComponents(itemBody.components, { path, identifier }));
   }
-
+  issues.push(...validateRecipes(vfs, { parsedJson }));
   const references = buildReferences(vfs, namespace, parsedJson);
-  for (const issue of references.issues) issues.push(issue);
+  issues.push(...references.issues);
+  const unchecked = new Set(references.unchecked);
+  for (const issue of issues) {
+    if (issue.severity === "info" || issue.code === "COMPONENT_UNKNOWN_NAMESPACE")
+      unchecked.add(issue.path);
+  }
+  const counts = { error: 0, warning: 0, info: 0 };
+  for (const issue of issues) counts[issue.severity]++;
   return {
     references,
-    validation: { valid: issues.every((issue) => issue.severity !== "error"), issues },
+    validation: { valid: counts.error === 0, issues, counts, unchecked: Array.from(unchecked) },
   };
 }

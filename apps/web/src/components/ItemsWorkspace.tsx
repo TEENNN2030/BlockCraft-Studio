@@ -1,21 +1,22 @@
 import { VirtualFileSystem, isItemFilePath, parseItemDocument } from "@mc-studio/bedrock";
+import { listRegisteredItems } from "@mc-studio/bedrock";
 import { ArrowLeft, Code2, Ellipsis, FolderClosed, SlidersHorizontal, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useProjectStore } from "../store/projectStore.js";
 import type { WorkspaceProps } from "../workspace.js";
 import { CreateItemView } from "./CreateItemView.js";
 import { FileContent } from "./FileContent.js";
+import { ItemChangePanel } from "./ItemChangePanel.js";
 import { ItemGuiEditor } from "./ItemGuiEditor.js";
+import { ItemWorkshop } from "./ItemWorkshop.js";
 import { ItemsOverview } from "./ItemsOverview.js";
 import { Panel } from "./Panel.js";
-import { listRegisteredItems } from "@mc-studio/bedrock";
-import { ItemWorkshop } from "./ItemWorkshop.js";
 
 export function ItemsWorkspace({ section, navigate }: WorkspaceProps) {
-  const { snapshot, selectedPath, selectFile, removeItem, references } = useProjectStore();
+  const { snapshot, selectedPath, selectFile, references } = useProjectStore();
   const resource = selectedPath ? references.byPath.get(selectedPath)?.[0] : undefined;
   const uses = resource?.incoming.filter((l) => l.from !== resource.key) ?? [];
-  const [tool, setTool] = useState<"more" | "delete" | "save" | "copy" | null>(null);
+  const [tool, setTool] = useState<"more" | "delete" | "rename" | "save" | "copy" | null>(null);
   const items = useMemo(
     () =>
       tool === "save" || tool === "copy"
@@ -141,6 +142,13 @@ export function ItemsWorkspace({ section, navigate }: WorkspaceProps) {
                 查看引用关系 · {uses.length} 处引用
               </button>
             )}
+            <button
+              type="button"
+              className="action justify-start"
+              onClick={() => setTool("rename")}
+            >
+              修改物品标识符
+            </button>
             <button type="button" className="action justify-start" onClick={() => setTool("copy")}>
               复制物品
             </button>
@@ -166,52 +174,13 @@ export function ItemsWorkspace({ section, navigate }: WorkspaceProps) {
           </div>
         </Panel>
       )}
-      {tool === "delete" && selectedPath && (
-        <Panel title="删除物品" layout="confirm" onClose={closeTool}>
-          <div className="space-y-5 p-5">
-            <p className="[overflow-wrap:anywhere]">
-              确定删除「{doc?.displayNameZh || selectedPath}」的物品定义吗？
-            </p>
-            {uses.length > 0 && (
-              <div className="space-y-2">
-                <p className="text-amber-300">以下 {uses.length} 处引用可能失效</p>
-                <ul className="max-h-44 space-y-2 overflow-y-auto text-xs">
-                  {uses.map((l, i) => (
-                    <li key={i} className="break-all">
-                      {l.role} · {references.nodes.get(l.from)?.path}
-                    </li>
-                  ))}
-                </ul>
-                <button
-                  type="button"
-                  className="action ghost-outline"
-                  onClick={() => navigate("references", "edit")}
-                >
-                  查看或替换引用
-                </button>
-              </div>
-            )}
-            {!resource || references.skipped.length > 0 ? (
-              <p className="text-xs text-amber-300">部分文件未能解析，引用列表可能不完整。</p>
-            ) : null}
-            <p className="text-xs text-zinc-400">只删除物品定义。配方、语言记录和贴图会保留。</p>
-            <div className="flex justify-end gap-2">
-              <button type="button" className="action" onClick={closeTool}>
-                取消
-              </button>
-              <button
-                type="button"
-                className="action bg-red-600 text-[#fff] hover:bg-red-500 hover:text-[#fff]"
-                onClick={() => {
-                  removeItem(selectedPath);
-                  openLibrary();
-                }}
-              >
-                确认删除
-              </button>
-            </div>
-          </div>
-        </Panel>
+      {(tool === "delete" || tool === "rename") && selectedPath && (
+        <ItemChangePanel
+          mode={tool}
+          path={selectedPath}
+          close={closeTool}
+          done={tool === "delete" ? openLibrary : closeTool}
+        />
       )}
     </div>
   );

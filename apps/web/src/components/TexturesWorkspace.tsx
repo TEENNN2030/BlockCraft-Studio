@@ -16,8 +16,8 @@ export function TexturesWorkspace({ paths, section, navigate }: WorkspaceProps) 
   const { snapshot, selectedPath, selectFile, references, deleteTexture, cleanupTextures } =
     useProjectStore();
   const plan = useMemo(
-    () => planTextureCleanup(VirtualFileSystem.fromSnapshot(snapshot)),
-    [snapshot],
+    () => planTextureCleanup(VirtualFileSystem.fromSnapshot(snapshot), references),
+    [snapshot, references],
   );
   const [target, setTarget] = useState<string>();
   const [busy, setBusy] = useState(false);

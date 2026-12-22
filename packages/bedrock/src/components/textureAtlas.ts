@@ -6,8 +6,9 @@ export const TEXTURE_FILE_PATTERN = /^RP\/textures\/.+\.png$/i;
 /** Largest PNG the built-in pixel editor can load or save. */
 export const MAX_TEXTURE_DIMENSION = 512;
 
+type TextureValue = string | { path: string; [key: string]: unknown };
 export interface AtlasEntry {
-  textures: string | string[];
+  textures: TextureValue | TextureValue[];
   [key: string]: unknown;
 }
 
@@ -96,7 +97,21 @@ export function writeItemTextureAtlas(vfs: VirtualFileSystem, atlas: ItemTexture
 export function atlasEntryTexturePaths(entry: AtlasEntry | undefined): string[] {
   if (!entry || entry.textures === undefined || entry.textures === null) return [];
   const values = Array.isArray(entry.textures) ? entry.textures : [entry.textures];
-  return values.filter((value): value is string => typeof value === "string" && value.length > 0);
+  return values.map(textureValuePath).filter(Boolean);
+}
+
+export function textureValuePath(value: unknown): string {
+  const raw = value && typeof value === "object" && "path" in value ? value.path : value;
+  if (typeof raw !== "string") return "";
+  const normalized = raw
+    .trim()
+    .replace(/\\/g, "/")
+    .replace(/\/+/g, "/")
+    .replace(/^\//, "")
+    .replace(/^RP\//, "");
+  if (!normalized || normalized.split("/").some((part) => !part || part === "." || part === ".."))
+    return "";
+  return normalized;
 }
 
 /** Converts an atlas `textures` value (e.g. `textures/items/ruby_sword`) into a VFS path. */

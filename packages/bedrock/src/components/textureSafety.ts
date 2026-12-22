@@ -10,7 +10,7 @@ import {
 // lookup in the item list does not prove an arbitrary imported asset is unused.
 export const managedTexture = /^RP\/textures\/items\/[a-z0-9_-]+\.png$/;
 
-export function inspectTextureUsage(vfs: VirtualFileSystem) {
+export function inspectTextureUsage(vfs: VirtualFileSystem, parsed?: ReadonlyMap<string, unknown>) {
   const references = new Set<string>();
   const protectedPaths = new Set<string>();
   let blocked = "";
@@ -38,9 +38,10 @@ export function inspectTextureUsage(vfs: VirtualFileSystem) {
         blocked = `项目含未支持的引用来源 ${path}`;
         break;
       }
-      const doc = vfs.readJson<Record<string, unknown>>(path);
+      const doc = parsed ? parsed.get(path) : vfs.readJson<unknown>(path);
       if (!doc || typeof doc !== "object") throw new Error();
       if (path.startsWith("BP/items/")) {
+        if (!("minecraft:item" in doc)) throw new Error();
         const item = doc["minecraft:item"] as { components?: Record<string, unknown> } | undefined;
         const icon = item?.components?.["minecraft:icon"];
         if (

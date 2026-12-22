@@ -30,6 +30,7 @@ export interface ComponentFieldSpec {
     | "block"
     | "entity"
     | "interaction";
+  required?: boolean;
   min?: number;
   max?: number;
   step?: number;
@@ -61,6 +62,16 @@ function field(
     label,
     type,
     description,
+    required: [
+      "destroy_speeds",
+      "repair_items",
+      "ammunition",
+      "projectile_entity",
+      "entity",
+      "block",
+      "tags",
+      "sound_event",
+    ].includes(key),
     ...(type === "integer" || type === "number" ? { min: 0, max } : {}),
   };
 }
@@ -266,6 +277,7 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
     fields: [
       {
         key: "max_durability",
+        required: true,
         label: "最大耐久值",
         description: "物品在完全损坏前可承受的损耗次数。",
         type: "integer",
@@ -344,6 +356,7 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
     fields: [
       {
         key: "nutrition",
+        required: true,
         label: "回复饥饿值",
         description: "食用后恢复的饥饿点数（2 点 = 1 个鸡腿图标）。",
         type: "integer",
@@ -440,6 +453,7 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
     fields: [
       {
         key: "category",
+        required: true,
         label: "冷却分组名",
         description: "英文标识，同一分组的多个物品会共享冷却计时。",
         type: "string",
@@ -451,6 +465,7 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         description: "使用一次后需要等待多少秒才能再次触发。",
         type: "number",
         min: 0.1,
+        required: true,
         max: 3600,
         step: 0.5,
         unit: "秒",
@@ -471,6 +486,7 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
       {
         key: "slot",
         label: "穿戴槽位",
+        required: true,
         description: "决定该装备能穿在身体哪个部位。",
         type: "enum",
         options: [
@@ -507,6 +523,7 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
       {
         key: "slot",
         label: "可附魔类别",
+        required: true,
         description: "决定附魔台会给它刷出哪一类附魔（如锋利、效率、保护）。",
         type: "enum",
         options: [
@@ -528,6 +545,7 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         description: "数值越高在附魔台越容易抽到高等级与多条附魔。",
         type: "integer",
         min: 1,
+        required: true,
         max: 100,
         step: 1,
       },
@@ -549,6 +567,7 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         description: "单个物品在熔炉内持续燃烧的秒数（每 10 秒烧制 1 个产物）。",
         type: "number",
         min: 0.05,
+        required: true,
         max: 10000,
         step: 5,
         unit: "秒",
@@ -635,6 +654,7 @@ export const ITEM_COMPONENT_CATALOG: readonly BedrockComponentSpec[] = [
         label: "名称文本或语言键",
         description: "填 item.命名空间:id.name 时会自动读取多语言翻译。",
         type: "string",
+        required: true,
         placeholder: "item.myteam:ruby_sword.name",
       },
     ],

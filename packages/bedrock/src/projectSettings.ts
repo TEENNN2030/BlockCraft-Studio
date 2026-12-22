@@ -1,6 +1,8 @@
 import { NAMESPACE_REGEX } from "./constants.js";
 import type { BedrockManifest, ManifestDependency } from "./manifest.js";
 import { createEmptyAddonProject } from "./project.js";
+import { ReferenceEdits } from "./referenceEdits.js";
+import { type ResourceImpact, migrateNamespace } from "./resourceChanges.js";
 import type { AddonProjectMeta } from "./types.js";
 import type { VirtualFileSystem } from "./vfs.js";
 
@@ -93,28 +95,24 @@ export function setProjectIcon(vfs: VirtualFileSystem, icon: ProjectSettings["ic
   }
 }
 
-function renameNamespace(vfs: VirtualFileSystem, from: string, to: string) {
-  if (!NAMESPACE_REGEX.test(from)) throw new Error("原命名空间无效。");
-  const prefix = new RegExp("(^|[^a-zA-Z0-9_])" + from + ":(?=[a-z0-9_])", "g");
-  for (const path of vfs.listFiles()) {
-    if (!/^(BP|RP)\/.*\.(json|lang|mcfunction)$/.test(path) || path.endsWith("/manifest.json"))
-      continue;
-    const original = vfs.readText(path);
-    if (!original) continue;
-    const updated = path.endsWith(".lang")
-      ? original.replace(/^[^=\r\n]+(?==)/gm, (key) => key.replace(prefix, "$1" + to + ":"))
-      : original.replace(prefix, "$1" + to + ":");
-    if (updated !== original) vfs.writeText(path, updated);
-  }
-}
-
 export function updateProjectSettings(
   vfs: VirtualFileSystem,
   previous: ProjectSettings,
   next: ProjectSettings,
   migrate: boolean,
 ) {
-  if (!NAMESPACE_REGEX.test(next.namespace)) throw new Error("命名空间格式错误。");
+  return vfs.transaction((draft) => applySettings(draft, previous, next, migrate));
+}
+
+function applySettings(
+  vfs: VirtualFileSystem,
+  previous: ProjectSettings,
+  next: ProjectSettings,
+  migrate: boolean,
+) {
+  let impact: ResourceImpact = { manual: [], references: 0 };
+  if (!NAMESPACE_REGEX.test(next.namespace) || next.namespace === "minecraft")
+    throw new Error("命名空间格式错误。");
   const changedVersion = previous.version.join(".") !== next.version.join(".");
   const manifests = packs.map((dir) => vfs.readJson<BedrockManifest>(dir + "/manifest.json"));
   for (const [index, dir] of packs.entries()) {
@@ -171,14 +169,16 @@ export function updateProjectSettings(
     }
   }
   if (previous.namespace !== next.namespace) {
-    if (migrate) renameNamespace(vfs, previous.namespace, next.namespace);
+    if (migrate) impact = migrateNamespace(vfs, previous.namespace, next.namespace);
+    const edits = new ReferenceEdits();
     for (const path of ["RP/textures/item_texture.json", "RP/textures/terrain_texture.json"]) {
       const atlas = vfs.readJson<{ resource_pack_name?: string }>(path);
       if (atlas && atlas.resource_pack_name === previous.namespace) {
-        atlas.resource_pack_name = next.namespace;
-        vfs.writeJson(path, atlas);
+        edits.add(path, "/resource_pack_name", previous.namespace, next.namespace);
       }
     }
+    edits.apply(vfs);
   }
   setProjectIcon(vfs, next.icon);
+  return impact;
 }

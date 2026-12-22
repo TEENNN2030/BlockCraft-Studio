@@ -1,16 +1,13 @@
-import {
-  listRegisteredItems,
-  updateItemMeta,
-  type RegisteredItemSummary,
-} from "../components/itemEditor.js";
+import { type RegisteredItemSummary, updateItemMeta } from "../components/itemEditor.js";
 import { IDENTIFIER_REGEX, NAMESPACE_REGEX } from "../constants.js";
 import {
+  emptyRecipe,
+  isRecipeFilePath,
   readRecipe,
   recipeItemId,
   writeRecipe,
-  emptyRecipe,
-  isRecipeFilePath,
 } from "../recipes.js";
+import { changeIdentifiers } from "../resourceChanges.js";
 import type { VirtualFileSystem } from "../vfs.js";
 import { addItemToVfs } from "./item.js";
 
@@ -35,15 +32,7 @@ function create(
   components: Data,
   original?: Definition,
 ) {
-  const key = namespace + "_" + id;
-  const atlas = vfs.readJson<{ texture_data: Data }>("RP/textures/item_texture.json");
-  if (
-    vfs.has("BP/items/" + id + ".json") ||
-    listRegisteredItems(vfs).some((i) => i.identifier === namespace + ":" + id)
-  )
-    throw new Error("物品已存在，请更换 ID。" + id);
-  if (vfs.has("RP/textures/items/" + id + ".png") || atlas?.texture_data?.[key])
-    throw new Error("贴图或图标键已存在，请更换 ID。" + id);
+  const key = `${namespace}_${id}`;
   const created = addItemToVfs(vfs, {
     namespace,
     id,
@@ -96,7 +85,7 @@ export function fromPreset(
   );
 }
 export function copyItem(
-  vfs: VirtualFileSystem,
+  project: VirtualFileSystem,
   item: RegisteredItemSummary,
   namespace: string,
   id: string,
@@ -105,44 +94,46 @@ export function copyItem(
   texture: boolean,
   recipes: boolean,
 ) {
-  const target = fromPreset(
-    vfs,
-    itemPreset(vfs, item.path, name),
-    namespace,
-    id,
-    name,
-    en || undefined,
-  );
-  if (texture && item.iconBase64) vfs.writeBase64(target.textureFilePath, item.iconBase64);
-  if (recipes) {
-    let n = 0;
-    for (const path of vfs.listFiles("BP/recipes/").filter(isRecipeFilePath)) {
-      const raw = vfs.readText(path)!;
-      let recipe;
-      try {
-        recipe = readRecipe(raw);
-      } catch {
-        continue;
+  return project.transaction((vfs) => {
+    const target = fromPreset(
+      vfs,
+      itemPreset(vfs, item.path, name),
+      namespace,
+      id,
+      name,
+      en || undefined,
+    );
+    if (texture && item.iconBase64) vfs.writeBase64(target.textureFilePath, item.iconBase64);
+    if (recipes) {
+      let n = 0;
+      for (const path of vfs.listFiles("BP/recipes/").filter(isRecipeFilePath)) {
+        const raw = vfs.readText(path)!;
+        let recipe;
+        try {
+          recipe = readRecipe(raw);
+        } catch {
+          continue;
+        }
+        if (recipe.output !== item.identifier) continue;
+        recipe.identifier = target.identifier + (++n === 1 ? "" : "_" + n);
+        recipe.output = target.identifier;
+        const newPath = writeRecipe(vfs, recipe);
+        const updated = vfs.readJson<Record<string, Data>>(newPath)!;
+        const old = JSON.parse(raw);
+        for (const key of Object.keys(updated)) {
+          if (!key.startsWith("minecraft:recipe_")) continue;
+          const body = updated[key]!;
+          old[key] = {
+            ...old[key],
+            ...body,
+            description: { ...old[key].description, identifier: recipe.identifier },
+          };
+        }
+        vfs.writeJson(newPath, old);
       }
-      if (recipe.output !== item.identifier) continue;
-      recipe.identifier = target.identifier + (++n === 1 ? "" : "_" + n);
-      recipe.output = target.identifier;
-      const newPath = writeRecipe(vfs, recipe);
-      const updated = vfs.readJson<Record<string, Data>>(newPath)!;
-      const old = JSON.parse(raw);
-      for (const key of Object.keys(updated)) {
-        if (!key.startsWith("minecraft:recipe_")) continue;
-        const body = updated[key]!;
-        old[key] = {
-          ...old[key],
-          ...body,
-          description: { ...old[key].description, identifier: recipe.identifier },
-        };
-      }
-      vfs.writeJson(newPath, old);
     }
-  }
-  return target.itemPath;
+    return target.itemPath;
+  });
 }
 
 export interface BatchChanges {
@@ -154,73 +145,53 @@ export interface BatchChanges {
   to: string;
 }
 export function batchItems(
-  vfs: VirtualFileSystem,
+  project: VirtualFileSystem,
   selected: RegisteredItemSummary[],
   changes: BatchChanges,
 ) {
   if (changes.namespace && !NAMESPACE_REGEX.test(changes.namespace))
     throw new Error("命名空间须以小写字母开头，长度 2–32，只含小写字母、数字和下划线。");
-  const ids = new Set(listRegisteredItems(vfs).map((i) => i.identifier));
-  const replacements = new Map<string, string>();
-  for (const item of selected) {
-    const { identifier, path } = item;
-    if (changes.namespace) {
-      const next = changes.namespace + ":" + identifier.split(":")[1];
-      if (next !== identifier) {
-        if (!IDENTIFIER_REGEX.test(next) || ids.has(next))
-          throw new Error("目标 ID 无效或重复：" + next);
-        ids.add(next);
-        replacements.set(identifier, next);
-      }
-    }
-    if (changes.from || changes.to) {
-      const name = item.displayNameZh || item.displayNameEn || identifier.split(":")[1]!;
-      if (name.startsWith(changes.from))
-        updateItemMeta(vfs, path, { displayNameZh: changes.to + name.slice(changes.from.length) });
-    }
-    const file = vfs.readJson<Definition>(path)!;
-    const components = (file["minecraft:item"].components ??= {});
-    if (changes.damage !== undefined) components["minecraft:damage"] = changes.damage;
-    if (changes.durability !== undefined) {
-      components["minecraft:durability"] = {
-        ...(components["minecraft:durability"] as Data),
-        max_durability: changes.durability,
-      };
-      components["minecraft:max_stack_size"] = 1;
-    }
-    if (changes.rarity) components["minecraft:rarity"] = changes.rarity;
-    vfs.writeJson(path, file);
-  }
-  if (!replacements.size) return;
-  const keys = new Map(
-    Array.from(replacements, ([a, b]) => ["item." + a + ".name", "item." + b + ".name"]),
-  );
-  for (const path of vfs.listFiles()) {
-    if (/^RP\/texts\/.+\.lang$/.test(path)) {
-      const original = vfs.readText(path)!;
-      const existing = new Set(original.split(/\r?\n/).map((line) => line.split("=")[0]));
-      for (const [from, to] of keys)
-        if (existing.has(from) && existing.has(to)) throw new Error("语言键已存在：" + to);
-      const updated = original.replace(/^[^=\r\n]+(?==)/gm, (k) => keys.get(k) ?? k);
-      if (updated !== original) vfs.writeText(path, updated);
-    } else if (/^BP\/(items|recipes)\/.+\.json$/.test(path)) {
-      const raw = vfs.readText(path)!;
-      const updated = raw.replace(/"([^"\\\r\n]*)"/g, (full, s: string) => {
-        const next = keys.get(s) ?? replacements.get(s);
-        return next ? JSON.stringify(next) : full;
-      });
-      if (updated !== raw) {
-        const file = JSON.parse(updated);
-        if (isRecipeFilePath(path)) {
-          const original = JSON.parse(raw);
-          for (const key of Object.keys(file))
-            if (key.startsWith("minecraft:recipe_") && file[key]?.description)
-              file[key].description.identifier = original[key].description.identifier;
+  return project.transaction((vfs) => {
+    const replacements = new Map<string, string>();
+    for (const item of selected) {
+      const { identifier, path } = item;
+      const source = vfs.readJson<Definition>(path);
+      if (source?.["minecraft:item"]?.description?.identifier !== identifier)
+        throw new Error(`物品已变化，请重新选择：${path}`);
+      if (changes.namespace) {
+        const next = `${changes.namespace}:${identifier.split(":")[1]}`;
+        if (next !== identifier) {
+          if (!IDENTIFIER_REGEX.test(next)) throw new Error(`目标 ID 无效：${next}`);
+          replacements.set(path, next);
         }
-        vfs.writeJson(path, file);
       }
+      if (changes.from || changes.to) {
+        const name =
+          item.displayNameZh || item.displayNameEn || identifier.split(":")[1] || identifier;
+        if (name.startsWith(changes.from))
+          updateItemMeta(vfs, path, {
+            displayNameZh: changes.to + name.slice(changes.from.length),
+          });
+      }
+      if (changes.damage === undefined && changes.durability === undefined && !changes.rarity)
+        continue;
+      const file = vfs.readJson<Definition>(path);
+      if (!file) throw new Error(`物品文件不存在：${path}`);
+      file["minecraft:item"].components ??= {};
+      const components = file["minecraft:item"].components;
+      if (changes.damage !== undefined) components["minecraft:damage"] = changes.damage;
+      if (changes.durability !== undefined) {
+        components["minecraft:durability"] = {
+          ...(components["minecraft:durability"] as Data),
+          max_durability: changes.durability,
+        };
+        components["minecraft:max_stack_size"] = 1;
+      }
+      if (changes.rarity) components["minecraft:rarity"] = changes.rarity;
+      vfs.writeJson(path, file);
     }
-  }
+    return replacements.size ? changeIdentifiers(vfs, replacements) : { references: 0, manual: [] };
+  });
 }
 
 export const gearParts = [
@@ -271,43 +242,45 @@ export interface GearOptions {
   durability: number;
   recipes: boolean;
 }
-export function createGear(vfs: VirtualFileSystem, namespace: string, options: GearOptions) {
-  const { prefix, name, material, parts, damage, durability, speed } = options;
-  if (!recipeItemId.test(material)) throw new Error("请填写带命名空间的材料 ID。");
-  if (!name.trim() || !parts.length) throw new Error("请填写套装名称并选择部件。");
-  for (const part of gearParts.filter((p) => parts.includes(p.id))) {
-    const id = prefix + "_" + part.id;
-    const components: Data = {
-      "minecraft:max_stack_size": 1,
-      "minecraft:durability": { max_durability: durability },
-      "minecraft:repairable": {
-        repair_items: [
-          { items: [material], repair_amount: Math.max(1, Math.floor(durability / 4)) },
-        ],
-      },
-      "minecraft:enchantable": { slot: part.slot, value: 12 },
-    };
-    if (part.armor)
-      components["minecraft:wearable"] = {
-        slot: "slot.armor." + part.armor,
-        protection: part.protection,
+export function createGear(project: VirtualFileSystem, namespace: string, options: GearOptions) {
+  return project.transaction((vfs) => {
+    const { prefix, name, material, parts, damage, durability, speed } = options;
+    if (!recipeItemId.test(material)) throw new Error("请填写带命名空间的材料 ID。");
+    if (!name.trim() || !parts.length) throw new Error("请填写套装名称并选择部件。");
+    for (const part of gearParts.filter((p) => parts.includes(p.id))) {
+      const id = prefix + "_" + part.id;
+      const components: Data = {
+        "minecraft:max_stack_size": 1,
+        "minecraft:durability": { max_durability: durability },
+        "minecraft:repairable": {
+          repair_items: [
+            { items: [material], repair_amount: Math.max(1, Math.floor(durability / 4)) },
+          ],
+        },
+        "minecraft:enchantable": { slot: part.slot, value: 12 },
       };
-    else {
-      components["minecraft:hand_equipped"] = true;
-      components["minecraft:damage"] = damage;
-      if (part.tag)
-        components["minecraft:digger"] = {
-          use_efficiency: true,
-          destroy_speeds: [{ block: { tags: "q.any_tag('" + part.tag + "')" }, speed }],
+      if (part.armor)
+        components["minecraft:wearable"] = {
+          slot: "slot.armor." + part.armor,
+          protection: part.protection,
         };
+      else {
+        components["minecraft:hand_equipped"] = true;
+        components["minecraft:damage"] = damage;
+        if (part.tag)
+          components["minecraft:digger"] = {
+            use_efficiency: true,
+            destroy_speeds: [{ block: { tags: "q.any_tag('" + part.tag + "')" }, speed }],
+          };
+      }
+      const target = create(vfs, namespace, id, name + part.name, undefined, components);
+      if (options.recipes) {
+        const recipe = emptyRecipe(namespace, target.identifier);
+        for (const [y, row] of part.pattern.entries())
+          for (const [x, ch] of Array.from(row).entries())
+            recipe.slots[3 * y + x] = ch === "M" ? material : ch === "S" ? "minecraft:stick" : "";
+        writeRecipe(vfs, recipe);
+      }
     }
-    const target = create(vfs, namespace, id, name + part.name, undefined, components);
-    if (options.recipes) {
-      const recipe = emptyRecipe(namespace, target.identifier);
-      for (const [y, row] of part.pattern.entries())
-        for (const [x, ch] of Array.from(row).entries())
-          recipe.slots[3 * y + x] = ch === "M" ? material : ch === "S" ? "minecraft:stick" : "";
-      writeRecipe(vfs, recipe);
-    }
-  }
+  });
 }

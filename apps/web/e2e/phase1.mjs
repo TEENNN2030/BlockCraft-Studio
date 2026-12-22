@@ -252,7 +252,8 @@ try {
   await button(latest, "套装生成").click();
   await latest.locator('dialog input[name="id"]').fill("audit");
   await button(latest, "生成 8 件装备").click();
-  await latest.getByRole("dialog").waitFor({ state: "hidden" });
+  await button(latest, "确认应用变更").click();
+  await latest.locator("dialog[open]").first().waitFor({ state: "hidden" });
   await saved(latest);
   const gear = await backup(latest);
   assert.ok(unpack(gear).project.snapshot.files["BP/items/audit_sword.json"]);

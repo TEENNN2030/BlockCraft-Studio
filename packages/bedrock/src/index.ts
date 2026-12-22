@@ -15,4 +15,5 @@ export * from "./components/itemCatalog.js";
 export * from "./components/itemEditor.js";
 export * from "./validator.js";
 export * from "./references.js";
+export * from "./resourceChanges.js";
 export * from "./pack.js";

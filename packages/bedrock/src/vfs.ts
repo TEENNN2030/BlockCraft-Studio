@@ -66,6 +66,15 @@ export class VirtualFileSystem {
     return VirtualFileSystem.fromSnapshot(this.toSnapshot());
   }
 
+  /** Publish a staged operation only after all reads, checks and writes succeed. */
+  transaction<T>(work: (draft: VirtualFileSystem) => T): T {
+    const draft = this.clone();
+    const result = work(draft);
+    this.files.clear();
+    for (const [path, entry] of draft.files) this.files.set(path, entry);
+    return result;
+  }
+
   has(path: string): boolean {
     return this.files.has(normalizeVfsPath(path));
   }

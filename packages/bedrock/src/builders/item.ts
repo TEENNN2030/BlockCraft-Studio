@@ -1,7 +1,7 @@
+import { itemNameKey, writeTranslation } from "../components/language.js";
 import {
   atlasEntryTexturePaths,
   editableAtlas,
-  extractIconKey,
   textureVfsPath,
 } from "../components/textureAtlas.js";
 import {
@@ -10,23 +10,9 @@ import {
   SHORT_NAME_REGEX,
   TARGET_FORMAT_VERSION,
 } from "../constants.js";
+import { buildReferences } from "../references.js";
 import type { ItemDefinitionInput } from "../types.js";
 import type { VirtualFileSystem } from "../vfs.js";
-
-function upsertLangEntry(existing: string, key: string, value: string): string {
-  const lines = existing
-    .split(/\r?\n/)
-    .filter((line, idx, arr) => !(idx === arr.length - 1 && line === ""));
-  const prefix = `${key}=`;
-  const nextLine = `${prefix}${value}`;
-  const foundIdx = lines.findIndex((line) => line.startsWith(prefix));
-  if (foundIdx >= 0) {
-    lines[foundIdx] = nextLine;
-  } else {
-    lines.push(nextLine);
-  }
-  return `${lines.join("\n")}\n`;
-}
 
 export function addItemToVfs(
   vfs: VirtualFileSystem,
@@ -37,7 +23,7 @@ export function addItemToVfs(
   textureKey: string;
   textureFilePath: string;
 } {
-  if (!NAMESPACE_REGEX.test(input.namespace)) {
+  if (!NAMESPACE_REGEX.test(input.namespace) || input.namespace === "minecraft") {
     throw new Error(`Invalid namespace: "${input.namespace}"`);
   }
   if (!SHORT_NAME_REGEX.test(input.id)) {
@@ -54,30 +40,22 @@ export function addItemToVfs(
       atlasEntryTexturePaths(entry).map(textureVfsPath),
     ),
   );
-  const langKey = `item.${identifier}.name`;
-  for (const path of vfs.listFiles("BP/items/")) {
-    if (!/\.json$/i.test(path)) continue;
-    const doc = vfs.readJson<{
-      "minecraft:item"?: {
-        description?: { identifier?: string };
-        components?: Record<string, unknown>;
-      };
-    }>(path)?.["minecraft:item"];
-    if (doc?.description?.identifier === identifier)
-      throw new Error(`物品 ${identifier} 已存在于 ${path}`);
-    const key = extractIconKey(doc?.components?.["minecraft:icon"]);
-    if (key) reservedKeys.add(key);
-    const display = doc?.components?.["minecraft:display_name"] as { value?: string } | undefined;
-    if (display?.value === langKey) throw new Error(`名称键 ${langKey} 已被 ${path} 使用。`);
+  const langKey = itemNameKey(identifier);
+  const index = buildReferences(vfs);
+  const unreadable = index.skipped.find((p) => p.startsWith("BP/items/"));
+  if (unreadable) throw new Error(`请先修复 ${unreadable}，以便检查 ID 冲突。`);
+  for (const node of index.nodes.values()) {
+    if (node.path && (node.kind === "item" || node.kind === "block") && node.id === identifier)
+      throw new Error(`物品 ${identifier} 已存在于 ${node.path}`);
+    if (node.kind === "icon") reservedKeys.add(node.id);
+    if (node.kind === "language" && node.id === langKey)
+      throw new Error(`名称键 ${langKey} 已存在或已被引用。`);
   }
   const zhLang = vfs.readText("RP/texts/zh_CN.lang") ?? "";
   const enLang = vfs.readText("RP/texts/en_US.lang") ?? "";
-  if (
-    [zhLang, enLang].some((text) =>
-      text.split(/\r?\n/).some((line) => line.startsWith(`${langKey}=`)),
-    )
-  ) {
-    throw new Error(`语言文件已有名称键 ${langKey}，请更换 ID 或先整理语言文件。`);
+  for (const path of ["RP/texts/zh_CN.lang", "RP/texts/en_US.lang"]) {
+    if (vfs.getEntry(path)?.kind === "binary")
+      throw new Error(`语言文件无法按 UTF-8 读取：${path}`);
   }
   // A new item must neither redirect an existing key nor adopt somebody else's PNG.
   const base = `${input.namespace}_${input.id}`;
@@ -96,7 +74,7 @@ export function addItemToVfs(
   const components: Record<string, unknown> = {
     "minecraft:icon": textureKey,
     "minecraft:display_name": {
-      value: `item.${identifier}.name`,
+      value: langKey,
     },
     "minecraft:max_stack_size": input.maxStackSize ?? 64,
   };
@@ -137,10 +115,10 @@ export function addItemToVfs(
   }
 
   // Sync localization files
-  vfs.writeText("RP/texts/zh_CN.lang", upsertLangEntry(zhLang, langKey, input.displayNameZh));
+  vfs.writeText("RP/texts/zh_CN.lang", writeTranslation(zhLang, langKey, input.displayNameZh));
   vfs.writeText(
     "RP/texts/en_US.lang",
-    upsertLangEntry(enLang, langKey, input.displayNameEn ?? input.displayNameZh),
+    writeTranslation(enLang, langKey, input.displayNameEn ?? input.displayNameZh),
   );
 
   return { identifier, itemPath, textureKey, textureFilePath };

@@ -1,4 +1,12 @@
+import { buildReferences } from "../references.js";
 import type { VirtualFileSystem } from "../vfs.js";
+import { displayNameValue, itemNameKey, readTranslation, writeTranslation } from "./language.js";
+import {
+  atlasEntryTexturePaths,
+  extractIconKey,
+  readItemTextureAtlas,
+  textureVfsPath,
+} from "./textureAtlas.js";
 
 export type ItemMenuCategory = "equipment" | "items" | "nature" | "construction" | "none";
 
@@ -42,32 +50,6 @@ export function isItemFilePath(path: string | null | undefined): path is string 
   return Boolean(path?.startsWith("BP/items/") && path.endsWith(".json"));
 }
 
-function readLangValue(langText: string | undefined, key: string): string | undefined {
-  if (!langText) return undefined;
-  const prefix = `${key}=`;
-  for (const line of langText.split(/\r?\n/)) {
-    if (line.startsWith(prefix)) {
-      return line.slice(prefix.length);
-    }
-  }
-  return undefined;
-}
-
-function upsertLangLine(existing: string, key: string, value: string): string {
-  const lines = existing
-    .split(/\r?\n/)
-    .filter((line, idx, arr) => !(idx === arr.length - 1 && line === ""));
-  const prefix = `${key}=`;
-  const nextLine = `${prefix}${value}`;
-  const foundIdx = lines.findIndex((line) => line.startsWith(prefix));
-  if (foundIdx >= 0) {
-    lines[foundIdx] = nextLine;
-  } else {
-    lines.push(nextLine);
-  }
-  return `${lines.join("\n")}\n`;
-}
-
 export function parseItemDocument(
   vfs: VirtualFileSystem,
   path: string,
@@ -87,15 +69,18 @@ export function parseItemDocument(
     };
   }
 
-  const itemBlock = parsed["minecraft:item"];
+  const itemBlock = parsed?.["minecraft:item"];
   const identifier = itemBlock?.description?.identifier;
-  if (!itemBlock || !identifier) {
+  if (!itemBlock || typeof identifier !== "string" || !identifier) {
     return { ok: false, error: "缺少 minecraft:item.description.identifier 字段" };
   }
 
-  const langKey = `item.${identifier}.name`;
-  const zhVal = readLangValue(vfs.readText("RP/texts/zh_CN.lang"), langKey) ?? "";
-  const enVal = readLangValue(vfs.readText("RP/texts/en_US.lang"), langKey) ?? "";
+  const langKey =
+    displayNameValue(itemBlock.components?.["minecraft:display_name"]) || itemNameKey(identifier);
+  const zhVal = readTranslation(vfs.readText("RP/texts/zh_CN.lang"), langKey);
+  const enVal = readTranslation(vfs.readText("RP/texts/en_US.lang"), langKey);
+  const literal =
+    zhVal === undefined && enVal === undefined && !langKey.startsWith("item.") ? langKey : "";
 
   return {
     ok: true,
@@ -105,8 +90,8 @@ export function parseItemDocument(
       identifier,
       menuCategory: itemBlock.description?.menu_category?.category ?? "items",
       components: { ...(itemBlock.components ?? {}) },
-      displayNameZh: zhVal,
-      displayNameEn: enVal,
+      displayNameZh: zhVal ?? literal,
+      displayNameEn: enVal ?? literal,
     },
   };
 }
@@ -163,6 +148,11 @@ export function updateItemMeta(
     throw new Error(`Item at "${path}" is missing identifier`);
   }
 
+  if (patch.displayNameZh !== undefined || patch.displayNameEn !== undefined) {
+    for (const file of ["RP/texts/zh_CN.lang", "RP/texts/en_US.lang"]) {
+      if (vfs.getEntry(file)?.kind === "binary") throw new Error(`请先修复语言文件编码：${file}`);
+    }
+  }
   if (patch.menuCategory !== undefined) {
     if (!itemBlock.description) {
       itemBlock.description = { identifier };
@@ -174,46 +164,55 @@ export function updateItemMeta(
     vfs.writeJson(path, raw);
   }
 
-  const langKey = `item.${identifier}.name`;
-  if (patch.displayNameZh !== undefined) {
-    const zh = vfs.readText("RP/texts/zh_CN.lang") ?? "";
-    vfs.writeText("RP/texts/zh_CN.lang", upsertLangLine(zh, langKey, patch.displayNameZh));
+  if (patch.displayNameZh === undefined && patch.displayNameEn === undefined) return;
+  itemBlock.components ??= {};
+  const components = itemBlock.components;
+  const display = components["minecraft:display_name"];
+  const candidate = itemNameKey(identifier);
+  const current = parseItemDocument(vfs, path);
+  const previous = displayNameValue(components["minecraft:display_name"]);
+  const graph = buildReferences(vfs);
+  const occupied = new Set(
+    [...graph.nodes.values()]
+      .filter(
+        (n) =>
+          n.kind === "language" &&
+          (n.incoming.some((l) => l.from !== path) ||
+            (n.path && n.id !== previous && previous !== undefined)),
+      )
+      .map((n) => n.id),
+  );
+  let langKey =
+    previous &&
+    (previous === candidate || /^item\..+\.name$/.test(previous)) &&
+    !occupied.has(previous)
+      ? previous
+      : candidate;
+  for (let i = 2; occupied.has(langKey); i++) langKey = `item.${identifier}_${i}.name`;
+  if (previous !== langKey) {
+    // Detach imported/shared names instead of editing another item's translations.
+    components["minecraft:display_name"] = {
+      ...(display && typeof display === "object" ? display : {}),
+      value: langKey,
+    };
+    vfs.writeJson(path, raw);
   }
-  if (patch.displayNameEn !== undefined) {
-    const en = vfs.readText("RP/texts/en_US.lang") ?? "";
-    vfs.writeText("RP/texts/en_US.lang", upsertLangLine(en, langKey, patch.displayNameEn));
+  const fallback = previous && previous !== langKey && current.ok ? current.doc : undefined;
+  for (const [locale, value] of [
+    ["zh_CN", patch.displayNameZh ?? fallback?.displayNameZh],
+    ["en_US", patch.displayNameEn ?? fallback?.displayNameEn],
+  ] as const) {
+    if (value === undefined) continue;
+    const file = `RP/texts/${locale}.lang`;
+    vfs.writeText(file, writeTranslation(vfs.readText(file) ?? "", langKey, value));
   }
-}
-
-function extractItemIconKey(iconComponent: unknown): string | undefined {
-  if (typeof iconComponent === "string") return iconComponent;
-  if (
-    iconComponent &&
-    typeof iconComponent === "object" &&
-    "textures" in iconComponent &&
-    iconComponent.textures &&
-    typeof iconComponent.textures === "object" &&
-    "default" in iconComponent.textures &&
-    typeof iconComponent.textures.default === "string"
-  ) {
-    return iconComponent.textures.default;
-  }
-  return undefined;
 }
 
 export function listRegisteredItems(
   vfs: VirtualFileSystem,
   itemPath?: string,
 ): RegisteredItemSummary[] {
-  let textureData: Record<string, { textures?: string | string[] }> = {};
-  try {
-    const atlas = vfs.readJson<{
-      texture_data?: Record<string, { textures?: string | string[] }>;
-    }>("RP/textures/item_texture.json");
-    textureData = atlas?.texture_data ?? {};
-  } catch {
-    textureData = {};
-  }
+  const textureData = readItemTextureAtlas(vfs).texture_data;
 
   const summaries: RegisteredItemSummary[] = [];
 
@@ -235,17 +234,14 @@ export function listRegisteredItems(
     }
 
     const { doc } = parsed;
-    const iconKey = extractItemIconKey(doc.components["minecraft:icon"]);
+    const iconKey = extractIconKey(doc.components["minecraft:icon"]);
     let texturePath: string | undefined;
     let iconBase64: string | undefined;
 
     if (iconKey) {
-      const atlasEntry = textureData[iconKey];
-      const rawTex = Array.isArray(atlasEntry?.textures)
-        ? atlasEntry.textures[0]
-        : atlasEntry?.textures;
+      const [rawTex] = atlasEntryTexturePaths(textureData[iconKey]);
       if (rawTex) {
-        texturePath = /\.png$/i.test(rawTex) ? `RP/${rawTex}` : `RP/${rawTex}.png`;
+        texturePath = textureVfsPath(rawTex);
         const entry = vfs.getEntry(texturePath);
         if (entry?.kind === "binary") {
           iconBase64 = entry.base64;
@@ -271,5 +267,8 @@ export function listRegisteredItems(
 
 export function deleteItemFile(vfs: VirtualFileSystem, path: string): boolean {
   if (!isItemFilePath(path)) return false;
+  const node = buildReferences(vfs).byPath.get(path)?.[0];
+  if (node?.incoming.some((link) => link.from !== node.key))
+    throw new Error("该物品仍被引用，请先替换引用或处理关联配方。");
   return vfs.delete(path);
 }

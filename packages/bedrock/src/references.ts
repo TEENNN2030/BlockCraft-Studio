@@ -1,5 +1,19 @@
-import type { VirtualFileSystem } from "./vfs.js";
+import {
+  displayNameValue,
+  itemNameKey,
+  languageEntry,
+  languageFile,
+} from "./components/language.js";
+import {
+  ITEM_TEXTURE_ATLAS_PATH as atlasPath,
+  textureValuePath,
+  textureVfsPath,
+} from "./components/textureAtlas.js";
+import { inspectTextureUsage } from "./components/textureSafety.js";
+import { recipeKinds } from "./recipes.js";
+import { ReferenceEdits } from "./referenceEdits.js";
 import type { ValidationIssue } from "./types.js";
+import type { VirtualFileSystem } from "./vfs.js";
 
 export type ResourceKind =
   | "item"
@@ -35,6 +49,9 @@ export interface ProjectReferences {
   byPath: Map<string, Resource[]>;
   issues: ValidationIssue[];
   skipped: string[];
+  /** Files indexed only partially, e.g. script literals or unknown resource types. */
+  unchecked: string[];
+  textureSafety: ReturnType<typeof inspectTextureUsage>;
 }
 type Obj = Record<string, unknown>;
 function obj(v: unknown): Obj {
@@ -46,7 +63,7 @@ function str(v: unknown) {
 function escapeKey(key: string) {
   return key.replace(/~/g, "~0").replace(/\//g, "~1");
 }
-const atlasPath = "RP/textures/item_texture.json";
+const supportedRecipes = new Set<string>(Object.values(recipeKinds));
 export function buildReferences(
   vfs: VirtualFileSystem,
   namespace?: string,
@@ -94,9 +111,11 @@ export function buildReferences(
       if (kind === "recipe" && path)
         issues.push({
           path,
-          pointer,
+          pointer:
+            pointer ??
+            `/${Object.keys(obj(data.get(path))).find((k) => k.startsWith("minecraft:recipe_"))}/description/identifier`,
           severity: "error",
-          code: "DUPLICATE_RECIPE",
+          code: "RECIPE_DUPLICATE_IDENTIFIER",
           message: "配方 ID「" + id + "」已在 " + existing[0]?.path + " 使用。",
         });
     }
@@ -108,14 +127,22 @@ export function buildReferences(
   const langs = new Map<string, Resource[]>();
   for (const path of paths) {
     if (/^RP\/textures\/.+\.png$/i.test(path)) add("texture", path, path);
-    if (/^RP\/texts\/.+\.lang$/i.test(path)) {
+    if (languageFile.test(path)) {
       for (const line of (vfs.readText(path) ?? "").split(/\r?\n/)) {
-        const match = line.match(/^\s*([^#=\s]+)\s*=(.*)$/);
-        if (!match) continue;
-        const key = match[1]!;
+        const entry = languageEntry(line);
+        if (!entry) continue;
+        const { key } = entry;
         const list = langs.get(key) ?? [];
-        if (list.some((n) => n.path === path)) continue;
-        list.push(add("language", key, path, key, match[2]?.split("##")[0]?.trim()));
+        if (list.some((n) => n.path === path)) {
+          issues.push({
+            path,
+            code: "DUPLICATE_LANGUAGE_KEY",
+            severity: "warning",
+            message: `语言键 ${key} 重复，请核对翻译。`,
+          });
+          continue;
+        }
+        list.push(add("language", key, path, key, entry.value.trim()));
         langs.set(key, list);
       }
     }
@@ -135,6 +162,19 @@ export function buildReferences(
     if (path === atlasPath) {
       const ns = str(root.resource_pack_name);
       if (ns) namespaces.add(ns);
+      if (
+        !root.texture_data ||
+        typeof root.texture_data !== "object" ||
+        Array.isArray(root.texture_data)
+      ) {
+        issues.push({
+          path,
+          severity: "error",
+          code: "ATLAS_SCHEMA",
+          pointer: "/texture_data",
+          message: "物品图集缺少有效的 texture_data 对象。",
+        });
+      }
       for (const icon of Object.keys(obj(root.texture_data)))
         atlas.set(icon, add("icon", icon, path, "/texture_data/" + escapeKey(icon)));
     }
@@ -157,6 +197,12 @@ export function buildReferences(
       skipped.push(path);
       continue;
     }
+    if (
+      kind === "recipe" &&
+      (!supportedRecipes.has(type) ||
+        Object.keys(root).filter((k) => k.startsWith("minecraft:recipe_")).length !== 1)
+    )
+      skipped.push(path);
     const node = add(kind, id, path);
     node.pointer = "/" + type + "/description/identifier";
     namespaces.add(id.split(":")[0]!);
@@ -229,15 +275,24 @@ export function buildReferences(
   for (const [icon, node] of atlas) {
     const value = obj(obj(obj(data.get(atlasPath)).texture_data)[icon]).textures;
     const textures = Array.isArray(value) ? value : [value];
+    if (!textures.length || textures.some((v) => !textureValuePath(v))) {
+      issues.push({
+        path: atlasPath,
+        pointer: `${node.pointer}/textures`,
+        severity: "error",
+        code: "ATLAS_ENTRY",
+        message: `图标「${icon}」的贴图映射无效。需要路径、带 path 的对象或有效路径列表。`,
+      });
+    }
     textures.forEach((v, i) => {
-      const rel = str(v) || str(obj(v).path);
+      const rel = textureValuePath(v);
       if (rel)
         resolve(
           node,
           "texture",
-          "RP/" + rel + (/\.png$/i.test(rel) ? "" : ".png"),
+          textureVfsPath(rel),
           "贴图文件",
-          node.pointer + "/textures" + (Array.isArray(value) ? "/" + i : ""),
+          `${node.pointer}/textures${Array.isArray(value) ? `/${i}` : ""}${typeof v === "object" ? "/path" : ""}`,
         );
     });
   }
@@ -255,15 +310,19 @@ export function buildReferences(
         resolve(node!, "item", id, role, pointer + (typeof v === "string" ? "" : "/item"), true);
     }
     if (node.kind === "recipe") {
+      if (skipped.includes(path)) continue;
       for (const [type, raw] of Object.entries(root)) {
-        if (!type.startsWith("minecraft:recipe_")) continue;
+        if (!supportedRecipes.has(type)) continue;
         const body = obj(raw);
         const base = "/" + type + "/";
-        for (const [symbol, v] of Object.entries(obj(body.key)))
-          material(v, "合成材料", base + "key/" + escapeKey(symbol));
-        for (const key of ["ingredients", "input", "addition", "base", "template", "reagent"])
-          material(body[key], type.endsWith("furnace") ? "熔炼原料" : "合成材料", base + key);
-        for (const key of ["result", "output"]) material(body[key], "配方产物", base + key);
+        if (type === recipeKinds.shaped) {
+          for (const [symbol, v] of Object.entries(obj(body.key)))
+            material(v, "合成材料", `${base}key/${escapeKey(symbol)}`);
+        } else if (type === recipeKinds.shapeless)
+          material(body.ingredients, "合成材料", `${base}ingredients`);
+        else material(body.input, "熔炼原料", `${base}input`);
+        const resultKey = type === recipeKinds.furnace ? "output" : "result";
+        material(body[resultKey], "配方产物", base + resultKey);
         material(body.unlock, "解锁条件", base + "unlock");
       }
     }
@@ -282,10 +341,10 @@ export function buildReferences(
       );
     }
     const name = components["minecraft:display_name"];
-    const text = str(name) || str(obj(name).value);
+    const text = displayNameValue(name);
     language(
       node,
-      text || "item." + node.id + ".name",
+      text || itemNameKey(node.id),
       base + "display_name" + (typeof name === "string" ? "" : "/value"),
     );
     if (text && !node.label && !langs.has(text)) node.label = text;
@@ -385,7 +444,54 @@ export function buildReferences(
         literal(match[0], "@" + match.index);
     } else scan(data.get(path), "");
   }
-  return { nodes, byPath, issues, skipped };
+  for (const target of nodes.values()) {
+    if (target.status !== "missing" || (target.kind !== "icon" && target.kind !== "texture"))
+      continue;
+    for (const link of target.incoming) {
+      const source = nodes.get(link.from);
+      if (!source?.path) continue;
+      const icon = target.kind === "icon";
+      issues.push({
+        path: source.path,
+        pointer: link.pointer,
+        severity: icon || source.incoming.length ? "error" : "warning",
+        code: icon ? "MISSING_ICON_MAPPING" : "MISSING_TEXTURE_FILE",
+        message: icon
+          ? `图标「${target.id}」未在物品图集中注册。`
+          : `图标「${source.id}」引用的贴图 ${target.id} 不存在。`,
+      });
+    }
+  }
+  const unchecked = new Set(skipped);
+  for (const path of paths) {
+    if (/\.(js|ts|mcfunction|molang)$/i.test(path)) unchecked.add(path);
+    if (!/\.json$/i.test(path)) continue;
+    if (
+      /^(?:(BP|RP)\/(manifest|texts\/languages)|BP\/(items|recipes)\/.+|RP\/textures\/item_texture)\.json$/.test(
+        path,
+      )
+    )
+      continue;
+    if (path === "RP/textures/terrain_texture.json") {
+      const entries = obj(data.get(path)).texture_data;
+      if (
+        entries &&
+        typeof entries === "object" &&
+        !Array.isArray(entries) &&
+        Object.keys(entries).length === 0
+      )
+        continue;
+    }
+    unchecked.add(path);
+  }
+  return {
+    nodes,
+    byPath,
+    issues,
+    skipped,
+    unchecked: [...unchecked],
+    textureSafety: inspectTextureUsage(vfs, data),
+  };
 }
 
 export function textureUsers(index: ProjectReferences, texture: Resource) {
@@ -413,23 +519,12 @@ export function replaceItemReferences(
     target.id === source.id
   )
     throw new Error("请选择另一件项目物品。");
-  const files = new Map<string, Obj>();
+  const edits = new ReferenceEdits();
   for (const link of source.incoming) {
     if (!link.editable) continue;
-    const path = index.nodes.get(link.from)!.path!;
-    let file = files.get(path);
-    if (!file) {
-      file = vfs.readJson<Obj>(path)!;
-      files.set(path, file);
-    }
-    const segments = link.pointer
-      .slice(1)
-      .split("/")
-      .map((k) => k.replace(/~1/g, "/").replace(/~0/g, "~"));
-    const key = segments.pop()!;
-    const parent = segments.reduce((v, k) => v[k] as Obj, file);
-    if (parent[key] !== source.id) throw new Error("引用已变化，请重新选择。");
-    parent[key] = target.id;
+    const path = index.nodes.get(link.from)?.path;
+    if (!path) throw new Error("引用已变化，请重新选择。");
+    edits.add(path, link.pointer, source.id, target.id);
   }
-  for (const [path, file] of files) vfs.writeJson(path, file);
+  edits.apply(vfs);
 }

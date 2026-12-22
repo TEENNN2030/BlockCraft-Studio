@@ -1,18 +1,19 @@
-import { useState, type FormEvent } from "react";
 import {
-  VirtualFileSystem,
-  copyItem,
-  fromPreset,
-  batchItems,
-  createGear,
-  gearParts,
-  itemPreset,
   type ItemPreset,
   type RegisteredItemSummary,
+  VirtualFileSystem,
+  batchItems,
+  copyItem,
+  createGear,
+  fromPreset,
+  gearParts,
+  itemPreset,
 } from "@mc-studio/bedrock";
-import { Panel } from "./Panel.js";
-import { ItemChoices } from "./ItemRules.js";
+import { type FormEvent, useState } from "react";
 import { useProjectStore } from "../store/projectStore.js";
+import { ItemChoices } from "./ItemRules.js";
+import { Panel } from "./Panel.js";
+import { type ChangePlan, ResourcePreview } from "./ResourcePreview.js";
 const titles = {
   copy: "复制物品",
   save: "保存为个人模板",
@@ -40,7 +41,8 @@ function suggest(items: RegisteredItemSummary[], id: string) {
   return value;
 }
 export function ItemWorkshop({ mode, items, selected, onClose, onOpen }: Props) {
-  const { user, namespace, applySnapshot, snapshot } = useProjectStore();
+  const [plan, setPlan] = useState<ChangePlan>();
+  const { user, namespace, snapshot } = useProjectStore();
   const storage = "studio-item-templates:" + (user?.id ?? "guest");
   const [templates, setTemplates] = useState<ItemPreset[]>(() =>
     JSON.parse(localStorage.getItem(storage) ?? "[]"),
@@ -88,7 +90,7 @@ export function ItemWorkshop({ mode, items, selected, onClose, onOpen }: Props) 
         if (!checked.length) throw new Error("请先选择物品。");
         if (!["damage", "durability", "rarity", "namespace", "from", "to"].some((k) => get(k)))
           throw new Error("请至少填写一项修改。");
-        batchItems(
+        const impact = batchItems(
           vfs,
           items.filter((i) => checked.includes(i.path)),
           {
@@ -100,6 +102,8 @@ export function ItemWorkshop({ mode, items, selected, onClose, onOpen }: Props) 
             to: get("to"),
           },
         );
+        setPlan({ title: "批量修改影响预览", base: snapshot, result: vfs.toSnapshot(), impact });
+        return;
       } else if (gear) {
         createGear(vfs, namespace, {
           name,
@@ -125,9 +129,12 @@ export function ItemWorkshop({ mode, items, selected, onClose, onOpen }: Props) 
       } else if (template) {
         target = fromPreset(vfs, template, namespace, id, name || id, en || undefined).itemPath;
       } else return;
-      applySnapshot(vfs.toSnapshot());
-      onClose();
-      if (target) onOpen(target);
+      setPlan({
+        title: `${titles[mode]} · 变更预览`,
+        base: snapshot,
+        result: vfs.toSnapshot(),
+        selectedPath: target || undefined,
+      });
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
@@ -437,7 +444,7 @@ export function ItemWorkshop({ mode, items, selected, onClose, onOpen }: Props) 
               {gear
                 ? "生成 " + parts.length + " 件装备"
                 : mode === "batch"
-                  ? "修改 " + checked.length + " 件"
+                  ? `预览修改 ${checked.length} 件`
                   : mode === "save"
                     ? "保存模板"
                     : "创建并编辑"}
@@ -445,6 +452,16 @@ export function ItemWorkshop({ mode, items, selected, onClose, onOpen }: Props) 
           </div>
         </div>
       </form>
+      {plan && (
+        <ResourcePreview
+          plan={plan}
+          cancel={() => setPlan(undefined)}
+          done={() => {
+            onClose();
+            if (plan.selectedPath) onOpen(plan.selectedPath);
+          }}
+        />
+      )}
     </Panel>
   );
 }

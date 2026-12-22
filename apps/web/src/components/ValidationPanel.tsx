@@ -33,6 +33,7 @@ interface Props {
 export function ValidationPanel({ onClose, onLocate, onExport }: Props) {
   const { validation, snapshot, selectFile } = useProjectStore();
   const errors = validation.issues.filter((issue) => issue.severity === "error");
+  const infos = validation.issues.filter((issue) => issue.severity === "info");
   const warnings = validation.issues.filter((issue) => issue.severity === "warning");
   return (
     <Panel title={onExport ? "导出前检查" : "项目校验"} onClose={onClose}>
@@ -40,24 +41,38 @@ export function ValidationPanel({ onClose, onLocate, onExport }: Props) {
         {!validation.issues.length ? (
           <p className="flex gap-2 text-emerald-300">
             <CheckCircle2 size={18} />
-            行为包和资源包已通过校验。
+            已检查的规则未发现问题。
           </p>
         ) : (
           <div>
             <strong>
-              {errors.length} 个错误 · {warnings.length} 个警告
+              {errors.length} 个错误 · {warnings.length} 个警告 · {infos.length} 条提示
             </strong>
             <p className="mt-1 text-xs leading-relaxed text-zinc-400">
               {onExport && "导出的包可能无法正常加载。"}点击问题可在文件中定位。
             </p>
           </div>
         )}
-        {[...errors, ...warnings].map((issue, i) => {
+        <div className="rounded-lg border border-ink/10 p-3 text-xs leading-5 text-zinc-400">
+          <strong>检查范围</strong> · JSON
+          语法、包清单、目录内物品组件、三类基础配方及可识别的资源引用。不能替代游戏实测。
+          {validation.unchecked.length > 0 && (
+            <details className="mt-2 text-amber-300">
+              <summary>另有 {validation.unchecked.length} 个文件未做完整语义检查</summary>
+              {validation.unchecked.map((path) => (
+                <p key={path} className="break-all">
+                  {path}
+                </p>
+              ))}
+            </details>
+          )}
+        </div>
+        {[...errors, ...warnings, ...infos].map((issue) => {
           const entry = snapshot.files[issue.path];
           return (
             <button
               type="button"
-              key={issue.code + issue.path + i}
+              key={`${issue.code}:${issue.path}:${issue.pointer}:${issue.message}`}
               disabled={entry?.kind !== "text"}
               onClick={() => {
                 if (entry?.kind !== "text") return;
@@ -70,7 +85,16 @@ export function ValidationPanel({ onClose, onLocate, onExport }: Props) {
                 <code className="text-xs">{issue.path}</code>
                 {entry?.kind === "text" && <ArrowUpRight size={16} className="shrink-0" />}
               </span>
-              <span className="mt-1 block text-zinc-200">{issue.message}</span>
+              <span className="mt-1 block text-zinc-200">
+                {issue.severity === "info" ? "提示 · " : ""}
+                {issue.message}
+              </span>
+              {issue.pointer && (
+                <code className="mt-1 block break-all text-xs">{issue.pointer}</code>
+              )}
+              {issue.suggestion && (
+                <span className="mt-1 block text-xs text-zinc-400">{issue.suggestion}</span>
+              )}
             </button>
           );
         })}

@@ -38,10 +38,14 @@ export interface ItemDefinitionInput {
   createPlaceholderTexture?: boolean;
 }
 
-export type ValidationSeverity = "error" | "warning";
+export type ValidationSeverity = "error" | "warning" | "info";
 
 export interface ValidationIssue {
   severity: ValidationSeverity;
+  title?: string;
+  suggestion?: string;
+  resource?: string;
+  component?: string;
   code: string;
   path: string;
   /** JSON Pointer to the affected field or its nearest existing parent. */
@@ -52,4 +56,6 @@ export interface ValidationIssue {
 export interface ValidationResult {
   valid: boolean;
   issues: ValidationIssue[];
+  counts: Record<ValidationSeverity, number>;
+  unchecked: string[];
 }

@@ -20,7 +20,8 @@ function isTextPath(path: string): boolean {
   return false;
 }
 
-const textDecoder = new TextDecoder("utf-8", { fatal: false });
+const textDecoder = new TextDecoder("utf-8", { fatal: true });
+const preserveText = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 
 export function exportMcaddon(vfs: VirtualFileSystem): Uint8Array {
   const archive: Record<string, Uint8Array> = {};
@@ -74,8 +75,15 @@ export function importMcaddon(bytes: Uint8Array): VirtualFileSystem {
         ? `${root.pack}/${relative.replace(/^manifest\.json$/i, "manifest.json")}`
         : path;
       if (vfs.has(target)) throw new Error(`导入文件路径重复：${target}`);
-      if (isTextPath(target)) vfs.writeText(target, textDecoder.decode(data));
-      else vfs.writeBinary(target, data);
+      if (isTextPath(target)) {
+        try {
+          const decoder = /\.(json|lang)$/i.test(target) ? textDecoder : preserveText;
+          vfs.writeText(target, decoder.decode(data));
+        } catch {
+          // Unknown encodings must not acquire U+FFFD bytes on re-export.
+          vfs.writeBinary(target, data);
+        }
+      } else vfs.writeBinary(target, data);
     }
   }
   unpack(bytes);

@@ -16,7 +16,6 @@ import {
   cleanupUnusedTextures,
   createEmptyAddonProject,
   createItemFromTemplate,
-  deleteItemFile,
   deleteTextureAsset,
   exportMcaddon,
   isRecipeFilePath,
@@ -87,7 +86,13 @@ interface ProjectState extends ProjectData {
   updateTextFile: (path: string, content: string) => void;
   addItem: (input: Omit<ItemDefinitionInput, "namespace">) => void;
   addItemFromTemplate: (input: Omit<CreateItemFromTemplateInput, "namespace">) => string;
-  removeItem: (path: string) => void;
+  applyResourceChange: (plan: {
+    base: VfsSnapshot;
+    result: VfsSnapshot;
+    selectedPath?: string | null;
+    projectName?: string;
+    namespace?: string;
+  }) => Promise<void>;
   saveRecipe: (recipe: Recipe, path?: string, keepSelection?: boolean) => void;
   removeRecipe: (path: string) => void;
   setItemComponentValue: (path: string, componentId: string, value: unknown) => void;
@@ -180,20 +185,34 @@ export const useProjectStore = create<ProjectState>((set, get) => {
     });
   }
 
-  async function commitTextureDeletion(vfs: VirtualFileSystem) {
+  async function commitWithHistory(
+    vfs: VirtualFileSystem,
+    changes: Partial<Omit<ProjectData, "snapshot">> = {},
+    deletion = true,
+  ) {
     const before = get();
     try {
       await saveVersion(before, capture(before));
     } catch {
-      throw new Error("无法写入删除前的历史版本，已取消操作。请检查本机存储空间。");
+      throw new Error(
+        deletion
+          ? "无法写入删除前的历史版本，已取消操作。请检查本机存储空间。"
+          : "无法保存操作前的历史版本，已取消变更。请检查本机存储空间。",
+      );
     }
     const state = get();
-    if (state.snapshot !== before.snapshot || state.projectId !== before.projectId) {
-      throw new Error("项目已变化，请重新检查删除清单。");
+    if (
+      state.snapshot !== before.snapshot ||
+      state.projectId !== before.projectId ||
+      state.conflict ||
+      state.outdated
+    ) {
+      throw new Error("项目已变化，请重新预览。");
     }
     recordedBeforeDeletion.add(before.snapshot);
     commit(vfs, {
       selectedPath: state.selectedPath && vfs.has(state.selectedPath) ? state.selectedPath : null,
+      ...changes,
     });
   }
 
@@ -309,14 +328,14 @@ export const useProjectStore = create<ProjectState>((set, get) => {
     async deleteTexture(assetId) {
       const vfs = current();
       const result = deleteTextureAsset(vfs, assetId);
-      await commitTextureDeletion(vfs);
+      await commitWithHistory(vfs);
       return result;
     },
     async cleanupTextures() {
       const vfs = current();
       const result = cleanupUnusedTextures(vfs);
       if (result.removedFiles.length || result.removedAtlasKeys.length)
-        await commitTextureDeletion(vfs);
+        await commitWithHistory(vfs);
       return result;
     },
     selectFile(path, focusRange) {
@@ -340,10 +359,15 @@ export const useProjectStore = create<ProjectState>((set, get) => {
       commit(vfs, { selectedPath: created.itemPath });
       return created.itemPath;
     },
-    removeItem(path) {
-      const vfs = current();
-      deleteItemFile(vfs, path);
-      commit(vfs, { selectedPath: get().selectedPath === path ? null : get().selectedPath });
+    async applyResourceChange({ base, result, selectedPath, projectName, namespace }) {
+      const state = get();
+      if (state.snapshot !== base || state.conflict || state.outdated)
+        throw new Error("版本已变化，请先解决冲突并重新预览。");
+      const changes: Partial<Omit<ProjectData, "snapshot">> = {};
+      if (selectedPath !== undefined) changes.selectedPath = selectedPath;
+      if (projectName !== undefined) changes.projectName = projectName;
+      if (namespace !== undefined) changes.namespace = namespace;
+      await commitWithHistory(VirtualFileSystem.fromSnapshot(result), changes, false);
     },
     saveRecipe(recipe, path, keepSelection) {
       const vfs = current();

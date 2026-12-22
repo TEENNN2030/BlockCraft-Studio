@@ -1,16 +1,17 @@
 import {
-  type Resource,
   type Link,
+  type Resource,
   VirtualFileSystem,
   replaceItemReferences,
   textureUsers,
 } from "@mc-studio/bedrock";
-import { ArrowLeft, ArrowUpRight, Search, Network } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Network, Search } from "lucide-react";
 import { useState } from "react";
 import { useProjectStore } from "../store/projectStore.js";
 import type { WorkspaceProps } from "../workspace.js";
-import { issueRange } from "./ValidationPanel.js";
 import { Panel } from "./Panel.js";
+import { type ChangePlan, ResourcePreview } from "./ResourcePreview.js";
+import { issueRange } from "./ValidationPanel.js";
 
 const labels = {
   item: "物品",
@@ -46,13 +47,8 @@ function badge(r: Resource) {
   );
 }
 export function ReferencesWorkspace({ navigate, section }: WorkspaceProps) {
-  const {
-    references: index,
-    snapshot,
-    selectedPath,
-    selectFile,
-    applySnapshot,
-  } = useProjectStore();
+  const { references: index, snapshot, selectedPath, selectFile } = useProjectStore();
+  const [plan, setPlan] = useState<ChangePlan>();
   const [query, setQuery] = useState(
     section === "edit" && selectedPath && (index.byPath.get(selectedPath)?.length ?? 0) !== 1
       ? selectedPath
@@ -355,6 +351,20 @@ export function ReferencesWorkspace({ navigate, section }: WorkspaceProps) {
             ))}
           </details>
         )}
+        {plan && (
+          <ResourcePreview
+            plan={plan}
+            cancel={() => setPlan(undefined)}
+            done={() => {
+              setPlan(undefined);
+              setReplace(false);
+              setFilter("全部");
+              setKind("");
+              setQuery("");
+              setTrail([target]);
+            }}
+          />
+        )}
         {replace && current && (
           <Panel layout="picker" title="替换物品引用" onClose={() => setReplace(false)}>
             <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
@@ -397,19 +407,27 @@ export function ReferencesWorkspace({ navigate, section }: WorkspaceProps) {
                 onClick={() => {
                   try {
                     const vfs = VirtualFileSystem.fromSnapshot(snapshot);
-                    replaceItemReferences(vfs, index, current, index.nodes.get(target)!);
-                    applySnapshot(vfs.toSnapshot());
-                    setReplace(false);
-                    setFilter("全部");
-                    setKind("");
-                    setQuery("");
-                    setTrail([target]);
+                    const destination = index.nodes.get(target);
+                    if (!destination) throw new Error("目标物品已变化，请重新选择。");
+                    replaceItemReferences(vfs, index, current, destination);
+                    const manual = [
+                      ...new Set([
+                        ...index.unchecked,
+                        ...current.incoming.filter((l) => !l.editable).map((l) => l.from),
+                      ]),
+                    ];
+                    setPlan({
+                      title: "替换引用影响预览",
+                      base: snapshot,
+                      result: vfs.toSnapshot(),
+                      impact: { manual, references: editable.length },
+                    });
                   } catch (err) {
                     setError(String(err));
                   }
                 }}
               >
-                确认替换
+                预览替换
               </button>
             </div>
           </Panel>

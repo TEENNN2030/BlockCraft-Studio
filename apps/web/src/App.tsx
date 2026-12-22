@@ -247,12 +247,13 @@ export function App() {
       {!validation.issues.length ? (
         <>
           <CheckCircle2 size={15} />
-          校验通过
+          {validation.unchecked.length ? "部分校验" : "校验通过"}
         </>
       ) : (
         <>
           <AlertCircle size={15} />
-          {validation.issues.length} 个{validation.valid ? "警告" : "问题"}
+          {validation.issues.length} 个
+          {validation.counts.error ? "问题" : validation.counts.warning ? "警告及提示" : "提示"}
         </>
       )}
     </button>
@@ -278,7 +279,8 @@ export function App() {
         onClick={() => {
           close();
           guardDraft(() => {
-            if (useProjectStore.getState().validation.issues.length) setTool("export");
+            const { counts } = useProjectStore.getState().validation;
+            if (counts.error || counts.warning) setTool("export");
             else handleExport();
           });
         }}

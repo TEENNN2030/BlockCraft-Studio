@@ -1,4 +1,5 @@
 import { PLACEHOLDER_PNG_BASE64 } from "../constants.js";
+import { type ProjectReferences, buildReferences } from "../references.js";
 import type { VirtualFileSystem } from "../vfs.js";
 import { parseItemDocument, setItemComponent } from "./itemEditor.js";
 import {
@@ -77,28 +78,25 @@ export interface TextureCleanupResult {
 
 interface RawItemRef extends TextureItemRef {}
 
+function simpleMapping(entry?: AtlasEntry) {
+  return entry && Object.keys(entry).length === 1 && typeof entry.textures === "string";
+}
+
 function listTextureFiles(vfs: VirtualFileSystem): string[] {
   return vfs
     .listFiles("RP/textures/")
     .filter((path) => /\.png$/i.test(path) && vfs.getEntry(path)?.kind === "binary");
 }
 
-function collectItemRefs(vfs: VirtualFileSystem): RawItemRef[] {
+function collectItemRefs(index: ProjectReferences): RawItemRef[] {
   const refs: RawItemRef[] = [];
-  for (const path of vfs.listFiles("BP/items/")) {
-    if (!path.endsWith(".json")) continue;
-    let parsed: ReturnType<typeof parseItemDocument>;
-    try {
-      parsed = parseItemDocument(vfs, path);
-    } catch {
-      continue;
+  for (const item of index.nodes.values()) {
+    if (item.kind !== "item" || !item.path) continue;
+    for (const link of item.outgoing) {
+      const icon = index.nodes.get(link.to);
+      if (icon?.kind === "icon")
+        refs.push({ path: item.path, identifier: item.id, iconKey: icon.id });
     }
-    if (!parsed.ok) continue;
-    refs.push({
-      path,
-      identifier: parsed.doc.identifier,
-      iconKey: extractIconKey(parsed.doc.components["minecraft:icon"]),
-    });
   }
   return refs;
 }
@@ -156,9 +154,12 @@ const STATUS_ORDER: Record<TextureStatus, number> = { missing: 0, placeholder: 1
  * Builds the texture library: every PNG under `RP/textures/` plus every referenced-but-missing
  * texture, annotated with atlas keys and referencing items.
  */
-export function listTextureAssets(vfs: VirtualFileSystem): TextureAsset[] {
+export function listTextureAssets(
+  vfs: VirtualFileSystem,
+  index = buildReferences(vfs),
+): TextureAsset[] {
   const atlas = readItemTextureAtlas(vfs);
-  const items = collectItemRefs(vfs);
+  const items = collectItemRefs(index);
   const otherAtlasPaths = otherAtlasTexturePaths(vfs);
   const assets = new Map<string, TextureAsset>();
 
@@ -223,7 +224,7 @@ export function listTextureAssets(vfs: VirtualFileSystem): TextureAsset[] {
   }
 
   const list = Array.from(assets.values());
-  const safety = inspectTextureUsage(vfs);
+  const safety = index.textureSafety;
   for (const asset of list) {
     asset.itemCount = asset.items.length;
     if (!asset.path || asset.itemCount) continue;
@@ -232,9 +233,7 @@ export function listTextureAssets(vfs: VirtualFileSystem): TextureAsset[] {
     else if (
       safety.protectedPaths.has(asset.path) ||
       asset.atlasKeys.some(
-        (key) =>
-          safety.references.has(key) ||
-          atlasEntryTexturePaths(atlas.texture_data[key]).length !== 1,
+        (key) => safety.references.has(key) || !simpleMapping(atlas.texture_data[key]),
       )
     )
       asset.protection = "可能存在其他引用或多图映射，已保护。";
@@ -352,12 +351,12 @@ export function assignTextureToItem(
   const icon = parsed.doc.components["minecraft:icon"];
   const oldKey = extractIconKey(icon);
   const atlas = editableAtlas(vfs, input.namespace);
-  const items = collectItemRefs(vfs);
+  const items = collectItemRefs(buildReferences(vfs));
   const oldEntry = oldKey ? atlas.texture_data[oldKey] : undefined;
   const oldPaths = oldEntry ? atlasEntryTexturePaths(oldEntry).map(textureVfsPath) : [];
 
   // Already bound to this exact texture: nothing to do.
-  if (oldKey && oldEntry && oldPaths.includes(texturePath)) {
+  if (oldKey && oldEntry && oldPaths[0] === texturePath) {
     return {
       itemPath: input.itemPath,
       iconKey: oldKey,
@@ -370,9 +369,10 @@ export function assignTextureToItem(
   }
 
   let atlasDirty = false;
-  let newKey = Object.keys(atlas.texture_data).find((key) =>
-    atlasEntryTexturePaths(atlas.texture_data[key]).map(textureVfsPath).includes(texturePath),
-  );
+  let newKey = Object.keys(atlas.texture_data).find((key) => {
+    const paths = atlasEntryTexturePaths(atlas.texture_data[key]);
+    return paths.length === 1 && paths[0] && textureVfsPath(paths[0]) === texturePath;
+  });
   if (!newKey) {
     const baseName = (texturePath.split("/").pop() ?? "texture").replace(/\.png$/i, "");
     const sanitized = baseName.replace(/[^a-z0-9_]/gi, "_");
@@ -403,6 +403,7 @@ export function assignTextureToItem(
       !stillUsed &&
       !safety.blocked &&
       !safety.references.has(oldKey) &&
+      simpleMapping(oldEntry) &&
       oldKey in atlas.texture_data
     ) {
       delete atlas.texture_data[oldKey];
@@ -465,11 +466,14 @@ export function deleteTextureAsset(vfs: VirtualFileSystem, assetId: string): Tex
 }
 
 /** Lists zero-reference PNG files and atlas keys not referenced by any item. */
-export function planTextureCleanup(vfs: VirtualFileSystem): TextureCleanupPlan {
-  const safety = inspectTextureUsage(vfs);
+export function planTextureCleanup(
+  vfs: VirtualFileSystem,
+  index = buildReferences(vfs),
+): TextureCleanupPlan {
+  const safety = index.textureSafety;
   if (safety.blocked) return { blocked: safety.blocked, orphanAssets: [], staleAtlasKeys: [] };
   const atlas = readItemTextureAtlas(vfs);
-  const orphanAssets = listTextureAssets(vfs).filter(
+  const orphanAssets = listTextureAssets(vfs, index).filter(
     (asset) =>
       asset.status !== "missing" &&
       !!asset.path &&
@@ -481,7 +485,8 @@ export function planTextureCleanup(vfs: VirtualFileSystem): TextureCleanupPlan {
   const staleAtlasKeys: TextureCleanupPlan["staleAtlasKeys"] = [];
   for (const [key, entry] of Object.entries(atlas.texture_data)) {
     const [path] = atlasEntryTexturePaths(entry).map(textureVfsPath);
-    if (!path || safety.references.has(key) || !managedTexture.test(path)) continue;
+    if (!path || !simpleMapping(entry) || safety.references.has(key) || !managedTexture.test(path))
+      continue;
     if (
       candidates.has(path) ||
       (!vfs.has(path) && !safety.protectedPaths.has(path) && !Array.isArray(entry.textures))

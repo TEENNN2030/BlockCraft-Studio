@@ -1,24 +1,25 @@
 import {
-  VirtualFileSystem,
-  listRegisteredItems,
   type BedrockComponentSpec,
   COMPONENT_CATEGORY_LABELS,
   type ComponentCategory,
   type ComponentFieldSpec,
   ITEM_COMPONENT_CATALOG,
   type ItemMenuCategory,
+  VirtualFileSystem,
+  extractIconKey,
   getItemComponentSpec,
+  listRegisteredItems,
   type parseItemDocument,
 } from "@mc-studio/bedrock";
 import { Check, Code2, Grid3X3, Plus, Search, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useProjectStore } from "../store/projectStore.js";
 
-import { Panel } from "./Panel.js";
 import { ItemPreview } from "./ItemPreview.js";
-import { TextureButton } from "./TexturePanel.js";
-import { RecipeEditor } from "./RecipeEditor.js";
 import { ItemChoices, ItemRules } from "./ItemRules.js";
+import { Panel } from "./Panel.js";
+import { RecipeEditor } from "./RecipeEditor.js";
+import { TextureButton } from "./TexturePanel.js";
 
 interface ItemGuiEditorProps {
   parsed: ReturnType<typeof parseItemDocument>;
@@ -43,6 +44,7 @@ const CATEGORY_FILTER_LIST: Array<{ id: "all" | ComponentCategory; label: string
 ];
 
 function readFieldValue(spec: BedrockComponentSpec, rawValue: unknown, field: ComponentFieldSpec) {
+  if (spec.id === "minecraft:icon") return extractIconKey(rawValue) ?? "";
   if (spec.valueMode === "primitive" || field.key === "$value") {
     return rawValue;
   }
@@ -58,6 +60,16 @@ function writeFieldValue(
   field: ComponentFieldSpec,
   nextFieldValue: unknown,
 ): unknown {
+  if (
+    spec.id === "minecraft:icon" &&
+    rawValue &&
+    typeof rawValue === "object" &&
+    !Array.isArray(rawValue)
+  ) {
+    const textures =
+      "textures" in rawValue && typeof rawValue.textures === "object" ? rawValue.textures : {};
+    return { ...rawValue, textures: { ...textures, default: nextFieldValue } };
+  }
   if (spec.valueMode === "primitive" || field.key === "$value") {
     return nextFieldValue;
   }
@@ -82,8 +94,15 @@ export function ItemGuiEditor({
   onReferences,
 }: ItemGuiEditorProps) {
   const links = useProjectStore((s) => s.references.byPath.get(filePath)?.[0]?.incoming) ?? [];
-  const { setItemComponentValue, deleteItemComponent, patchItemMeta, snapshot, namespace } =
-    useProjectStore();
+  const {
+    setItemComponentValue,
+    deleteItemComponent,
+    patchItemMeta,
+    snapshot,
+    namespace,
+    validation,
+  } = useProjectStore();
+  const [metaError, setMetaError] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
   const [recipeOpen, setRecipeOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -126,6 +145,14 @@ export function ItemGuiEditor({
     );
   });
 
+  function editName(patch: { displayNameZh?: string; displayNameEn?: string }) {
+    try {
+      patchItemMeta(filePath, patch);
+      setMetaError("");
+    } catch (err) {
+      setMetaError(err instanceof Error ? err.message : String(err));
+    }
+  }
   function handleAddComponent(spec: BedrockComponentSpec) {
     setItemComponentValue(
       filePath,
@@ -144,6 +171,11 @@ export function ItemGuiEditor({
           {item && <ItemPreview item={item} />}
           <section className="surface">
             <h2 className="mb-4 text-base font-semibold">基本信息</h2>
+            {metaError && (
+              <p role="alert" className="text-sm text-red-300">
+                {metaError}
+              </p>
+            )}
             <TextureButton itemPath={filePath} />
             <button
               type="button"
@@ -177,7 +209,7 @@ export function ItemGuiEditor({
                   type="text"
                   className="control w-full"
                   value={doc.displayNameZh}
-                  onChange={(e) => patchItemMeta(filePath, { displayNameZh: e.target.value })}
+                  onChange={(e) => editName({ displayNameZh: e.target.value })}
                   placeholder="例如：红宝石剑"
                 />
               </div>
@@ -191,7 +223,7 @@ export function ItemGuiEditor({
                   type="text"
                   className="control w-full"
                   value={doc.displayNameEn}
-                  onChange={(e) => patchItemMeta(filePath, { displayNameEn: e.target.value })}
+                  onChange={(e) => editName({ displayNameEn: e.target.value })}
                   placeholder="e.g. Ruby Sword"
                 />
               </div>
@@ -297,6 +329,16 @@ export function ItemGuiEditor({
                   </details>
                   {remove}
                 </div>
+                {validation.issues
+                  .filter((issue) => issue.path === filePath && issue.component === componentId)
+                  .map((issue) => (
+                    <p
+                      key={`${issue.pointer}:${issue.message}`}
+                      className={`mb-2 break-words text-xs ${issue.severity === "error" ? "text-red-300" : "text-amber-300"}`}
+                    >
+                      {issue.message}
+                    </p>
+                  ))}
                 <div className="space-y-3">
                   {spec.fields.map((field) => {
                     const val = readFieldValue(spec, rawValue, field);
@@ -371,11 +413,8 @@ export function ItemGuiEditor({
                                 className="control w-24 text-right sm:w-32"
                                 value={typeof val === "number" ? val : ""}
                                 onChange={(e) => {
-                                  const num =
-                                    field.type === "integer"
-                                      ? Number.parseInt(e.target.value, 10)
-                                      : Number.parseFloat(e.target.value);
-                                  if (Number.isNaN(num)) return;
+                                  const num = e.target.valueAsNumber;
+                                  if (!Number.isFinite(num)) return;
                                   setItemComponentValue(
                                     filePath,
                                     componentId,
